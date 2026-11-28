@@ -5,7 +5,7 @@ A modular, local-first AI environment and product that connects one interface to
 > [!IMPORTANT]
 > **Development and AI disclosure:** CONDUIT is a human-led product. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
 
-> **Status:** v0.0.1 development shell (28 November 2026). Local web UI and a zero-inference execution check are implemented. Backend tests pass; browser and Windows validation remain outstanding. No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
+> **Status:** v0.0.1 development shell (28 November 2026). Local web UI and a zero-inference execution check are implemented. Backend tests pass; browser and Windows validation remain outstanding. Unreleased review fixes are listed in the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
 ## Project leadership and contributions
 
@@ -133,6 +133,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [AGENTS.md](AGENTS.md) | Shared operating instructions for AI contributors |
 | [Roadmap Part 1](docs/ROADMAP.md) | Active: build CONDUIT and REX, validate through personal use |
 | [Roadmap Part 2](docs/commercial/ROADMAP.md) | Deferred: business, external adoption and commercial decision gates |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Version history: what changed, why, and how it was tested |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
 | [docs/commercial/README.md](docs/commercial/README.md) | Deferred commercial hypotheses and initial research; not implementation scope |
 | [Sites mockup review](docs/design/SITES_MOCKUP_V0.0.1.md) | v0.0.1 interactive design reference, fidelity review and suggested refinements |
@@ -145,24 +146,25 @@ AGENTS.md          shared AI contributor instructions
 CLAUDE.md          imports AGENTS.md for Claude Code
 docs/
   ROADMAP.md       Part 1: build and validate
+  CHANGELOG.md     version history and validation
   CONTRIBUTION_RECORD.md  material contributions and evidence
   commercial/      Part 2 roadmap and deferred commercial research
   design/          UI design references and review notes
 ```
 
-The development shell adds `backend/` (FastAPI and REX logging), `frontend/` (HTML, CSS and JavaScript), `tests/`, `requirements.txt` and `requirements-dev.txt`. The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
+The development shell adds `backend/` (FastAPI and REX logging), `frontend/` (HTML, CSS and JavaScript), `tests/`, `requirements.txt`, `requirements-dev.txt` and `constraints.txt` (exact tested dependency versions). Changes are recorded in [docs/CHANGELOG.md](docs/CHANGELOG.md). The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
 
 ## Requirements and installation
 
 ### Run the development shell (Windows)
 
-Install Python 3.10 or later and Git, then run these commands in PowerShell from the repository clone:
+Install Python 3.11 or later and Git (check with `py -3 --version`; if it shows 3.10 or earlier, use e.g. `py -3.13` below), then run these commands in PowerShell from the repository clone:
 
 ```powershell
 git clone https://github.com/shaunburt0n/conduit.git
 cd conduit
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints.txt
 .\.venv\Scripts\python.exe -m backend
 ```
 
@@ -171,7 +173,7 @@ Open **http://127.0.0.1:8765** in a browser. Use **Run local execution check** t
 For backend tests:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt -c constraints.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
@@ -179,12 +181,13 @@ This is a development shell, not a stable release. The composer is deliberately 
 
 ## Known issues and version history
 
-The shell has passed four local backend tests covering static serving/status, a correlated zero-inference REX event, cross-origin/host rejection and logging failure. JavaScript syntax was checked locally. The available browser runtime could not navigate to loopback; visual and interaction tests on Windows are outstanding. No stable build is claimed.
+The shell has passed eight local backend tests (Linux, Python 3.13) covering static serving/status, a correlated zero-inference REX event, rejected requests (cross-origin, wrong host, wrong content type) that are not logged, operation failure, execution timing, schema versions, and a logging failure that still returns the completed result. JavaScript syntax was checked locally. The available browser runtime could not navigate to loopback; visual and interaction tests on Windows are outstanding. No stable build is claimed.
 
 | Version / stage | Summary | Result |
 |---|---|---|
 | Planning | Initial README and roadmap; purpose and architectural direction established | Documentation only |
 | 0.0.1 | Local web shell, status endpoint, zero-inference check and JSONL REX telemetry | Development; backend tests passed, Windows/browser unverified |
+| Unreleased | Shared execution path, typed message and REX v2 contracts, best-effort logging, pinned dependencies ([changelog](docs/CHANGELOG.md)) | Development; eight backend tests passed on Linux, Windows/browser unverified |
 
 ## Development notes
 

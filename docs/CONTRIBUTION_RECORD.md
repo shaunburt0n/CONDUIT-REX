@@ -104,6 +104,12 @@ The project is not yet evidence of shipping a working product, personally writin
 
 Scope of review: committed GitHub history and branch comparison, not Claude's private conversation, local work or uncommitted files. No technical tests were needed for this documentation-only handover.
 
+## 28 November 2026 — v0.0.1 technical review and fixes
+
+| ID | Origin | Recorded by | Contribution and attribution | Significance / resulting decision |
+|---|---|---|---|---|
+| C-020 | Shaun commissioned and approved; Claude reviewed and implemented | Claude | **Product lead commissioned:** a technical review of ChatGPT's v0.0.1 shell, judged as an empty shell rather than for missing features. Claude found no blocking defects. It recommended four fixes ahead of Phase 1: a shared execution path with typed contracts; REX event gaps (no cost basis, no failure records, timing placement); returning the result when logging fails, so a completed (possibly paid) operation is never reported as failed and retried; and dependency pinning. **The product lead approved all four** and singled out the logging-failure fix as especially important. The product lead also directed that every change gets a changelog entry. | ChatGPT's shell retained as the baseline. The changes are additive: `backend/contracts.py`, `backend/execution.py`, REX schema 2, `constraints.txt`, Python 3.11+ and `docs/CHANGELOG.md`. Status: implemented and tested (8 backend tests, Linux); Windows and browser not verified. Correction: the review said timing "always reads close to zero" because it skipped logging. In fact a near-zero value is accurate for this trivial check; the fix moves the timer into the shared path so real operations are timed. Second correction, from Claude's self-review: logging refused requests (also suggested in the review) was implemented and then removed, because nothing runs for them and any website could otherwise fill the log. Evidence: project discussion and the [changelog](CHANGELOG.md). |
+
 ## Maintaining this record
 
 Add dated entries when a material contribution occurs: a new requirement, a consequential challenge to an AI proposal, a product or architectural decision, a test finding, a release decision or a measured improvement. Do not log every conversation or routine approval.

@@ -1,14 +1,13 @@
 """Local shell API. Provider integration and persistence are not implemented."""
 import os
-from datetime import datetime, timezone
 from pathlib import Path
-from time import perf_counter
-from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .contracts import REX_SCHEMA
+from .execution import ExecutionFailed, Executor
 from .rex import RexLog
 
 VERSION = "0.0.1"
@@ -23,11 +22,11 @@ def data_dir() -> Path:
 def create_app(directory: Path | None = None) -> FastAPI:
     app = FastAPI(title="CONDUIT", version=VERSION, docs_url=None, redoc_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
-    rex = RexLog(directory if directory is not None else data_dir())
+    executor = Executor(RexLog(directory if directory is not None else data_dir()))
 
     @app.get("/api/status")
     def status():
-        return {"version": VERSION, "mode": "shell", "provider_configured": False, "rex_schema": 1}
+        return {"version": VERSION, "mode": "shell", "provider_configured": False, "rex_schema": REX_SCHEMA}
 
     @app.post("/api/shell/check")
     def shell_check(request: Request):
@@ -36,19 +35,12 @@ def create_app(directory: Path | None = None) -> FastAPI:
             raise HTTPException(403, "Cross-origin execution is not allowed")
         if request.headers.get("content-type", "").split(";")[0].strip() != "application/json":
             raise HTTPException(415, "Use application/json")
-        start = perf_counter()
-        execution_id = str(uuid4())
-        message = {"id": str(uuid4()), "schema_version": 1, "origin": "local", "kind": "text",
-                   "execution_id": execution_id, "text": "Local execution check passed. No inference was used."}
-        event = {"schema_version": 1, "event_id": str(uuid4()), "execution_id": execution_id,
-                 "timestamp": datetime.now(timezone.utc).isoformat(), "route": "local",
-                 "operation": "shell.check", "status": "success", "duration_ms": round((perf_counter() - start) * 1000, 3),
-                 "provider_calls": 0, "inference_cost_usd": 0}
         try:
-            rex.append(event)
-        except OSError as exc:
-            raise HTTPException(503, "Local REX log could not be written") from exc
-        return {"message": message, "rex_event_id": event["event_id"]}
+            result = executor.run_local("shell.check", lambda: "Local execution check passed. No inference was used.")
+        except ExecutionFailed as exc:
+            raise HTTPException(500, "Local execution check failed") from exc
+        return {"message": result.message.model_dump(), "rex_event_id": result.event.event_id,
+                "rex_logged": result.rex_logged}
 
     app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
     return app
