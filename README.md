@@ -14,6 +14,8 @@ A modular, local-first AI environment and product that connects one interface to
 
 These are development roles, not a statement of legal authorship or intellectual property rights. External contribution, licensing and distribution terms will be determined before wider release.
 
+Material product-lead contributions and collaborative decisions are recorded in the [contribution record](docs/CONTRIBUTION_RECORD.md).
+
 ## Purpose
 
 CONDUIT began as an exploration of whether a personally controlled interface, billed by actual API usage, could offer better value and flexibility than relying exclusively on AI subscriptions. Saving money is an objective to measure, not a promised outcome. Subscriptions may remain useful for research, development and reviewing CONDUIT's own operational records.
@@ -124,6 +126,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 |---|---|
 | [README.md](README.md) | Purpose, scope, design principles and project status |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Sequencing, foundation requirements, phase gates and acceptance criteria |
+| [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
 
 ## Repository layout
 
@@ -131,6 +134,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 README.md          project overview
 docs/
   ROADMAP.md       development plan and architectural commitments
+  CONTRIBUTION_RECORD.md  material contributions and evidence
 ```
 
 This is the documentation-only initial layout. Application, tests, architecture records, changelog and module documentation will be introduced as needed. The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
@@ -155,3 +159,4 @@ No application exists to test. Implementation defects, limitations and compatibi
 - Architecture decisions, known limitations, meaningful deviations and validation evidence should be documented as development progresses.
 - Do not commit API keys, private conversation data, REX logs or local application databases.
 - Keep product decisions and contributor roles explicit; AI-generated changes are subject to the same review and release criteria as other contributions.
+- During relevant development work, update the contribution record for material proposals, decisions, test findings and measured outcomes; preserve attribution and evidence.
