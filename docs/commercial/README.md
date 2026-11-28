@@ -11,6 +11,8 @@ CONDUIT is initially a personal-use application, REX's reference implementation,
 
 ## Documents
 
+- [Roadmap Part 2 — Business and external adoption](ROADMAP.md) — conditional commercial stages, deferred pending Part 1 evidence and explicit approval.
+
 - [Commercial hypotheses](HYPOTHESES.md) — potential organisational customers and delivery models.
 - [Initial research](INITIAL_RESEARCH.md) — dated external evidence and limitations.
 
@@ -21,6 +23,6 @@ CONDUIT is initially a personal-use application, REX's reference implementation,
 3. Establish whether personal-use results are repeatable and whether REX can operate independently of CONDUIT.
 4. Only after credible results, and at the product lead's explicit discretion, revisit customer discovery, pilots, commercialisation and managed services.
 
-There is no deadline or assumed commercial release. No customer acquisition, paid infrastructure, billing platform, organisational integration or managed service development is authorised by these documents. The engineering roadmap remains unchanged.
+There is no deadline or assumed commercial release. No customer acquisition, paid infrastructure, billing platform, organisational integration or managed service development is authorised by these documents. [Roadmap Part 1 — Build and validate](../ROADMAP.md) remains the active engineering scope. Part 2 is separate and deferred.
 
 Research date: 28 November 2026. The product lead owns all decisions; ChatGPT is a disclosed AI contributor.
