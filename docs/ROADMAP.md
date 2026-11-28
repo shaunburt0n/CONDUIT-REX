@@ -8,7 +8,7 @@
 
 The project exists to build a provider-independent AI product, initially for personal use, that can combine language-model inference with local software, retain control over data and execution, and reduce unnecessary API costs through measured reuse. See the [purpose and scope](../README.md#purpose) for the full motivation.
 
-The creator's personal installation is the first proving ground, not a permanent limit on the intended audience. External individual use and potential organisational deployment are product directions; they do not require a multi-user or hosted service in the initial MVP. Product direction, approvals and release decisions remain with the project lead; ChatGPT contributes under that direction. See [project leadership and contributions](../README.md#project-leadership-and-contributions).
+The creator's personal installation is the first proving ground, not a permanent limit on the intended audience. External individual use and potential organisational deployment are product directions; they do not require a multi-user or hosted service in the initial MVP. Product direction, approvals and release decisions remain with the project lead; the AI contributors, ChatGPT (OpenAI) and Claude (Anthropic), contribute under that direction. See [project leadership and contributions](../README.md#project-leadership-and-contributions).
 
 **Part 1 is the active development roadmap.** Its objective is a useful personal product and credible evidence of REX effectiveness. Commercial investigation and external delivery are explicitly separated into Part 2; they are not requirements to complete Part 1. Preserve future integration seams without building commercial infrastructure prematurely.
 

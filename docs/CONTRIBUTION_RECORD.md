@@ -1,7 +1,7 @@
 # Product lead contribution record
 
 > [!NOTE]
-> **Purpose and provenance:** A living record of the product lead's observable contributions to CONDUIT and its REX integration, prepared by ChatGPT as a disclosed AI contributor. It is intended to support accurate attribution, development handovers and a possible future portfolio or case study. It is not an independent employment reference, a professional credential or an endorsement by OpenAI.
+> **Purpose and provenance:** A living record of the product lead's observable contributions to CONDUIT and its REX integration, initially prepared by ChatGPT and now maintained by the disclosed AI contributors (ChatGPT and Claude). It is intended to support accurate attribution, development handovers and a possible future portfolio or case study. It is not an independent employment reference, a professional credential or an endorsement by OpenAI or Anthropic.
 
 [Back to README](../README.md)
 
@@ -9,7 +9,7 @@
 
 **Product creator and project lead:** [shaunburt0n](https://github.com/shaunburt0n). Responsible for product direction, requirements, priorities, review, approvals and release decisions.
 
-**AI contributor:** ChatGPT (OpenAI). Contributes proposals, research, documentation and, when authorised, implementation and validation support.
+**AI contributors:** ChatGPT (OpenAI) and Claude (Anthropic). Contribute proposals, research, documentation and, when authorised, implementation and validation support. Claude joined as a contributor on 28 November 2026 (see C-017).
 
 This record distinguishes product-lead proposals and decisions from AI proposals and collaborative refinements. It does not attribute AI-generated code to the product lead as personally authored code. It records observable contributions rather than hidden reasoning or inferred personal characteristics.
 
@@ -74,6 +74,14 @@ The project is not yet evidence of shipping a working product, personally writin
 | ID | Contribution and attribution | Significance / resulting decision |
 |---|---|---|
 | C-014 | **Product lead directed:** begin with an empty shell. ChatGPT implemented a limited local web prototype with a disabled composer and one real zero-inference execution check. | v0.0.1 is an incremental technical spike, not a completed MVP. Local backend tests passed; Windows and browser validation remain outstanding. [Shell implementation](https://github.com/shaunburt0n/conduit/commit/4785925632e7773d4183ced3772e4011e21d2cff). |
+
+## 28 November 2026 — Design review and contributor instructions
+
+| ID | Contribution and attribution | Significance / resulting decision |
+|---|---|---|
+| C-015 | **Product lead commissioned:** a Sites interactive UI mockup after direct deployment of the repository shell proved unsuitable for Sites. ChatGPT reviewed product-lead-supplied screenshots against the v0.0.1 source and recorded design observations. | The mockup is retained as a design reference only; its scripted replies and simulated REX events are not implementation evidence. Recommendations are not approved work. [Design review](https://github.com/shaunburt0n/conduit/commit/5432e65fc1c7b92c06632dd1c4d733f0a7cf255e). The mockup source sits on the unmerged `preview/v0.0.1-ui` branch. |
+| C-016 | **Product lead directed:** establish shared operating instructions for all AI contributors, imported into Claude Code via `CLAUDE.md`; then added a rule that changes to another contributor's work require lead approval and that equivalent working code is preserved. The drafting contributor is not recorded in the commits. | Single set of rules for ChatGPT and Claude covering inspection, scope coordination, protection of existing work, validation and attribution. [AGENTS.md](https://github.com/shaunburt0n/conduit/commit/f9caa7501998065f7c316c2a985f274696e4364d), [CLAUDE.md import](https://github.com/shaunburt0n/conduit/commit/e8376d1be5d79bb45fbfc1fed5991ba2f61504c3), [cross-contributor approval rule](https://github.com/shaunburt0n/conduit/commit/62a217aa5ba9ff5ac49c8d3d424b484b34b1b278). |
+| C-017 | **Product lead directed:** added Claude (Anthropic) as a second AI contributor working alongside ChatGPT. Claude reviewed the repository read-only, reported that the README, roadmap and this record named only ChatGPT and that the contribution record lacked entries for C-015/C-016, and on the lead's instruction aligned the documents. | Attribution now reflects both AI contributors. Documentation-only change; no application code changed. Evidence: product-lead instruction in the project discussion and the commit adding this entry. |
 
 ## Maintaining this record
 
