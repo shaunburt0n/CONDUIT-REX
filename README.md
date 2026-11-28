@@ -1,0 +1,136 @@
+# CONDUIT
+
+A modular, local-first personal AI environment that connects one interface to language models, local software, tools and data. CONDUIT aims to make AI useful without requiring inference for every operation, and to reduce avoidable API expenditure over time through REX and reusable local capabilities.
+
+> [!IMPORTANT]
+> **AI disclaimer:** CONDUIT is designed and developed with AI assistance. Contributions must be reviewed, tested and validated before they are treated as reliable.
+
+> **Status:** Planning / pre-development (28 November 2026). No application code or working builds exist. All capabilities described here are design objectives. See the [development roadmap](docs/ROADMAP.md).
+
+## Purpose
+
+CONDUIT began as an exploration of whether a personally controlled interface, billed by actual API usage, could offer better value and flexibility than relying exclusively on AI subscriptions. Saving money is an objective to measure, not a promised outcome. Subscriptions may remain useful for research, development and reviewing CONDUIT's own operational records.
+
+The wider purpose is to build an intelligent environment that uses language models where intelligence adds value, rather than a model-centric chat interface that sends every request to an inference provider.
+
+For example, a straightforward weather lookup can be handled by conventional software and displayed in chat; a routine Word document header edit can invoke an existing tested function instead of generating a new script; an ambiguous or complex technical task can still use a capable reasoning model.
+
+The application owns the conversation, memory, execution, permissions and tool definitions. Inference providers supply capabilities rather than dictate the application's architecture.
+
+## Scope
+
+### Initial scope
+
+The first usable release will be a locally hosted, browser-based chat application on Windows, with one working inference provider, streaming responses, persistent conversation history, usage visibility and foundational REX instrumentation. The first release is intentionally small, but its core contracts must accommodate the subsequent roadmap.
+
+### Long-term scope
+
+| Area | Intended capability |
+|---|---|
+| Chat | Streaming, Markdown, attachments, editing, regeneration and branching |
+| Providers | OpenAI initially; additional hosted providers and optional local inference behind adapters; model and reasoning-effort selection where supported |
+| Local execution | Deterministic operations, utilities and structured responses without an LLM call where safe |
+| REX | Application-level logging, local analysis, portable review exports, reusable discovery and measurable optimisation |
+| Memory and context | Persistent, inspectable, editable memory; relevant retrieval, token budgets, summarisation and caching |
+| Projects and files | Separate instructions, conversation scopes, attachments, workspaces and shared tools |
+| Cost management | Per-request, conversation and project costs; spending limits, usage breakdowns and model selection |
+| Tools | Document processing, web research, GitHub and other opt-in integrations, sandboxed code execution, PC utilities |
+| Automation | Local scheduling, monitoring and conditional notifications |
+| Distribution | Browser-based interface first, then a Windows executable (.exe); PWA if web hosting is enabled |
+| Voice | Optional future voice input/output and customisation through compatible adapters |
+
+### Boundaries
+
+- No mandatory cloud hosting, paid infrastructure, subscriptions or proprietary runtime dependencies outside chosen inference providers and optional external services. Electricity, hardware, API usage and optional hosting are real costs.
+- No expectation of reproducing every feature of an existing AI product at launch.
+- No automatic access to private files, privileged system actions or external accounts without explicit permissions.
+- No automatic installation of unreviewed generated code or reusables.
+- No assumption that future providers share identical features or pricing. Unsupported features must be represented honestly.
+- No model training or self-modifying application as a requirement for REX. Improvement comes from reviewed software changes and better execution strategies.
+
+## Design principles
+
+- **Local first:** own storage and conventional processing; use remote services only when needed.
+- **Provider independence:** maintain a canonical conversation and execution model with provider-specific adapters.
+- **Modularity:** each capability has explicit, versioned interfaces, isolated dependencies and independent tests.
+- **REX from day one:** instrument execution at the application level from the first request, including requests handled without inference.
+- **Reuse before regeneration:** prefer validated, suitable local functions over repeatedly generating code.
+- **First-class local responses:** local modules can produce messages, files and structured UI components in the same conversation as model responses.
+- **Cost visibility:** make usage and estimated charges inspectable; avoid unnecessary routing calls or hidden model escalation.
+- **Privacy and control:** credentials never enter prompts, logs or version control; file access and actions are scoped and auditable.
+- **Design for later, build for now:** establish extension points before dependent features, not speculative implementations of every future module. Minimise architectural backtracking without promising that all future refactoring can be avoided.
+
+## How execution should work
+
+1. Establish the request's conversation, project and permission scope.
+2. Recognise safe, unambiguous local operations or retrieve relevant reusable definitions.
+3. If interpretation or reasoning is required, call an appropriate model with only the relevant context and capabilities.
+4. Execute authorised operations, validate results and return a conversation message, structured UI component or artifact.
+5. Record execution, usage and outcomes in REX, including failures and fallback paths.
+
+Direct local dispatch must not silently override ambiguous or contextual requests. For instance, a simple weather forecast may need only a weather service request, while advice about whether to change travel plans may require inference. Local results remain accessible to subsequent model turns.
+
+## REX and continuous optimisation
+
+REX is a foundational execution and optimisation mechanism, not a later feature or an instruction the model must remember to follow.
+
+CONDUIT will collect structured operational records automatically: model/provider calls, token usage where reported, estimated costs, local operations, tool calls, repeated execution patterns, errors, retries, reusable selection and validation outcomes. Logging must not require extra inference. The system cannot infer or record private model reasoning; it records observable execution and any explicitly supplied rationale separately.
+
+The intended improvement cycle is:
+
+1. CONDUIT records operational evidence locally.
+2. Local analysis identifies repeated or expensive patterns.
+3. The user exports relevant, redacted records for review in an existing AI subscription or another chosen analysis environment.
+4. A reusable or other optimisation is designed, tested and committed through a reviewed development process.
+5. CONDUIT installs or loads the approved version and measures actual utilisation, reliability and estimated savings.
+
+For a repeated Word header edit, memory or local discovery identifies a short tool definition. A model may interpret the request and supply parameters, but the registered function performs the actual edit locally. The source code need not enter the prompt. Fully deterministic requests can eventually avoid inference altogether.
+
+REX should support deterministic, hybrid and inference-dependent optimisations. Savings must be measured against comparable outcomes, not assumed from token counts alone. See the [REX roadmap](docs/ROADMAP.md#rex-foundation-and-optimisation).
+
+## Distribution strategy
+
+The first interface will be a responsive local web application, accessible through a browser. The backend, execution engine, persistence and frontend must not be coupled to a specific deployment shell.
+
+- **Local web:** initial development and primary testing environment; bind to localhost by default.
+- **Windows executable (.exe):** package the same core application for convenient desktop installation and launch, rather than build a second application.
+- **PWA:** conditional installable web client for desktop and mobile if the user elects to host the web app. Requires appropriate secure hosting, authentication and browser support. Remote access must not implicitly grant unrestricted local file or system access.
+
+The exact frontend, backend and packaging technologies remain to be selected before implementation.
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [README.md](README.md) | Purpose, scope, design principles and project status |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Sequencing, foundation requirements, phase gates and acceptance criteria |
+
+## Repository layout
+
+```
+README.md          project overview
+docs/
+  ROADMAP.md       development plan and architectural commitments
+```
+
+This is the documentation-only initial layout. Application, tests, architecture records, changelog and module documentation will be introduced as needed. The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
+
+## Requirements and installation
+
+Not applicable yet. No runnable application, installation process, supported build or API key setup is available.
+
+## Known issues and version history
+
+No application exists to test. Implementation defects, limitations and compatibility findings will be tracked in GitHub issues and release documentation as development progresses.
+
+| Version / stage | Summary | Result |
+|---|---|---|
+| Planning | Initial README and roadmap; purpose and architectural direction established | Documentation only; not a software release |
+
+## Development notes
+
+- Features are only called working when tested against their acceptance criteria; stable releases require validation on the target environment.
+- Changes should preserve core contracts or provide explicit versioning and migration plans.
+- Reusables must be independently testable, versioned and reversible.
+- Architecture decisions, known limitations, meaningful deviations and validation evidence should be documented as development progresses.
+- Do not commit API keys, private conversation data, REX logs or local application databases.
