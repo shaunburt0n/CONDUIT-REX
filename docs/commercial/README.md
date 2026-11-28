@@ -1,7 +1,7 @@
 # Commercial research — deferred exploration
 
 > [!IMPORTANT]
-> Personal use comes first. CONDUIT and REX are in pre-development; neither has demonstrated working functionality, savings, customer demand or commercial viability. The product lead explicitly considers expansion a distant possibility. This directory is a record of ideas to revisit, not a business plan, sales initiative, roadmap expansion or commitment to commercialise.
+> Personal use comes first. CONDUIT has an initial development shell with a local execution/REX check; neither product has demonstrated real-world savings, customer demand or commercial viability. The product lead explicitly considers expansion a distant possibility. This directory is a record of ideas to revisit, not a business plan, sales initiative, roadmap expansion or commitment to commercialise.
 
 [Back to project README](../../README.md)
 
