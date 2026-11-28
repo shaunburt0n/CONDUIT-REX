@@ -9,6 +9,22 @@ Applies to the entire repository. Shared instructions for ChatGPT, Claude and ot
 - Start with [README.md](README.md), [Part 1 roadmap](docs/ROADMAP.md) and the relevant code/tests. Consult [design notes](docs/design/) for UI work and the [contribution record](docs/CONTRIBUTION_RECORD.md) for attribution. [Part 2](docs/commercial/ROADMAP.md) and [commercial research](docs/commercial/README.md) are deferred.
 - Follow the product lead's current explicit task and scope. Raise conflicts between instructions or material changes to established direction before implementing them. Do not treat suggestions, research, mockups or another agent's recommendations as approval.
 
+## Roles and division of responsibilities
+
+Established by the product lead on 28 November 2026.
+
+| Role | Responsibility |
+|---|---|
+| Product lead — shaunburt0n | Owns the vision, requirements, priorities, scope, architectural approvals, resolution of substantive disagreements and release decisions. |
+| Technical lead — Claude (Anthropic) | Leads engineering proposals, implementation planning, architecture, code quality, testing and technical delivery within authorised scope. |
+| Deputy product manager (Deputy PM) — ChatGPT (OpenAI) | Leads product alignment, requirements refinement, research, documentation, acceptance criteria, development continuity and preservation of the product lead's original intent. Also contributes technically when directed. |
+
+The product lead assigned these complementary roles because ChatGPT has accumulated context about the project's conception and the lead's intentions, whilst the lead generally prefers Claude's engineering output and workflow. The existing ChatGPT-written implementation is a useful starting point, not a mandate to preserve defects or a reason to reimplement it.
+
+These roles establish primary responsibilities, not exclusive ownership of files or unilateral decision-making authority. Claude should lead technical recommendations; ChatGPT should defer to sound engineering judgement unless there is a material concern. Both may challenge proposals constructively, and both remain subject to the same cross-contributor review and approval rules below. Neither role overrides the product lead's decisions. Do not infer approval for a change from either agent's role.
+
+Use the repository to transfer context between contributors; do not assume either agent can inspect the other's conversations or uncommitted work.
+
 ## Product priorities
 
 CONDUIT is a personal, local-first, provider-independent AI environment, the reference implementation and proving ground for REX. REX is the primary long-term focus: observe real execution, identify avoidable inference and repeated work, introduce tested reusable capabilities, and measure outcomes.
