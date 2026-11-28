@@ -34,7 +34,7 @@ CONDUIT is being developed as a product, not simply a bespoke tool for its creat
 
 The product should remain useful to someone who has never participated in its development: documented setup, understandable configuration, predictable updates, portable data and transparent costs are part of that objective. Organisational use may additionally require managed access, shared or isolated workspaces, configurable execution and provider policies, and auditable operations. Those requirements are future capabilities, not claims of current enterprise readiness or commitments to commercial release.
 
-See the [external adoption and organisational readiness roadmap](docs/ROADMAP.md#product-adoption-and-organisational-readiness).
+See [Part 1 — Build and validate](docs/ROADMAP.md) for current development and [Part 2 — Business and external adoption](docs/commercial/ROADMAP.md) for the deferred commercial roadmap. Part 2 requires a separate decision after reviewing real personal-use evidence.
 
 ## Scope
 
@@ -127,7 +127,8 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | Document | Purpose |
 |---|---|
 | [README.md](README.md) | Purpose, scope, design principles and project status |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Sequencing, foundation requirements, phase gates and acceptance criteria |
+| [Roadmap Part 1](docs/ROADMAP.md) | Active: build CONDUIT and REX, validate through personal use |
+| [Roadmap Part 2](docs/commercial/ROADMAP.md) | Deferred: business, external adoption and commercial decision gates |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
 | [docs/commercial/README.md](docs/commercial/README.md) | Deferred commercial hypotheses and initial research; not implementation scope |
 
@@ -136,9 +137,9 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 ```
 README.md          project overview
 docs/
-  ROADMAP.md       development plan and architectural commitments
+  ROADMAP.md       Part 1: build and validate
   CONTRIBUTION_RECORD.md  material contributions and evidence
-  commercial/      deferred commercial research
+  commercial/      Part 2 roadmap and deferred commercial research
 ```
 
 This is the documentation-only initial layout. Application, tests, architecture records, changelog and module documentation will be introduced as needed. The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
