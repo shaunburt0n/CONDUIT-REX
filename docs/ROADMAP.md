@@ -1,14 +1,16 @@
-# CONDUIT — Development roadmap
+# CONDUIT / REX — Part 1: Build and validate
 
 > **Status:** Planning (28 November 2026). No application code or release exists. All phases are proposed and their acceptance criteria are untested.
 
-[Back to README](../README.md)
+[Back to README](../README.md) · [Part 2 — Business and external adoption (deferred)](commercial/ROADMAP.md)
 
 ## Purpose and delivery approach
 
 The project exists to build a provider-independent AI product, initially for personal use, that can combine language-model inference with local software, retain control over data and execution, and reduce unnecessary API costs through measured reuse. See the [purpose and scope](../README.md#purpose) for the full motivation.
 
 The creator's personal installation is the first proving ground, not a permanent limit on the intended audience. External individual use and potential organisational deployment are product directions; they do not require a multi-user or hosted service in the initial MVP. Product direction, approvals and release decisions remain with the project lead; ChatGPT contributes under that direction. See [project leadership and contributions](../README.md#project-leadership-and-contributions).
+
+**Part 1 is the active development roadmap.** Its objective is a useful personal product and credible evidence of REX effectiveness. Commercial investigation and external delivery are explicitly separated into Part 2; they are not requirements to complete Part 1. Preserve future integration seams without building commercial infrastructure prematurely.
 
 Chat is the first user-facing capability. REX is a foundational requirement, not a post-launch module. Later capabilities should attach to established interfaces rather than require a different application, storage model or conversation format.
 
@@ -26,7 +28,7 @@ Phase order indicates dependencies and priorities, not delivery dates. A phase m
 | 5 | Windows executable (.exe), packaging and desktop integration | Planned |
 | 6 | Optional hosted web app and PWA | Conditional |
 | 7 | Optional voice and further capability expansion | Future |
-| Product track | External individual adoption and potential organisational readiness; foundations from phase 0, delivery subject to approval | Future / cross-cutting |
+| Evidence gate | Personal-use validation and decision whether to consider Part 2 | Planned |
 
 ## Phase 0 — Foundation design
 
@@ -155,31 +157,22 @@ Only proceed if the user elects to make CONDUIT accessible beyond its host PC. A
 
 **Exit gate:** voice sessions are controllable, their costs and limitations are visible, and existing text/local workflows continue functioning. Voice is not a dependency of earlier releases.
 
+## Part 1 exit gate — personal-use evidence
+
+Personal use is the proving ground. Gather evidence progressively from the first real API call; do not wait until all optional modules are complete.
+
+- A useful, reliable personal CONDUIT installation, with REX instrumentation and an approved reusable execution path.
+- Real workload observations, including task frequency, eligible inference spend, model selection, errors, retries and fallback.
+- Repeatable matched comparisons of baseline execution versus reuse on representative personal tasks, using comparable acceptance criteria. Measure input/output tokens, monetary cost, latency, quality and success rates.
+- Account for discovery, routing, validation, implementation and maintenance effort. Separate REX-specific improvements from caching, model changes and billing-model changes.
+- Evidence of reusable portability and documented integration seams; assess whether REX could operate outside CONDUIT without requiring a commercial deployment.
+- Record limitations, counterexamples and unresolved risks; no predetermined savings threshold or duration is assumed.
+
+The product lead reviews the evidence and decides whether to continue improving the personal product, narrow the REX scope or authorise investigation under Part 2. Completion of optional voice or PWA functionality is not required if the relevant evidence is sufficient. Completion of Part 1 does not automatically authorise Part 2.
+
 ## Product adoption and organisational readiness
 
-**Deferred direction, not current delivery scope.** Personal use and credible measured REX results are the first priority. Commercial expansion, standalone commercial delivery and managed API services are distant possibilities requiring a separate product-lead decision after personal validation. The [commercial research area](commercial/README.md) records these hypotheses without adding implementation commitments.
-
-This is a cross-cutting product track, not a commitment to build an enterprise platform or a hosted SaaS. Establish the relevant boundaries during phase 0, exercise them in personal use, and schedule wider deployment only after the project lead approves the scope and readiness criteria. External individual releases need not wait for every optional feature.
-
-### External individual use
-
-- Repeatable installation and onboarding on supported systems, with user-supplied provider credentials where appropriate and clear cost estimates.
-- Configurable data and storage locations, migration, export, deletion and backup/recovery; no reliance on the creator's personal accounts, machine or files.
-- Documented dependencies, accessibility, known limitations, update integrity and support expectations.
-- Before distribution: review dependency licences, provider and external service terms, product licensing, privacy disclosures and release/security maintenance responsibilities.
-
-**Readiness gate:** independent users can install, configure, use, update and recover the product without developer intervention on the declared supported configuration. Distribution terms and security limitations are documented and approved.
-
-### Potential organisational use
-
-- Evaluate deployment modes separately: individual managed installations, organisation-hosted services and, only if explicitly chosen, shared or multi-tenant hosting. No SaaS or multi-tenancy requirement for the MVP.
-- Scope identities, roles, workspaces, files, memory, provider credentials, budgets, REX and reusable execution to authorised users and resources. Default deny across boundaries; enforce authorisation on the server/execution side, not just in the UI.
-- Allow centrally managed configuration and policies, including provider/model allowlists, approved connectors and reusable packages, access revocation and budget allocation.
-- Support appropriately scoped audit and usage reporting with configurable retention, export, redaction and access controls. Operational telemetry must not become unrestricted employee monitoring or expose private prompts/files by default.
-- Evaluate identity integration, data handling and residency, encryption, backups, incident response, dependency maintenance, update distribution and applicable organisational/legal obligations before deployment. Compliance, certification, scale and service levels are not assumed.
-- Preserve the local-first personal edition and avoid imposing organisational infrastructure costs on individual users.
-
-**Readiness gate:** the intended deployment model, security and privacy requirements are agreed; cross-user/workspace isolation, permission enforcement, revocation, recovery and audit access are independently tested; relevant organisational approvals and support arrangements are in place before operational use.
+The detailed external adoption and commercial roadmap has moved to [Part 2 — Business and external adoption](commercial/ROADMAP.md#product-adoption-and-organisational-readiness). Future-proofing contracts remain in Part 1; organisational functionality, commercial pilots and managed services are deferred.
 
 ## REX foundation and optimisation
 
@@ -213,12 +206,13 @@ Savings are estimates unless supported by matched before/after evidence. Include
 
 ## Proposed repository layout
 
-Only planning documentation exists at this stage: the README, roadmap and [contribution record](CONTRIBUTION_RECORD.md). The following is a proposed future layout, not a claim that directories have been created.
+Only planning documentation exists at this stage: the README, both roadmap parts, the [contribution record](CONTRIBUTION_RECORD.md) and [commercial research](commercial/README.md). The following is a proposed future layout, not a claim that directories have been created.
 
 ```
 README.md
 docs/
-  ROADMAP.md
+  ROADMAP.md            Part 1: build and validate
+  commercial/           Part 2 roadmap and deferred research
   CONTRIBUTION_RECORD.md  contribution attribution and evidence
   ARCHITECTURE.md       core contracts and dependency boundaries
   decisions/            architecture decision records
