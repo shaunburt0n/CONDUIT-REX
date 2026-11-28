@@ -1,6 +1,6 @@
 # CONDUIT / REX — Part 1: Build and validate
 
-> **Status:** Planning (28 November 2026). No application code or release exists. All phases are proposed and their acceptance criteria are untested.
+> **Status:** v0.0.1 development shell (28 November 2026). The product lead authorised an initial runnable shell. Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Four local backend tests passed; browser/Windows validation remains outstanding.
 
 [Back to README](../README.md) · [Part 2 — Business and external adoption (deferred)](commercial/ROADMAP.md)
 
@@ -20,7 +20,7 @@ Phase order indicates dependencies and priorities, not delivery dates. A phase m
 
 | Phase | Scope | Status |
 |---|---|---|
-| 0 | Architecture, contracts, security and acceptance criteria | Planning |
+| 0 | Architecture, contracts, security and acceptance criteria | In progress; initial shell spike |
 | 1 | Local web chat MVP, first provider, persistence, REX and usage | Planned |
 | 2 | Local execution, reusable registry implementation and REX review workflow | Planned |
 | 3 | Memory, projects, files and context optimisation | Planned |
@@ -32,7 +32,7 @@ Phase order indicates dependencies and priorities, not delivery dates. A phase m
 
 ## Phase 0 — Foundation design
 
-Before implementation, document the core boundaries, data ownership, threat model, selected technology stack and initial acceptance tests. A React/TypeScript frontend, Python/FastAPI backend and SQLite database are candidates, not committed decisions. Choose components that are free to self-host for the baseline personal deployment, suitable for Windows packaging and viable for potential redistribution. Evaluate dependency and provider licensing/terms before external release, without selecting a product licence or business model prematurely.
+Before substantive provider, persistence and execution implementation, document the core boundaries, data ownership, threat model, selected technology stack and initial acceptance tests. v0.0.1 uses a dependency-light HTML/CSS/JavaScript frontend with FastAPI/Uvicorn and a local JSONL REX event writer. This is a reversible shell decision; no final frontend framework or persistence engine has been selected. A React/TypeScript frontend, Python/FastAPI backend and SQLite database are candidates, not committed decisions. Choose components that are free to self-host for the baseline personal deployment, suitable for Windows packaging and viable for potential redistribution. Evaluate dependency and provider licensing/terms before external release, without selecting a product licence or business model prematurely.
 
 The logical architecture must support:
 
@@ -206,7 +206,7 @@ Savings are estimates unless supported by matched before/after evidence. Include
 
 ## Proposed repository layout
 
-Only planning documentation exists at this stage: the README, both roadmap parts, the [contribution record](CONTRIBUTION_RECORD.md) and [commercial research](commercial/README.md). The following is a proposed future layout, not a claim that directories have been created.
+The repository now contains the initial shell, tests and planning documentation. The following is a proposed future layout; not all listed directories exist.
 
 ```
 README.md
