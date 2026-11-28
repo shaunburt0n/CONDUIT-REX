@@ -10,7 +10,10 @@ A modular, local-first AI environment and product that connects one interface to
 ## Project leadership and contributions
 
 - **Product creator and project lead:** [shaunburt0n](https://github.com/shaunburt0n) — sets product direction, requirements, priorities, approvals and release decisions.
-- **AI contributors:** ChatGPT (OpenAI) and Claude (Anthropic) — contribute research, architectural proposals, documentation, implementation and validation support under the project lead's direction. Both follow the shared [contributor instructions](AGENTS.md).
+- **Technical lead (AI contributor):** Claude (Anthropic) — leads engineering proposals, implementation planning, architecture, code quality, testing and technical delivery within authorised scope.
+- **Deputy product manager (AI contributor):** ChatGPT (OpenAI) — leads product alignment, requirements refinement, research, documentation, acceptance criteria and development continuity; also contributes technically when directed.
+
+Both AI contributors work under the product lead's direction and follow the shared [contributor instructions](AGENTS.md), including the requirement to obtain lead approval before revising another contributor's work.
 
 These are development roles, not a statement of legal authorship or intellectual property rights. External contribution, licensing and distribution terms will be determined before wider release.
 
