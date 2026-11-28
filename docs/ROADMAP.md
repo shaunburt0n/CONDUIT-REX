@@ -157,6 +157,8 @@ Only proceed if the user elects to make CONDUIT accessible beyond its host PC. A
 
 ## Product adoption and organisational readiness
 
+**Deferred direction, not current delivery scope.** Personal use and credible measured REX results are the first priority. Commercial expansion, standalone commercial delivery and managed API services are distant possibilities requiring a separate product-lead decision after personal validation. The [commercial research area](commercial/README.md) records these hypotheses without adding implementation commitments.
+
 This is a cross-cutting product track, not a commitment to build an enterprise platform or a hosted SaaS. Establish the relevant boundaries during phase 0, exercise them in personal use, and schedule wider deployment only after the project lead approves the scope and readiness criteria. External individual releases need not wait for every optional feature.
 
 ### External individual use
