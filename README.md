@@ -131,6 +131,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [Roadmap Part 2](docs/commercial/ROADMAP.md) | Deferred: business, external adoption and commercial decision gates |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
 | [docs/commercial/README.md](docs/commercial/README.md) | Deferred commercial hypotheses and initial research; not implementation scope |
+| [Sites mockup review](docs/design/SITES_MOCKUP_V0.0.1.md) | v0.0.1 interactive design reference, fidelity review and suggested refinements |
 
 ## Repository layout
 
@@ -140,6 +141,7 @@ docs/
   ROADMAP.md       Part 1: build and validate
   CONTRIBUTION_RECORD.md  material contributions and evidence
   commercial/      Part 2 roadmap and deferred commercial research
+  design/          UI design references and review notes
 ```
 
 The development shell adds `backend/` (FastAPI and REX logging), `frontend/` (HTML, CSS and JavaScript), `tests/`, `requirements.txt` and `requirements-dev.txt`. The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
