@@ -28,6 +28,8 @@ The application owns the conversation, memory, execution, permissions and tool d
 
 ## Product direction
 
+**Current priority: personal use and real evidence.** CONDUIT is the personal reference implementation, delivery vehicle and testing environment for REX. REX is the primary prospective commercial proposition, but neither commercial expansion nor a managed service is a current development commitment. Any wider direction is contingent on credible personal-use results and a subsequent explicit decision by the product lead. Deferred hypotheses and source-linked research are recorded separately in [commercial research](docs/commercial/README.md).
+
 CONDUIT is being developed as a product, not simply a bespoke tool for its creator. The initial personal deployment will serve as a practical proving ground for functionality, reliability, cost and usability. Subsequent distribution to other individuals, and potentially organisations, should be possible without redesigning the core product around one developer's machine, accounts or workflows.
 
 The product should remain useful to someone who has never participated in its development: documented setup, understandable configuration, predictable updates, portable data and transparent costs are part of that objective. Organisational use may additionally require managed access, shared or isolated workspaces, configurable execution and provider policies, and auditable operations. Those requirements are future capabilities, not claims of current enterprise readiness or commitments to commercial release.
@@ -127,6 +129,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [README.md](README.md) | Purpose, scope, design principles and project status |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Sequencing, foundation requirements, phase gates and acceptance criteria |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
+| [docs/commercial/README.md](docs/commercial/README.md) | Deferred commercial hypotheses and initial research; not implementation scope |
 
 ## Repository layout
 
@@ -135,6 +138,7 @@ README.md          project overview
 docs/
   ROADMAP.md       development plan and architectural commitments
   CONTRIBUTION_RECORD.md  material contributions and evidence
+  commercial/      deferred commercial research
 ```
 
 This is the documentation-only initial layout. Application, tests, architecture records, changelog and module documentation will be introduced as needed. The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
