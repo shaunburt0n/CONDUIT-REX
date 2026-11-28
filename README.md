@@ -127,6 +127,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | Document | Purpose |
 |---|---|
 | [README.md](README.md) | Purpose, scope, design principles and project status |
+| [AGENTS.md](AGENTS.md) | Shared operating instructions for AI contributors |
 | [Roadmap Part 1](docs/ROADMAP.md) | Active: build CONDUIT and REX, validate through personal use |
 | [Roadmap Part 2](docs/commercial/ROADMAP.md) | Deferred: business, external adoption and commercial decision gates |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
@@ -137,6 +138,8 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 
 ```
 README.md          project overview
+AGENTS.md          shared AI contributor instructions
+CLAUDE.md          imports AGENTS.md for Claude Code
 docs/
   ROADMAP.md       Part 1: build and validate
   CONTRIBUTION_RECORD.md  material contributions and evidence
