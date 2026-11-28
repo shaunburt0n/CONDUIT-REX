@@ -69,6 +69,12 @@ The discussion provides examples of product scoping, identification of avoidable
 
 The project is not yet evidence of shipping a working product, personally writing production code, achieving token savings or establishing market demand. Those claims must be supported by later implementation and measurement. Similar techniques exist elsewhere; no claim of novelty or research equivalence is made.
 
+## 28 November 2026 — Initial shell
+
+| ID | Contribution and attribution | Significance / resulting decision |
+|---|---|---|
+| C-014 | **Product lead directed:** begin with an empty shell. ChatGPT implemented a limited local web prototype with a disabled composer and one real zero-inference execution check. | v0.0.1 is an incremental technical spike, not a completed MVP. Local backend tests passed; Windows and browser validation remain outstanding. [Shell implementation](https://github.com/shaunburt0n/conduit/commit/4785925632e7773d4183ced3772e4011e21d2cff). |
+
 ## Maintaining this record
 
 Add dated entries when a material contribution occurs: a new requirement, a consequential challenge to an AI proposal, a product or architectural decision, a test finding, a release decision or a measured improvement. Do not log every conversation or routine approval.
