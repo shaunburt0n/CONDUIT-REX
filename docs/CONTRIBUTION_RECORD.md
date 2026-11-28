@@ -33,6 +33,8 @@ The following entries are retrospectively compiled from the project's discussion
 | C-010 | **Product lead identified potential commercial value:** a one-off fee for a capability that reduces token costs. ChatGPT raised support/maintenance trade-offs and proposed REX independence from CONDUIT. | Established a possible commercial hypothesis, not an agreed pricing model. Standalone REX remains a proposed architectural direction for evaluation, not implemented functionality. |
 | C-011 | **Product lead prioritised validation:** continue developing CONDUIT and REX, collect clear numbers, then consider focusing on REX; requested competitor research before pursuing a business plan. | Established evidence-first commercial evaluation. Comparable products and research were discussed; their capabilities and findings have not been independently benchmarked by this project. |
 
+| C-012 | **Product lead clarified:** REX is the primary prospective commercial proposition; CONDUIT is primarily personal utility, a delivery vector and an environment for testing REX. Defined two organisational customer profiles and a possible managed API tier; explicitly deferred expansion pending evidence from personal use. | Documented as unvalidated hypotheses, not a business plan or engineering scope change. See [commercial research](commercial/README.md). |
+
 ### Selected primary discussion excerpts
 
 > “i’d also like to consider REX, i reckon we build in a very lightweight rex that we can pull into my subscription interface for review, to identify where we can MAKE the interface pull locally on any reusables”
