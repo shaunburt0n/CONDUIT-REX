@@ -211,12 +211,13 @@ Savings are estimates unless supported by matched before/after evidence. Include
 
 ## Proposed repository layout
 
-Only the README and roadmap exist in the planning stage. The following is a proposed future layout, not a claim that directories have been created.
+Only planning documentation exists at this stage: the README, roadmap and [contribution record](CONTRIBUTION_RECORD.md). The following is a proposed future layout, not a claim that directories have been created.
 
 ```
 README.md
 docs/
   ROADMAP.md
+  CONTRIBUTION_RECORD.md  contribution attribution and evidence
   ARCHITECTURE.md       core contracts and dependency boundaries
   decisions/            architecture decision records
   CHANGELOG.md          version history and validation
