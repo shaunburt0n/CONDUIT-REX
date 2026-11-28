@@ -6,7 +6,9 @@
 
 ## Purpose and delivery approach
 
-The project exists to build a personal, provider-independent AI environment that can combine language-model inference with local software, retain control over data and execution, and reduce unnecessary API costs through measured reuse. See the [purpose and scope](../README.md#purpose) for the full motivation.
+The project exists to build a provider-independent AI product, initially for personal use, that can combine language-model inference with local software, retain control over data and execution, and reduce unnecessary API costs through measured reuse. See the [purpose and scope](../README.md#purpose) for the full motivation.
+
+The creator's personal installation is the first proving ground, not a permanent limit on the intended audience. External individual use and potential organisational deployment are product directions; they do not require a multi-user or hosted service in the initial MVP. Product direction, approvals and release decisions remain with the project lead; ChatGPT contributes under that direction. See [project leadership and contributions](../README.md#project-leadership-and-contributions).
 
 Chat is the first user-facing capability. REX is a foundational requirement, not a post-launch module. Later capabilities should attach to established interfaces rather than require a different application, storage model or conversation format.
 
@@ -24,10 +26,11 @@ Phase order indicates dependencies and priorities, not delivery dates. A phase m
 | 5 | Windows executable (.exe), packaging and desktop integration | Planned |
 | 6 | Optional hosted web app and PWA | Conditional |
 | 7 | Optional voice and further capability expansion | Future |
+| Product track | External individual adoption and potential organisational readiness; foundations from phase 0, delivery subject to approval | Future / cross-cutting |
 
 ## Phase 0 — Foundation design
 
-Before implementation, document the core boundaries, data ownership, threat model, selected technology stack and initial acceptance tests. A React/TypeScript frontend, Python/FastAPI backend and SQLite database are candidates, not committed decisions. Choose components that are free to self-host and suitable for Windows packaging.
+Before implementation, document the core boundaries, data ownership, threat model, selected technology stack and initial acceptance tests. A React/TypeScript frontend, Python/FastAPI backend and SQLite database are candidates, not committed decisions. Choose components that are free to self-host for the baseline personal deployment, suitable for Windows packaging and viable for potential redistribution. Evaluate dependency and provider licensing/terms before external release, without selecting a product licence or business model prematurely.
 
 The logical architecture must support:
 
@@ -38,6 +41,7 @@ The logical architecture must support:
 - Persistence for conversations, projects, files, memory references, settings, usage and REX records, with versioned schemas and migrations.
 - An application-level event and instrumentation boundary that observes both provider and local operations.
 - An optional integration/scheduling layer that uses the same permissions, execution and REX interfaces.
+- Explicit installation, identity, workspace, configuration, execution-host and policy boundaries that can support later managed deployments. The MVP may use a single local identity and workspace without implementing accounts, organisational administration or shared tenancy.
 
 The dependency direction is clients → application core → declared service contracts → replaceable implementations. Provider SDKs, filesystem details and desktop or web-shell specifics must not leak into the conversation core.
 
@@ -50,13 +54,16 @@ The dependency direction is clients → application core → declared service co
 | Reusables | Stable tool IDs, parameter/result schemas, versions, discovery and invocation boundary, permission and validation metadata |
 | REX | Structured correlated events, execution IDs, timestamps, versioned schema and export path |
 | Memory and retrieval | Context assembly interface, provenance, token budgets, scoped retrieval and replaceable storage |
-| Projects and attachments | Optional project/workspace identifiers, artifact IDs and scoped storage; avoid embedding absolute local paths in portable records |
+| Projects and attachments | Stable workspace scope, optional project identifiers, artifact IDs and scoped storage; avoid embedding absolute local paths in portable records |
 | Editing and branching | Stable message IDs, parent/branch references, immutable execution links; regeneration produces a new response |
 | Cost limits | Provider-reported usage, price snapshots, preflight budgets, configurable enforcement and unknown-cost handling |
 | Background workflows | Shared execution IDs, lifecycle states, cancellation and event reporting independent of a browser session |
 | Desktop distribution | Explicit local configuration and data paths, shell-independent client/core API, isolated platform services |
 | Hosting/PWA | Network boundary, authenticated sessions when remote, scoped permissions, portable client API; no client-side provider keys |
 | Voice | Typed input/output and streaming/event contracts that can accommodate audio later without implementing audio now |
+| External individual adoption | Installation-independent configuration, documented setup, portable data, migration/backup contracts and no hard-coded creator-specific dependencies |
+| Potential organisational use | Explicit principal and workspace/tenant scope, server-side authorisation and policy checks at resource/execution boundaries, scoped credentials and telemetry, host identity, and replaceable identity/storage services; single-user implementation is sufficient initially |
+| Managed reusables | Versioned package provenance, approval and trust metadata, permission declarations, distribution and rollback contracts independent of personal GitHub accounts |
 
 Do not build empty modules just to satisfy a diagram. Specify the seams and verify the MVP does not foreclose them.
 
@@ -148,6 +155,30 @@ Only proceed if the user elects to make CONDUIT accessible beyond its host PC. A
 
 **Exit gate:** voice sessions are controllable, their costs and limitations are visible, and existing text/local workflows continue functioning. Voice is not a dependency of earlier releases.
 
+## Product adoption and organisational readiness
+
+This is a cross-cutting product track, not a commitment to build an enterprise platform or a hosted SaaS. Establish the relevant boundaries during phase 0, exercise them in personal use, and schedule wider deployment only after the project lead approves the scope and readiness criteria. External individual releases need not wait for every optional feature.
+
+### External individual use
+
+- Repeatable installation and onboarding on supported systems, with user-supplied provider credentials where appropriate and clear cost estimates.
+- Configurable data and storage locations, migration, export, deletion and backup/recovery; no reliance on the creator's personal accounts, machine or files.
+- Documented dependencies, accessibility, known limitations, update integrity and support expectations.
+- Before distribution: review dependency licences, provider and external service terms, product licensing, privacy disclosures and release/security maintenance responsibilities.
+
+**Readiness gate:** independent users can install, configure, use, update and recover the product without developer intervention on the declared supported configuration. Distribution terms and security limitations are documented and approved.
+
+### Potential organisational use
+
+- Evaluate deployment modes separately: individual managed installations, organisation-hosted services and, only if explicitly chosen, shared or multi-tenant hosting. No SaaS or multi-tenancy requirement for the MVP.
+- Scope identities, roles, workspaces, files, memory, provider credentials, budgets, REX and reusable execution to authorised users and resources. Default deny across boundaries; enforce authorisation on the server/execution side, not just in the UI.
+- Allow centrally managed configuration and policies, including provider/model allowlists, approved connectors and reusable packages, access revocation and budget allocation.
+- Support appropriately scoped audit and usage reporting with configurable retention, export, redaction and access controls. Operational telemetry must not become unrestricted employee monitoring or expose private prompts/files by default.
+- Evaluate identity integration, data handling and residency, encryption, backups, incident response, dependency maintenance, update distribution and applicable organisational/legal obligations before deployment. Compliance, certification, scale and service levels are not assumed.
+- Preserve the local-first personal edition and avoid imposing organisational infrastructure costs on individual users.
+
+**Readiness gate:** the intended deployment model, security and privacy requirements are agreed; cross-user/workspace isolation, permission enforcement, revocation, recovery and audit access are independently tested; relevant organisational approvals and support arrangements are in place before operational use.
+
 ## REX foundation and optimisation
 
 ### Minimum instrumentation
@@ -156,7 +187,7 @@ REX is application-level telemetry, not a model-generated narrative. The core mu
 
 Capture where applicable:
 
-- Request/execution ID, conversation/project reference, parent event, timestamps and event schema version.
+- Request/execution ID, conversation/project reference, authorised principal/workspace scope and execution host where applicable, parent event, timestamps and event schema version.
 - Execution route (local, provider, hybrid), provider/model, tool/reusable ID and version.
 - Status, latency, failures, retries, validation outcome and fallback route.
 - Input/output/cached/reasoning usage as reported by the provider, without double-counting nested token categories.
@@ -164,7 +195,7 @@ Capture where applicable:
 - Reusable candidates, selected capability, utilisation and outcome where observable.
 - Optional redacted task summaries, operation signatures and references to approved artifacts or generated scripts when useful for review.
 
-Never equate instrumentation with access to hidden reasoning. Do not store API keys, authentication headers or sensitive content in standard logs. Raw prompts, tool parameters, generated scripts and outputs can contain secrets or personal data; default to metadata and redacted summaries, with explicit opt-in for fuller diagnostics. Exports must be reviewable, filterable and redacted before sharing. Logging failures should be surfaced without silently duplicating side effects.
+Never equate instrumentation with access to hidden reasoning. Do not store API keys, authentication headers or sensitive content in standard logs. Raw prompts, tool parameters, generated scripts and outputs can contain secrets or personal data; default to metadata and redacted summaries, with explicit opt-in for fuller diagnostics. Exports must be reviewable, filterable and redacted before sharing. In managed deployments, access, retention and export destinations must also respect organisational policy; external AI review is optional and requires appropriate permission. Logging failures should be surfaced without silently duplicating side effects.
 
 ### Review and deployment cycle
 
@@ -209,7 +240,8 @@ Local data, secrets, logs, caches and user files must live outside committed sou
 - Prefer small, reversible changes with tests at each interface boundary.
 - Document architectural deviations and migrations; do not hide breaking changes behind a version bump.
 - Maintain a changelog, issue references, reproducible setup instructions and known limitations once implementation begins.
-- No mandatory paid infrastructure; assess any optional service's terms, costs and privacy implications before adoption.
+- No mandatory paid infrastructure for the baseline personal deployment; assess any optional service's terms, costs and privacy implications before adoption. Wider deployment costs and obligations must be evaluated separately.
+- Record contributor responsibilities, product lead approvals and external release readiness; do not assume that internal validation establishes suitability for third-party or organisational use.
 - Review the roadmap when actual usage or REX evidence warrants a change.
 
 [Back to README](../README.md)
