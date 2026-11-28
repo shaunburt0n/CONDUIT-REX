@@ -1,6 +1,6 @@
 # CONDUIT / REX — Part 1: Build and validate
 
-> **Status:** v0.0.1 development shell (28 November 2026). The product lead authorised an initial runnable shell. Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Four local backend tests passed; browser/Windows validation remains outstanding.
+> **Status:** v0.0.1 development shell (28 November 2026). The product lead authorised an initial runnable shell. Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Local backend tests pass; browser/Windows validation remains outstanding. See the [changelog](CHANGELOG.md) for later unreleased changes.
 
 [Back to README](../README.md) · [Part 2 — Business and external adoption (deferred)](commercial/ROADMAP.md)
 

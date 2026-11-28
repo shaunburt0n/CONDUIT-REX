@@ -51,7 +51,7 @@ check.addEventListener('click', async () => {
     const response = await fetch('/api/shell/check', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'});
     const result = await response.json();
     if (!response.ok) throw new Error(result.detail || 'Execution check failed');
-    displayMessage('LOCAL · REX RECORDED', result.message.text);
+    displayMessage(result.rex_logged ? 'LOCAL · REX RECORDED' : 'LOCAL · REX NOT RECORDED', result.message.text);
   } catch (error) {
     displayMessage('LOCAL · ERROR', error.message);
   } finally {
