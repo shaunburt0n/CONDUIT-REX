@@ -5,7 +5,7 @@ A modular, local-first AI environment and product that connects one interface to
 > [!IMPORTANT]
 > **Development and AI disclosure:** CONDUIT is a human-led product. ChatGPT (OpenAI) is an AI contributor to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI sponsorship or endorsement.
 
-> **Status:** Planning / pre-development (28 November 2026). No application code or working builds exist. All capabilities described here are design objectives. See the [development roadmap](docs/ROADMAP.md).
+> **Status:** v0.0.1 development shell (28 November 2026). Local web UI and a zero-inference execution check are implemented. Backend tests pass; browser and Windows validation remain outstanding. No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
 ## Project leadership and contributions
 
@@ -142,19 +142,41 @@ docs/
   commercial/      Part 2 roadmap and deferred commercial research
 ```
 
-This is the documentation-only initial layout. Application, tests, architecture records, changelog and module documentation will be introduced as needed. The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
+The development shell adds `backend/` (FastAPI and REX logging), `frontend/` (HTML, CSS and JavaScript), `tests/`, `requirements.txt` and `requirements-dev.txt`. The proposed future structure is described in the [roadmap](docs/ROADMAP.md#proposed-repository-layout).
 
 ## Requirements and installation
 
-Not applicable yet. No runnable application, installation process, supported build or API key setup is available.
+### Run the development shell (Windows)
+
+Install Python 3.10 or later and Git, then run these commands in PowerShell from the repository clone:
+
+```powershell
+git clone https://github.com/shaunburt0n/conduit.git
+cd conduit
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m backend
+```
+
+Open **http://127.0.0.1:8765** in a browser. Use **Run local execution check** to verify that a non-model response can enter the conversation and produce a REX record. On Windows the log defaults to `%LOCALAPPDATA%\Conduit\rex\events.jsonl`. No API key or paid inference is required. Stop the server with Ctrl+C. The server binds only to loopback by default; remote access is not supported.
+
+For backend tests:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+This is a development shell, not a stable release. The composer is deliberately disabled; provider integration, actual chat streaming, conversation persistence and full REX lifecycle instrumentation are not yet implemented.
 
 ## Known issues and version history
 
-No application exists to test. Implementation defects, limitations and compatibility findings will be tracked in GitHub issues and release documentation as development progresses.
+The shell has passed four local backend tests covering static serving/status, a correlated zero-inference REX event, cross-origin/host rejection and logging failure. JavaScript syntax was checked locally. The available browser runtime could not navigate to loopback; visual and interaction tests on Windows are outstanding. No stable build is claimed.
 
 | Version / stage | Summary | Result |
 |---|---|---|
-| Planning | Initial README and roadmap; purpose and architectural direction established | Documentation only; not a software release |
+| Planning | Initial README and roadmap; purpose and architectural direction established | Documentation only |
+| 0.0.1 | Local web shell, status endpoint, zero-inference check and JSONL REX telemetry | Development; backend tests passed, Windows/browser unverified |
 
 ## Development notes
 
