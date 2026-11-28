@@ -1,11 +1,18 @@
 # CONDUIT
 
-A modular, local-first personal AI environment that connects one interface to language models, local software, tools and data. CONDUIT aims to make AI useful without requiring inference for every operation, and to reduce avoidable API expenditure over time through REX and reusable local capabilities.
+A modular, local-first AI environment and product that connects one interface to language models, local software, tools and data. Initially developed for individual use, CONDUIT is intended to retain a path to wider personal adoption and potential organisational deployment. CONDUIT aims to make AI useful without requiring inference for every operation, and to reduce avoidable API expenditure over time through REX and reusable local capabilities.
 
 > [!IMPORTANT]
-> **AI disclaimer:** CONDUIT is designed and developed with AI assistance. Contributions must be reviewed, tested and validated before they are treated as reliable.
+> **Development and AI disclosure:** CONDUIT is a human-led product. ChatGPT (OpenAI) is an AI contributor to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI sponsorship or endorsement.
 
 > **Status:** Planning / pre-development (28 November 2026). No application code or working builds exist. All capabilities described here are design objectives. See the [development roadmap](docs/ROADMAP.md).
+
+## Project leadership and contributions
+
+- **Product creator and project lead:** [shaunburt0n](https://github.com/shaunburt0n) — sets product direction, requirements, priorities, approvals and release decisions.
+- **AI contributor:** ChatGPT (OpenAI) — contributes research, architectural proposals, documentation, implementation and validation support under the project lead's direction.
+
+These are development roles, not a statement of legal authorship or intellectual property rights. External contribution, licensing and distribution terms will be determined before wider release.
 
 ## Purpose
 
@@ -16,6 +23,14 @@ The wider purpose is to build an intelligent environment that uses language mode
 For example, a straightforward weather lookup can be handled by conventional software and displayed in chat; a routine Word document header edit can invoke an existing tested function instead of generating a new script; an ambiguous or complex technical task can still use a capable reasoning model.
 
 The application owns the conversation, memory, execution, permissions and tool definitions. Inference providers supply capabilities rather than dictate the application's architecture.
+
+## Product direction
+
+CONDUIT is being developed as a product, not simply a bespoke tool for its creator. The initial personal deployment will serve as a practical proving ground for functionality, reliability, cost and usability. Subsequent distribution to other individuals, and potentially organisations, should be possible without redesigning the core product around one developer's machine, accounts or workflows.
+
+The product should remain useful to someone who has never participated in its development: documented setup, understandable configuration, predictable updates, portable data and transparent costs are part of that objective. Organisational use may additionally require managed access, shared or isolated workspaces, configurable execution and provider policies, and auditable operations. Those requirements are future capabilities, not claims of current enterprise readiness or commitments to commercial release.
+
+See the [external adoption and organisational readiness roadmap](docs/ROADMAP.md#product-adoption-and-organisational-readiness).
 
 ## Scope
 
@@ -38,15 +53,18 @@ The first usable release will be a locally hosted, browser-based chat applicatio
 | Automation | Local scheduling, monitoring and conditional notifications |
 | Distribution | Browser-based interface first, then a Windows executable (.exe); PWA if web hosting is enabled |
 | Voice | Optional future voice input/output and customisation through compatible adapters |
+| External adoption | Repeatable installations for other individuals, portable configuration and data, documented upgrades and support boundaries |
+| Organisational use | Potential managed deployments, identity and workspace isolation, policy controls, approved reusable distribution and scoped audit/usage reporting |
 
 ### Boundaries
 
-- No mandatory cloud hosting, paid infrastructure, subscriptions or proprietary runtime dependencies outside chosen inference providers and optional external services. Electricity, hardware, API usage and optional hosting are real costs.
+- No mandatory cloud hosting, paid infrastructure, subscriptions or proprietary runtime dependencies for the baseline personal deployment outside chosen inference providers and optional external services. Electricity, hardware, API usage and optional hosting are real costs. Organisational deployments may have additional infrastructure, security, administration and support costs.
 - No expectation of reproducing every feature of an existing AI product at launch.
 - No automatic access to private files, privileged system actions or external accounts without explicit permissions.
 - No automatic installation of unreviewed generated code or reusables.
 - No assumption that future providers share identical features or pricing. Unsupported features must be represented honestly.
 - No model training or self-modifying application as a requirement for REX. Improvement comes from reviewed software changes and better execution strategies.
+- No assumed business model, public release, licence, hosted service or organisational compliance certification. Those decisions remain with the project lead.
 
 ## Design principles
 
@@ -58,6 +76,8 @@ The first usable release will be a locally hosted, browser-based chat applicatio
 - **First-class local responses:** local modules can produce messages, files and structured UI components in the same conversation as model responses.
 - **Cost visibility:** make usage and estimated charges inspectable; avoid unnecessary routing calls or hidden model escalation.
 - **Privacy and control:** credentials never enter prompts, logs or version control; file access and actions are scoped and auditable.
+- **Product portability:** no hard-coded personal accounts, paths, API keys or workflows. Treat identity, workspace, execution host, policy and configuration as explicit boundaries even when the initial installation has only one user.
+- **Deployability:** favour repeatable builds, documented onboarding, accessible interfaces, safe upgrades and recoverable data. Keep the single-user deployment simple while preserving a route to managed deployment.
 - **Design for later, build for now:** establish extension points before dependent features, not speculative implementations of every future module. Minimise architectural backtracking without promising that all future refactoring can be avoided.
 
 ## How execution should work
@@ -96,7 +116,7 @@ The first interface will be a responsive local web application, accessible throu
 - **Windows executable (.exe):** package the same core application for convenient desktop installation and launch, rather than build a second application.
 - **PWA:** conditional installable web client for desktop and mobile if the user elects to host the web app. Requires appropriate secure hosting, authentication and browser support. Remote access must not implicitly grant unrestricted local file or system access.
 
-The exact frontend, backend and packaging technologies remain to be selected before implementation.
+The exact frontend, backend and packaging technologies remain to be selected before implementation. External distribution and managed deployments require separate readiness checks, including dependency licences, provider/service terms, security, privacy and maintenance obligations. The current repository and planning work do not grant public distribution rights.
 
 ## Documentation
 
@@ -134,3 +154,4 @@ No application exists to test. Implementation defects, limitations and compatibi
 - Reusables must be independently testable, versioned and reversible.
 - Architecture decisions, known limitations, meaningful deviations and validation evidence should be documented as development progresses.
 - Do not commit API keys, private conversation data, REX logs or local application databases.
+- Keep product decisions and contributor roles explicit; AI-generated changes are subject to the same review and release criteria as other contributions.
