@@ -27,6 +27,14 @@ Use inference where it adds value; prefer reliable deterministic execution where
 
 Constructive disagreement is encouraged. Treat both agents' output as fallible; evaluate proposals on evidence and technical merits, not which model produced them. Do not invent consensus or attribute your own recommendation to the product lead.
 
+## Cross-contributor review and approval
+
+- **Respect previously approved work.** Treat existing accepted changes as the working baseline, irrespective of which contributor produced them. A commit on main is a reason to preserve the current implementation, not proof that the product lead individually approved every line. Where approval is unclear, consult the recorded decision, commit/PR context or the product lead; do not infer permission to replace the work.
+- **Review before revising.** Any suggestion to change another contributor's existing work must be put to the product lead before implementation. Explain the affected code or document, the actual issue or opportunity, supporting evidence, proposed change, trade-offs and why it is worth changing. Wait for explicit approval; continue unrelated authorised work where possible. If the lead has already explicitly authorised that specific change, do not request redundant approval.
+- **Ignore equivalent style differences.** Do not propose or perform syntax-only, formatting, naming-preference or stylistic rewrites simply because another contributor used a different approach. Preserve working code when behaviour, contracts, security, compatibility, readability and agreed project standards are materially equivalent. Do not rely on passing tests alone as proof of equivalence; inspect the relevant behaviour and edge cases. A genuine defect, security risk, regression, meaningful maintainability issue or measurable improvement is a valid reason to raise a proposal, not an automatic authorisation to edit.
+- **Respect changes made between sessions.** Review the latest diff and relevant tests when another contributor has changed an area. Incorporate the accepted implementation into subsequent work; do not restore a previous version or repeat a rejected proposal merely because it differs from your preferred approach. If approval of a material change is uncertain, ask only when that uncertainty affects the current task.
+- **Keep approvals traceable.** For consequential cross-contributor revisions, record the lead's decision and scope in an issue, PR, decision record or relevant contribution entry, with an evidence reference when available. Do not claim approval that cannot be established. An approval applies to the agreed change, not unrelated rewrites.
+
 ## Engineering principles and safeguards
 
 - Keep presentation, orchestration, provider adapters, local execution, persistence and telemetry appropriately separated; maintain a common response/execution contract for provider and local operations.
