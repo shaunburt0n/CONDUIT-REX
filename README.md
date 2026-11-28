@@ -3,14 +3,14 @@
 A modular, local-first AI environment and product that connects one interface to language models, local software, tools and data. Initially developed for individual use, CONDUIT is intended to retain a path to wider personal adoption and potential organisational deployment. CONDUIT aims to make AI useful without requiring inference for every operation, and to reduce avoidable API expenditure over time through REX and reusable local capabilities.
 
 > [!IMPORTANT]
-> **Development and AI disclosure:** CONDUIT is a human-led product. ChatGPT (OpenAI) is an AI contributor to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI sponsorship or endorsement.
+> **Development and AI disclosure:** CONDUIT is a human-led product. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
 
 > **Status:** v0.0.1 development shell (28 November 2026). Local web UI and a zero-inference execution check are implemented. Backend tests pass; browser and Windows validation remain outstanding. No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
 ## Project leadership and contributions
 
 - **Product creator and project lead:** [shaunburt0n](https://github.com/shaunburt0n) — sets product direction, requirements, priorities, approvals and release decisions.
-- **AI contributor:** ChatGPT (OpenAI) — contributes research, architectural proposals, documentation, implementation and validation support under the project lead's direction.
+- **AI contributors:** ChatGPT (OpenAI) and Claude (Anthropic) — contribute research, architectural proposals, documentation, implementation and validation support under the project lead's direction. Both follow the shared [contributor instructions](AGENTS.md).
 
 These are development roles, not a statement of legal authorship or intellectual property rights. External contribution, licensing and distribution terms will be determined before wider release.
 
@@ -163,7 +163,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m backend
 ```
 
-Open **http://127.0.0.1:8765** in a browser. Use **Run local execution check** to verify that a non-model response can enter the conversation and produce a REX record. On Windows the log defaults to `%LOCALAPPDATA%\Conduit\rex\events.jsonl`. No API key or paid inference is required. Stop the server with Ctrl+C. The server binds only to loopback by default; remote access is not supported.
+Open **http://127.0.0.1:8765** in a browser. Use **Run local execution check** to verify that a non-model response can enter the conversation and produce a REX record. On Windows the log defaults to `%LOCALAPPDATA%\Conduit\rex\events.jsonl`. To store local data elsewhere, set the `CONDUIT_DATA_DIR` environment variable to a folder before starting the server; the log is then written to `<folder>\rex\events.jsonl`. No API key or paid inference is required. Stop the server with Ctrl+C. The server binds only to loopback by default; remote access is not supported.
 
 For backend tests:
 
