@@ -1,0 +1,84 @@
+# Product lead contribution record
+
+> [!NOTE]
+> **Purpose and provenance:** A living record of the product lead's observable contributions to CONDUIT and its REX integration, prepared by ChatGPT as a disclosed AI contributor. It is intended to support accurate attribution, development handovers and a possible future portfolio or case study. It is not an independent employment reference, a professional credential or an endorsement by OpenAI.
+
+[Back to README](../README.md)
+
+## Contributors and attribution
+
+**Product creator and project lead:** [shaunburt0n](https://github.com/shaunburt0n). Responsible for product direction, requirements, priorities, review, approvals and release decisions.
+
+**AI contributor:** ChatGPT (OpenAI). Contributes proposals, research, documentation and, when authorised, implementation and validation support.
+
+This record distinguishes product-lead proposals and decisions from AI proposals and collaborative refinements. It does not attribute AI-generated code to the product lead as personally authored code. It records observable contributions rather than hidden reasoning or inferred personal characteristics.
+
+## 28 November 2026 — Product conception and planning
+
+**Stage:** Pre-development. README and roadmap committed; no application implementation or performance results yet.
+
+The following entries are retrospectively compiled from the project's discussion on 28 November 2026. The quotations are excerpts of the product lead's messages in that discussion, not independently published sources. Repository links establish the resulting documentation, not independent proof of who conceived each idea. The original conversation remains the primary evidence of attribution.
+
+| ID | Contribution and attribution | Significance / resulting decision |
+|---|---|---|
+| C-001 | **Product lead initiated:** questioned whether a personally controlled API interface could be cheaper than a subscription. ChatGPT proposed a modular interface and cost measurement. | Established a practical economic question rather than assuming API billing would be cheaper. The product will collect usage evidence before drawing conclusions. |
+| C-002 | **Product lead clarified:** challenged the description of infrastructure as virtually free, asking whether it could be literally free apart from usage and running the PC. | Established no mandatory paid infrastructure for the baseline personal deployment; external service charges and hardware/electricity remain separate. |
+| C-003 | **Product lead proposed:** integrate a lightweight REX mechanism into the interface and export its logs to an existing subscription environment for review and reusable development. | Separated runtime instrumentation from optimisation analysis, avoiding mandatory extra metered inference for logging or review. |
+| C-004 | **Collaborative refinement:** ChatGPT proposed instrumenting application operations automatically; the product lead recognised the implications of owning the interface and execution boundary. | REX became foundational application telemetry rather than relying on the model to remember to produce logs. |
+| C-005 | **Product lead supplied concrete example and challenged the execution path:** repeated generation of Python for Word header edits; asked whether the API would still need to reason about which reusable to call. ChatGPT proposed a versioned registry and parameterised callable tools. | Clarified that local execution can avoid implementation generation without necessarily eliminating inference used for intent and parameter selection. |
+| C-006 | **Product lead proposed simplification:** use memory of an existing capability to retrieve a reusable rather than defaulting to an elaborate routing hierarchy. | Established short capability references and locally retrieved definitions as an initial strategy; the underlying implementation need not enter model context. |
+| C-007 | **Product lead supplied direct-dispatch example:** ordinary weather queries need not call an LLM. ChatGPT expanded the concept into first-class non-model responses. | The conversation model must support local responses and structured results, with external data requests distinguished from paid language-model inference. |
+| C-008 | **Product lead selected:** CONDUIT as the name; endorsed the modular chat-first approach, required accommodation of future capabilities, specified web → Windows executable → conditional hosted PWA, and required REX from the start. | Defined product sequencing and architectural constraints. ChatGPT drafted the README and roadmap under those requirements. |
+| C-009 | **Product lead directed:** treat CONDUIT as a product with potential for wider individual and organisational use, and explicitly distinguish the human project lead from the AI contributor. | Added portability, identity and workspace boundaries, policy controls, potential managed deployment and release-readiness requirements without expanding the MVP. |
+| C-010 | **Product lead identified potential commercial value:** a one-off fee for a capability that reduces token costs. ChatGPT raised support/maintenance trade-offs and proposed REX independence from CONDUIT. | Established a possible commercial hypothesis, not an agreed pricing model. Standalone REX remains a proposed architectural direction for evaluation, not implemented functionality. |
+| C-011 | **Product lead prioritised validation:** continue developing CONDUIT and REX, collect clear numbers, then consider focusing on REX; requested competitor research before pursuing a business plan. | Established evidence-first commercial evaluation. Comparable products and research were discussed; their capabilities and findings have not been independently benchmarked by this project. |
+
+### Selected primary discussion excerpts
+
+> “i’d also like to consider REX, i reckon we build in a very lightweight rex that we can pull into my subscription interface for review, to identify where we can MAKE the interface pull locally on any reusables”
+
+> “it would still need to call the api to reason that the reusables should be called tho right”
+
+> “yeah so i’m thinking say when editing word header, api knows from memory that it’s done that before, grabs the reusable. less tokens?”
+
+> “for sure, like if i ask it the weather in chat, that would absolutely not need a call”
+
+> “i agree with your modular approach, chat first, but everything we build needs to have space for everything on the roadmap so we aren’t ever backtracking.”
+
+> “let’s consider this is creating a PRODUCT. you’re a contributor, i want that to be clear”
+
+> “we’re gonna work on conduit and thus rex and once we have some clear numbers we can look at focusing in on rex.”
+
+In the weather example, “call” refers to language-model inference in context, not a claim that live forecasts require no external data source.
+
+### Repository evidence
+
+- [Initial README — purpose, scope and design principles](https://github.com/shaunburt0n/conduit/commit/5b7bb7824759ef237b5a5776eb9a555ab141b4fe) (initial documentation).
+- [Initial roadmap](https://github.com/shaunburt0n/conduit/commit/3ecd10576daecdbf3230fe7d92cde94703b868fa) (phase sequencing, foundational REX and future-proofing).
+- [Product direction and contributor roles](https://github.com/shaunburt0n/conduit/commit/8249daf5e08587d437fe30f37af669ba829c01de).
+- [External and organisational adoption requirements](https://github.com/shaunburt0n/conduit/commit/17852c044086b8d998a90d71708e1ced51ca879e).
+- Current documents: [README](../README.md) and [roadmap](ROADMAP.md).
+
+### AI contributor observation (not independent assessment)
+
+The discussion provides examples of product scoping, identification of avoidable computational expenditure, examination of execution boundaries, challenging assumptions, and prioritisation of measurable evidence over premature commercial conclusions. The product lead supplied the REX export/reuse proposal and specific examples that helped clarify the architecture; ChatGPT supplied implementation options, technical caveats and documented the resulting requirements.
+
+The project is not yet evidence of shipping a working product, personally writing production code, achieving token savings or establishing market demand. Those claims must be supported by later implementation and measurement. Similar techniques exist elsewhere; no claim of novelty or research equivalence is made.
+
+## Maintaining this record
+
+Add dated entries when a material contribution occurs: a new requirement, a consequential challenge to an AI proposal, a product or architectural decision, a test finding, a release decision or a measured improvement. Do not log every conversation or routine approval.
+
+Each entry should identify:
+
+- The contribution and its origin (product lead, AI contributor or collaborative).
+- The problem, decision and resulting change.
+- A verifiable evidence reference, ideally an issue, commit, test artifact or approved conversation excerpt.
+- Status: proposed, decided, implemented, tested or measured, as applicable.
+- Any uncertainty, limitations or evidence missing.
+
+Distinguish contemporaneous entries from later reconstructions; retain material corrections rather than rewriting history silently. Quantitative claims must identify their baseline, method and limitations. Record failed experiments and trade-offs where relevant, not only successes. The product lead should review attribution and approve any external sharing. Do not include employer-confidential information, credentials, private user data or unrelated conversation details.
+
+This record is maintained as part of development when relevant project work is being carried out with access to the repository. It does not imply continuous background monitoring.
+
+[Back to README](../README.md)
