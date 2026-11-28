@@ -133,6 +133,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [AGENTS.md](AGENTS.md) | Shared operating instructions for AI contributors |
 | [Roadmap Part 1](docs/ROADMAP.md) | Active: build CONDUIT and REX, validate through personal use |
 | [Roadmap Part 2](docs/commercial/ROADMAP.md) | Deferred: business, external adoption and commercial decision gates |
+| [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Draft Part 1 threat model: assets, threats, controls and security requirements before Phase 1 |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Version history: what changed, why, and how it was tested |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
 | [docs/commercial/README.md](docs/commercial/README.md) | Deferred commercial hypotheses and initial research; not implementation scope |
@@ -148,6 +149,7 @@ CLAUDE.md          imports AGENTS.md for Claude Code
 docs/
   ROADMAP.md       Part 1: build and validate
   CHANGELOG.md     version history and validation
+  THREAT_MODEL.md  draft Part 1 threat model
   CONTRIBUTION_RECORD.md  material contributions and evidence
   commercial/      Part 2 roadmap and deferred commercial research
   design/          UI design references and review notes
