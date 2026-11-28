@@ -35,6 +35,8 @@ The following entries are retrospectively compiled from the project's discussion
 
 | C-012 | **Product lead clarified:** REX is the primary prospective commercial proposition; CONDUIT is primarily personal utility, a delivery vector and an environment for testing REX. Defined two organisational customer profiles and a possible managed API tier; explicitly deferred expansion pending evidence from personal use. | Documented as unvalidated hypotheses, not a business plan or engineering scope change. See [commercial research](commercial/README.md). |
 
+| C-013 | **Product lead directed:** split the roadmap into Part 1 (getting the product done and validating personal use) and Part 2 (business). | Preserved active engineering scope and introduced an explicit evidence-based go/no-go gate before commercial exploration. See [Part 1](ROADMAP.md) and [Part 2](commercial/ROADMAP.md). |
+
 ### Selected primary discussion excerpts
 
 > “i’d also like to consider REX, i reckon we build in a very lightweight rex that we can pull into my subscription interface for review, to identify where we can MAKE the interface pull locally on any reusables”
