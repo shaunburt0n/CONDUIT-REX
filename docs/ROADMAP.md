@@ -147,7 +147,7 @@ Only proceed if the user elects to make CONDUIT accessible beyond its host PC. A
 
 ## Phase 7 — Native apps: Windows executable (.exe) and other platforms
 
-Native apps come last, after the PWA (product-lead decision, 29 November 2026). Package the existing application as a convenient Windows desktop distribution first, using the same core, data model and interface contracts. Other native platforms are considered only after that, on the same basis.
+Native apps come last, after the PWA (product-lead decision, 29 November 2026). Package the existing application as a convenient Windows desktop distribution first, using the same core, data model and interface contracts. Other native platforms are considered only after that, on the same basis. Expected approach: native apps are thin wrappers around the PWA client and the same backend, not separate applications (product-lead view; the packaging choice remains open).
 
 - Choose an appropriate packaging/shell approach after validating dependencies and distribution size.
 - Installer or portable executable, explicit data directory, startup/shutdown lifecycle and migration/backup support.

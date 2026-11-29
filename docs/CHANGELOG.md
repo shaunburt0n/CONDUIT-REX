@@ -10,7 +10,7 @@ Origin: the product lead decided that native apps (the Windows executable and an
 
 ### Changed
 
-- `docs/ROADMAP.md`: phases reordered. Phase 5 is now the hosted web app and PWA (still conditional), Phase 6 is optional voice, and Phase 7 is native apps: a Windows executable first, then other platforms. Each phase's content and exit gate are unchanged, apart from a note on the native phase. The architecture list now names native apps last.
+- `docs/ROADMAP.md`: phases reordered. Phase 5 is now the hosted web app and PWA (still conditional), Phase 6 is optional voice, and Phase 7 is native apps: a Windows executable first, then other platforms. Each phase's content and exit gate are unchanged, apart from a note on the native phase: it comes last and is expected to wrap the PWA rather than be a separate application. The architecture list now names native apps last.
 - `README.md`: the scope table and distribution strategy list the PWA before native apps.
 - `docs/THREAT_MODEL.md`: references to hosted or remote access now point to Phase 5 instead of Phase 6.
 
