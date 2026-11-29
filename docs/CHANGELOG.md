@@ -4,7 +4,64 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
-## Unreleased — Draft threat model (28 November 2026)
+## 0.0.2 (in development) — Security foundations S1–S7 (29 November 2026)
+
+Origin: security requirements S1–S7 proposed by Claude in the [threat model](THREAT_MODEL.md). The product lead approved building them as v0.0.2, and decided that the browser opens automatically and that limits are configurable. Implemented by Claude. See [C-022](CONTRIBUTION_RECORD.md). v0.0.2 is not released.
+
+### Added
+
+- **S2 One request gate** (`backend/security.py`). Every `/api/*` route is protected by default, so new endpoints can't forget a check. State-changing requests must come from CONDUIT's own page and send JSON. The content-type check is now case-insensitive, which fixes a limitation noted in the review.
+- **S3 Per-launch access token.**
+  - `python -m backend` generates a random token and opens the browser with it in the URL fragment. The fragment is never sent to the server or logged.
+  - The page keeps the token in `sessionStorage`, which is private to CONDUIT's own address and port, and sends it as an `X-Conduit-Token` header on every API call. Other programs, and tabs opened without the link, get 401.
+  - A cookie was tried first and rejected in self-review: browsers share cookies across every port on 127.0.0.1, so any other local server the browser visited would receive it.
+  - Reloading the page keeps the session. A new tab needs the launch link again.
+  - The link is printed in the terminal in case the browser doesn't open, and `--no-browser` skips opening it.
+  - The module-level `app` object was removed, since the server now needs a token at startup.
+- **S5 Browser security headers** on every response: a strict Content-Security-Policy with no inline scripts, plus `nosniff`, `DENY` framing, `no-referrer`, and `no-store` on API responses. A test checks the page has no inline code.
+- **S7 Owner and workspace fields.** `principal_id` and `workspace_id` are on every message, REX event and ledger row, set to `local` / `default`. The server sets them from the session, never from the client. Message schema 1 → 2; REX schema 2 → 3.
+- **S6 REX bounds.** A test fails if a REX field is added without review, or if a field name suggests content. The log rotates at 10 MB and keeps 5 old files.
+- **S1 API key storage** (`backend/credentials.py`).
+  - Keys are stored in the OS credential store (Windows Credential Manager) via the free, MIT-licensed `keyring` library, using `python -m backend set-key NAME` and `delete-key NAME`.
+  - Every log line, including tracebacks and Uvicorn's, has registered secrets (keys, the launch token) and common key formats replaced with `[REDACTED]`.
+- **S4 Spending limits and no double-runs** (`backend/budget.py`, `backend/ledger.py`, `Executor.run_provider`).
+  - Before any paid call, the estimated worst-case cost is checked against per-request, daily and monthly limits (local time) and reserved.
+  - At a limit, the call is either blocked or needs confirmation (`on_limit`). An unknown cost is never assumed to fit.
+  - The reservation is replaced with the provider-reported cost afterwards. A failed call keeps its estimate, because it may have been charged.
+  - Blocked calls are recorded in REX with status `blocked`.
+  - Requests can carry a `request_id`: a repeat returns the stored result without running again, a request still running gets 409, and a failed request may be retried.
+  - The ledger uses Python's built-in SQLite. This doesn't decide the conversation storage engine.
+  - Limits come from `<data>/config/budget.json`. The defaults (0.25 / 1.00 / 10.00 USD, "ask") are placeholders to be agreed. An invalid file stops startup.
+  - No provider exists yet, so this is exercised with a fake provider.
+- The UI sends a fresh `request_id` with each check and explains when it isn't signed in.
+
+### Changed
+
+- Version set to 0.0.2. `keyring` added to `requirements.txt`, and `constraints.txt` regenerated.
+
+### Tested
+
+- 42 backend tests pass (Linux, Python 3.13, clean virtual environment with `constraints.txt`, warnings as errors). They cover each of S1–S7 against the acceptance tests in the threat model.
+- Headless Chromium (Linux) against a real server:
+  - the launch link signed in and was removed from the address bar;
+  - the execution check worked with the security policy active, with no console errors;
+  - the session survived a reload;
+  - a separate browser profile without the link was refused;
+  - the launch token did not appear in the server's log.
+- Self-review with an automated code review found ten issues, all fixed, with tests:
+  - The session cookie was shared across local ports, so it was replaced with a header token.
+  - A crashed request could stay "running" for good. Abandoned claims now expire after 10 minutes and are cleared at startup.
+  - Confirmed calls of unknown cost counted as free. They now reserve the per-request limit.
+  - A Windows byte-order mark in `budget.json` stopped startup.
+  - Secrets inside exception or object log arguments were not redacted.
+  - A failed log rotation dropped events.
+  - A ledger error on the check returned an unhandled 500. It is now a handled, recorded failure.
+  - A request ID reused for another operation replayed the wrong result. It is now refused with 409.
+  - Daily and monthly windows were off by an hour around daylight-saving changes.
+  - The key commands showed tracebacks for ordinary mistakes.
+- **Not verified:** Windows, Windows Credential Manager (`set-key`), and the automatic browser opening on Windows.
+
+## 0.0.2 (in development) — Draft threat model (28 November 2026)
 
 Origin: the product lead asked for strong security foundations to avoid later rework; Claude proposed and drafted. See [C-021](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
 
@@ -21,7 +78,7 @@ Origin: the product lead asked for strong security foundations to avoid later re
 - `gitleaks` 8.21.2 run locally over all 49 commits: no leaks found. A throwaway repository containing a fake GitHub token was reported, confirming detection works. The binary's checksum matched the published value.
 - The GitHub Actions workflow itself hasn't run yet; its first run on this PR is the test.
 
-## Unreleased — v0.0.1 review fixes (28 November 2026)
+## 0.0.2 (in development) — v0.0.1 review fixes (28 November 2026)
 
 Origin: Claude's technical review of ChatGPT's v0.0.1 shell; the product lead approved all four recommended fixes. Implemented by Claude. See [C-020](CONTRIBUTION_RECORD.md).
 
