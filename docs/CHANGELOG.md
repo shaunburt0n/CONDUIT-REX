@@ -4,6 +4,20 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
+## Unreleased — Roadmap: native apps last (29 November 2026)
+
+Origin: the product lead decided that native apps (the Windows executable and any other native platforms) come last, after the PWA. Applied by Claude. See [C-025](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
+
+### Changed
+
+- `docs/ROADMAP.md`: phases reordered. Phase 5 is now the hosted web app and PWA (still conditional), Phase 6 is optional voice, and Phase 7 is native apps: a Windows executable first, then other platforms. Each phase's content and exit gate are unchanged, apart from a note on the native phase. The architecture list now names native apps last.
+- `README.md`: the scope table and distribution strategy list the PWA before native apps.
+- `docs/THREAT_MODEL.md`: references to hosted or remote access now point to Phase 5 instead of Phase 6.
+
+### Checked
+
+- Searched all docs for phase numbers, `.exe`, PWA and "native", and confirmed no remaining references to the old order. Commercial docs mention the PWA only as optional and needed no change.
+
 ## Unreleased — CONDUIT/REX project framing (29 November 2026)
 
 Origin: the product lead directed a REX-first README, emphasising the investigation of AI reasoning, inference and computation rather than leading with cost savings, and selected CONDUIT/REX as the overall project name. ChatGPT drafted the revision. See C-024 in the [contribution record](CONTRIBUTION_RECORD.md).

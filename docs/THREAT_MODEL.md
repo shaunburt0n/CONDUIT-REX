@@ -16,7 +16,7 @@ The aim is to lay foundations early so later phases don't force rework.
 
 **In scope:** the Part 1 personal deployment. That is one person, one Windows PC, a browser UI on `localhost`, a local Python backend, a hosted inference provider, a local data folder and REX logs.
 
-**Out of scope for now:** hosted or remote access (Phase 6), multiple users, and organisational deployment ([Part 2](commercial/ROADMAP.md)). The roadmaps require these to stay possible, so the relevant seams are listed under [Reserved seams](#reserved-seams-design-now-build-later).
+**Out of scope for now:** hosted or remote access (Phase 5), multiple users, and organisational deployment ([Part 2](commercial/ROADMAP.md)). The roadmaps require these to stay possible, so the relevant seams are listed under [Reserved seams](#reserved-seams-design-now-build-later).
 
 Status terms used below:
 
@@ -49,7 +49,7 @@ Status terms used below:
 | T6 | **Supply chain:** a compromised Python/JS package, or an unreviewed reusable. | Possible. Low frequency, high impact. |
 | T7 | **Accidental disclosure:** secrets or personal data committed to git, written to logs, or included in a REX export shared for review. | Yes. |
 | T8 | **Physical access or theft** of the PC. | Possible. Mitigated by OS disk encryption, outside CONDUIT. |
-| T9 | **Network attacker** reaching the server from the LAN or the internet. | No, while the server binds only to loopback. It becomes relevant at Phase 6. |
+| T9 | **Network attacker** reaching the server from the LAN or the internet. | No, while the server binds only to loopback. It becomes relevant at Phase 5. |
 
 ## Trust boundaries
 
@@ -77,7 +77,7 @@ Everything that crosses into the backend (browser requests, model output, file c
 | R1 | A website drives the local API (cross-site request) | T1 | `Origin` must match; JSON content type required, which forces a browser preflight. | 0 | **Implemented** (v0.0.2: for all `/api/*`, see R2) |
 | R2 | A new endpoint forgets R1's check | T1, T4 | Move the checks into one middleware that applies to every state-changing `/api/*` request by default (**S2**). | Before 1 | **Implemented** (v0.0.2, `backend/security.py`) |
 | R3 | DNS rebinding (a site points its domain at 127.0.0.1) | T1 | `TrustedHostMiddleware` allows only `localhost` / `127.0.0.1`. | 0 | **Implemented** |
-| R4 | Network exposure | T9 | Bind to `127.0.0.1` only; no option to change this until Phase 6 adds authentication. | 0 | **Implemented** |
+| R4 | Network exposure | T9 | Bind to `127.0.0.1` only; no option to change this until Phase 5 adds authentication. | 0 | **Implemented** |
 | R5 | Other local software calls the API and spends money or reads history | T5 | Per-launch random access token, required on every `/api/*` request. The app opens the browser automatically with a launch link that carries the token in the URL fragment, which is never sent to the server or written to access logs. The page keeps it in `sessionStorage`, which is private to CONDUIT's own origin, sends it as an `X-Conduit-Token` header, and removes it from the address bar. A cookie is deliberately not used, because browsers share cookies across all ports on 127.0.0.1. The link stays valid until the server stops (**S3**). | Before 1 | **Implemented** (v0.0.2) |
 | R6 | API key stolen from a file, log, error message or the browser | T5, T7 | Store keys in Windows Credential Manager (via the free `keyring` library), never in the repo or the browser. Redact key-shaped strings from logs and errors. Test that a key never appears in any response or log (**S1**). | Before 1 | **Implemented** (v0.0.2, `backend/credentials.py`; Windows Credential Manager not yet verified) |
 | R7 | Runaway spend from bugs, loops or retries | T4 | Server-side budget checked *before* each provider call, against user-configurable limits (per request, day and month), with a configurable action at the limit (block or ask). Reserve the worst-case cost (input estimate plus `max_tokens` at a recorded price); unknown pricing follows the same configurable action (**S4**). | 1 | **Implemented** in the executor with a fake provider (v0.0.2, `backend/budget.py`, `backend/ledger.py`); applies to real providers once added |
@@ -112,7 +112,7 @@ These are the proposed "build now" items (S1–S7). Each one is cheap now and wo
 - **Permissions in the executor:** every operation declares what it may access; the executor checks this before running (Phase 2). S2 and the executor are where this plugs in.
 - **Reusable install pipeline:** hash, approval record, version pin, rollback (Phase 2).
 - **Sandboxed execution** for generated or untrusted code (Phase 4).
-- **Authentication** for any remote access, replacing or extending the S3 token (Phase 6). Remote clients never gain unrestricted access to the host PC's files.
+- **Authentication** for any remote access, replacing or extending the S3 token (Phase 5). Remote clients never gain unrestricted access to the host PC's files.
 - **Organisational controls** (Part 2): server-side authorisation per principal and workspace (built on S7), scoped audit, retention and export policies.
 
 ## Accepted risks (Part 1)
@@ -133,7 +133,7 @@ These are the proposed "build now" items (S1–S7). Each one is cheap now and wo
 Revisit this document when:
 
 - a new external service, tool type or file access is added;
-- network exposure changes (Phase 6);
+- network exposure changes (Phase 5);
 - a security bug is found;
 - before any distribution to other people.
 

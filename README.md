@@ -72,7 +72,7 @@ The first usable release will be a locally hosted, browser-based chat applicatio
 | Usage and resource visibility | Per-request, conversation and project usage; timing, estimated charges, spending limits and model selection |
 | Tools | Document processing, web research, GitHub and other opt-in integrations, sandboxed code execution, PC utilities |
 | Automation | Local scheduling, monitoring and conditional notifications |
-| Distribution | Browser-based interface first, then a Windows executable (.exe); PWA if web hosting is enabled |
+| Distribution | Browser-based interface first, then a PWA if web hosting is enabled; native apps (a Windows executable, then other platforms) last |
 | Voice | Optional future voice input/output and customisation through compatible adapters |
 
 ### Boundaries
@@ -134,8 +134,8 @@ The [standalone REX protocol](https://github.com/shaunburt0n/AI-Ops-Optimisation
 The first interface will be a responsive local web application, accessible through a browser. The backend, execution engine, persistence and frontend must not be coupled to a specific deployment shell.
 
 - **Local web:** initial development and primary testing environment; bind to localhost by default.
-- **Windows executable (.exe):** package the same core application for convenient desktop installation and launch, rather than build a second application.
 - **PWA:** conditional installable web client for desktop and mobile if the user elects to host the web app. Requires appropriate secure hosting, authentication and browser support. Remote access must not implicitly grant unrestricted local file or system access.
+- **Native apps (last):** a Windows executable (.exe) first, then other native platforms if wanted. Each packages the same core application for convenient installation and launch, rather than being a second application.
 
 The exact frontend, backend and packaging technologies remain to be selected before implementation. External distribution is outside current scope and would require a separate decision and readiness checks. The current repository and planning work do not grant public distribution rights.
 
