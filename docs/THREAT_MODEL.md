@@ -78,9 +78,9 @@ Everything that crosses into the backend (browser requests, model output, file c
 | R2 | A new endpoint forgets R1's check | T1, T4 | Move the checks into one middleware that applies to every state-changing `/api/*` request by default (**S2**). | Before 1 | Planned |
 | R3 | DNS rebinding (a site points its domain at 127.0.0.1) | T1 | `TrustedHostMiddleware` allows only `localhost` / `127.0.0.1`. | 0 | **Implemented** |
 | R4 | Network exposure | T9 | Bind to `127.0.0.1` only; no option to change this until Phase 6 adds authentication. | 0 | **Implemented** |
-| R5 | Other local software calls the API and spends money or reads history | T5 | Per-launch random access token, delivered via a launch URL and then held in an `HttpOnly`, `SameSite=Strict` cookie, and required on every `/api/*` request (**S3**). | Before 1 | Planned |
+| R5 | Other local software calls the API and spends money or reads history | T5 | Per-launch random access token; the app opens the browser automatically with a one-time launch URL, which swaps the token for an `HttpOnly`, `SameSite=Strict` cookie, and required on every `/api/*` request (**S3**). | Before 1 | Planned |
 | R6 | API key stolen from a file, log, error message or the browser | T5, T7 | Store keys in Windows Credential Manager (via the free `keyring` library), never in the repo or the browser. Redact key-shaped strings from logs and errors. Test that a key never appears in any response or log (**S1**). | Before 1 | Planned |
-| R7 | Runaway spend from bugs, loops or retries | T4 | Server-side hard budget checked *before* each provider call. Reserve the worst-case cost (input estimate plus `max_tokens` at a recorded price) and treat unknown pricing as "blocked" unless overridden (**S4**). | 1 | Planned |
+| R7 | Runaway spend from bugs, loops or retries | T4 | Server-side budget checked *before* each provider call, against user-configurable limits (per request, day and month), with a configurable action at the limit (block or ask). Reserve the worst-case cost (input estimate plus `max_tokens` at a recorded price); unknown pricing follows the same configurable action (**S4**). | 1 | Planned |
 | R8 | A retry repeats a paid call or side effect | T4 | Client-supplied request ID; the executor returns the stored result for a repeated ID instead of re-running (**S4**). Logging failure never turns success into an error. | 1 | Logging part **implemented** (PR #3); idempotency planned |
 | R9 | Script injection through rendered model output or file names | T3 | Render Markdown through a sanitiser; strict `Content-Security-Policy` (`default-src 'self'`, no inline script) and related security headers on every response (**S5**). | Before 1 | Planned (the current UI uses `textContent`, so it is safe today) |
 | R10 | Telemetry leaks content or secrets | T7 | REX events are metadata only, enforced by the typed `RexEvent` contract. Add a test that no content field exists, a bounded log size and rotation, and redaction before export (**S6**). | 1 | Partly **implemented** (typed contract, error codes not text) |
@@ -122,11 +122,11 @@ These are the proposed "build now" items (S1–S7). Each one is cheap now and wo
 - **The provider sees what is sent to it.** This is inherent to hosted inference. It is mitigated by sending only relevant context (Phase 3) and by the user's choice of provider.
 - **Single user, no login** for the localhost UI beyond the S3 token.
 
-## Open questions for the product lead
+## Product-lead decisions and open questions
 
-1. Should the access token (S3) be entered once, like Jupyter's launch link, or should the app open the browser automatically with it? Claude recommends opening automatically, because it's simplest for daily use.
-2. What should the default budget limits be (per request, per day and per month), and should hitting a limit block outright or ask for confirmation?
-3. Should a free pre-commit secret scan be added to the repo now? It's optional and costs nothing.
+1. **Access token delivery (S3): decided 29 November 2026.** The app opens the browser automatically with the launch link.
+2. **Budget limits (S4): decided 29 November 2026.** Limits are configurable, as the [Phase 1 roadmap](ROADMAP.md#phase-1--local-web-chat-mvp) requires ("configurable spending safeguards and explicit treatment of unknown usage"). The user sets per-request, daily and monthly limits, and chooses whether hitting a limit blocks or asks for confirmation. Default values are still to be agreed during implementation.
+3. **Secret scanning (R17): open.** The proposal is a free scan of every push and pull request with the open-source `gitleaks` tool in a GitHub Actions workflow, so commits from every contributor are checked. A local pre-commit hook is optional. Awaiting the product lead's decision.
 
 ## Review triggers
 
