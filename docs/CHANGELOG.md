@@ -4,6 +4,22 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
+## Unreleased — CONDUIT/REX project framing (29 November 2026)
+
+Origin: the product lead directed a REX-first README, emphasising the investigation of AI reasoning, inference and computation rather than leading with cost savings, and selected CONDUIT/REX as the overall project name. ChatGPT drafted the revision. See C-024 in the [contribution record](CONTRIBUTION_RECORD.md).
+
+### Changed
+
+- README now introduces REX as the primary research and development interest and CONDUIT as the application and proving ground.
+- Reframed the purpose around reasoning, conventional execution, reuse and empirical evaluation; retained cost as one practical measure rather than the project's defining objective.
+- Removed prospective external and organisational adoption from the active scope table and consolidated commercial material into deferred references. No roadmap commitments or code changed.
+- Retained existing AI attribution, installation instructions, implementation status and technical limitations.
+
+### Checked
+
+- Compared README against the current main baseline; checked local document links, roadmap anchors and preservation of installation and version-status sections. Documentation only; no application tests or inference calls performed.
+- Open Claude PRs #5 and #6 also edit README, changelog and contribution record. Preserve their technical/status updates and reconcile overlapping documentation when integrating these changes.
+
 ## Unreleased — Draft threat model (28 November 2026)
 
 Origin: the product lead asked for strong security foundations to avoid later rework; Claude proposed and drafted. See [C-021](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
