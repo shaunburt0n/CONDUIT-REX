@@ -177,7 +177,15 @@ Recorded by Claude at the product lead's request, from the messages exchanged du
 - The tester kept to their own scope. They paused other work to test, split the Edge settings question into a separate thread (10:46), and checked that testing was being recorded as they had asked (10:55).
 - The tester approved each fix and commit explicitly, and only after seeing the change.
 
+## 29 November 2026 — Portfolio objectives and cumulative evidence
+
+| ID | Origin | Recorded by | Contribution and attribution | Significance / resulting decision |
+|---|---|---|---|---|
+| C-027 | Shaun directed; ChatGPT drafted | ChatGPT | **Product lead clarified:** the project also serves as a portfolio and practical learning opportunity, irrespective of eventual completion. The lead wants evidence of both known and previously unrecognised strengths, and to develop technical understanding through real problems. Required exclusive editorial ownership of the personal statement, continued recording of additional examples of previously demonstrated capabilities, descriptive contribution classifications (including corrective interventions), impartial recording of limitations and learning, and no numerical assessment of personal capabilities. | New contributor instructions establish these requirements. The author statement is reserved for the lead's own text; the repository contains only a placeholder. The separate portfolio report and AI-assisted statement draft remain outside the repository. Evidence: project discussion and the accompanying documentation PR. |
+
 ## Maintaining this record
+
+Follow the cumulative, qualitative evidence and learning requirements in [AGENTS.md](../AGENTS.md#contribution-recording-and-professional-development). Continue recording substantive examples of previously demonstrated capabilities, cross-referencing related entries where useful. For example, C-026 is a corrective intervention and critical evaluation concerning session security; subsequent relevant observations should add evidence rather than replace it. Do not assign competency scores or proficiency ratings.
 
 Add dated entries when a material contribution occurs: a new requirement, a consequential challenge to an AI proposal, a product or architectural decision, a test finding, a release decision or a measured improvement. Do not log every conversation or routine approval.
 
