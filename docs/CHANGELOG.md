@@ -13,6 +13,7 @@ Origin: the product lead asked for a proper test log in the repository, with one
 - `docs/testing/README.md`: how test logs are named and stored, a screenshot privacy check, and an index of logs.
 - `docs/testing/2026-11-29-v0.0.3-windows.md`: the first Windows test session for v0.0.3, in progress.
 - `docs/testing/REFERENCE_MACHINE.md`: the product lead's test PC ("Personal PC"), with its hardware and software versions, so that "verified on Windows" names the machine it was verified on. Linked from the README status line, the test log and the test-log index. Requested by the product lead.
+- `docs/CONTRIBUTION_RECORD.md`: "AI contributor observation — Claude" under 29 November 2026 Windows testing, recorded by Claude at the product lead's request. It covers detail the tester gave beyond the checks, the questions they asked, suggestions adopted, where they overruled Claude and where they needed help. Each point is timestamped, and the section is written to be impartial. Linked from the test log.
 
 ### Fixed
 

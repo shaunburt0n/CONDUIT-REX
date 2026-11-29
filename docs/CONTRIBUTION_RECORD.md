@@ -131,6 +131,52 @@ Scope of review: committed GitHub history and branch comparison, not Claude's pr
 |---|---|---|---|---|
 | C-026 | Shaun | Claude | **Product lead overruled a Claude proposal on security grounds.** During Windows testing of v0.0.3, Claude suggested rewording the "Not signed in" message so that it mentions reusing the launch link as well as restarting. The product lead challenged this. Restarting issues a fresh per-launch code and invalidates the old one, so a leaked link (for example in an unredacted screenshot) becomes useless. That makes restarting the safer default to recommend, and reusing the link remains available to those who know about it. Claude agreed. | No change to the message. Test log issue I-5 closed. Evidence: project discussion and the [29 November test log](testing/2026-11-29-v0.0.3-windows.md). |
 
+### AI contributor observation — Claude (not independent assessment)
+
+Recorded by Claude at the product lead's request, from the messages exchanged during the v0.0.3 Windows test session ([test log](testing/2026-11-29-v0.0.3-windows.md)). They describe what the tester did, with the time (UK) of each message so they can be checked. They are one observer's notes from one session, not an assessment of skill. The product lead asked for them to be impartial, so routine steps and the places where the tester needed help are included alongside the rest.
+
+**Context:** the product lead describes themselves as having little software-development experience. The setup guide and this session were written for a beginner.
+
+#### Detail beyond what the checks asked for
+
+- **Width checks (11:12 to 11:18):** the guide asked only for "drawers appear, no sideways scroll". The tester reported the behaviour at three widths in order. They noted that the chat column resized smoothly with no jitter during a slow drag, that the REX rail highlight hides with its panel ("these should be connected"), that the drawers have a shade and close when you click outside, and that only one drawer opens at a time. They asked not to be interrupted with questions until all three sets of screenshots were sent.
+- **Check 4 (11:03):** the tester reported the DevTools (F12) console as well as the on-screen result, and matched the favicon 404 in the console to the same 404 in the Terminal log.
+- **Check 6 (11:05):** the tester tested the execution check again after the reload, not only whether the page stayed signed in.
+- **Screenshots:** the tester offered a Terminal screenshot after launch before it was asked for (10:33), and redacted the launch code in the first screenshot themselves.
+
+#### Questions that went past the test steps
+
+- **Sign-in and the launch code (10:22 to 10:24):** asked what "signed in" means when there are no accounts, how the code works, and whether a Terminal launch is the only way in. They then asked whether a launcher should be `.bat` or `.py`. The explanations are in the test log's "Questions raised during testing".
+- **Network and HTTPS (10:24 to 10:25):** asked about access from other devices, whether a trusted home network carries any extra risk, and whether to build on HTTPS from the start. These are reasonable security questions. The answers were that remote access is blocked by design and that HTTPS adds nothing while traffic stays on the PC. No change was made.
+
+#### Suggestions that were adopted
+
+- **A test log in the repository (10:28):** one log per session or version, with screenshots filed alongside, in place of the checklist in a personal guide. The [test log](testing/2026-11-29-v0.0.3-windows.md) and `docs/testing/` are the result.
+- **A clean test browser (10:42):** the tester asked whether a second, extension-free browser was worth installing. This led to the Edge test profile and run 2. Run 1 in Firefox had shown extension noise in the console (N-1).
+- **Reference machine (11:31):** the tester proposed recording their PC's specification and linking "Personal PC" from the verified status. This became [REFERENCE_MACHINE.md](testing/REFERENCE_MACHINE.md).
+- **Guide formatting (10:18):** the tester asked for every command in its own block, so that each one copies cleanly.
+- **Labelling (11:28 to 11:30):** the tester questioned whether one machine justified calling the build "stable", and chose "0.0.3 verified" instead.
+
+#### Where the tester overruled or corrected Claude
+
+- **I-5 (11:07 to 11:08):** Claude suggested rewording the "Restart CONDUIT" message to mention reusing the launch link. The tester argued that restarting is the more secure default, because it invalidates any leaked code. Claude agreed, and no change was made. They asked for the record to show that they had overruled the suggestion (C-026).
+- **Process (10:56):** Claude had been committing test-log updates directly. The tester asked for drafts to be shown for review before each commit, and that has been followed since.
+
+#### Where the tester needed help, or the session was held up
+
+- **Terminal copying:** asked how to copy in the Terminal twice (10:20 and 11:33). Ctrl+C stops the server, so this is a common pitfall.
+- **The folder path in the guide (10:12):** asked whether they needed to type their own path.
+- **`.gitignore` (10:30):** proposed creating a *folder* called `.gitignore`. It is a file. The guide was excluded with `.git/info/exclude` instead.
+- **Lost Terminal (run 1):** the Terminal window was closed during run 1, which stopped the server and caused the failed check 4 (I-2). The tester reported this when asked, and it explained the failure.
+- **Early 401s (run 2):** which tab sent them is not yet confirmed (see the test log's "Server log review").
+- **Checkboxes (10:26):** the guide's checkboxes couldn't be ticked in the viewer, so the tester left comments instead. This is a limitation of the viewer, not a tester error.
+
+#### Working habits
+
+- The tester asked before optional changes, such as upgrading pip (10:19) and skipping straight to 0.0.3 (10:03).
+- The tester kept to their own scope. They paused other work to test, split the Edge settings question into a separate thread (10:46), and checked that testing was being recorded as they had asked (10:55).
+- The tester approved each fix and commit explicitly, and only after seeing the change.
+
 ## Maintaining this record
 
 Add dated entries when a material contribution occurs: a new requirement, a consequential challenge to an AI proposal, a product or architectural decision, a test finding, a release decision or a measured improvement. Do not log every conversation or routine approval.
