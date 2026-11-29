@@ -13,6 +13,10 @@ Origin: the product lead asked for a proper test log in the repository, with one
 - `docs/testing/README.md`: how test logs are named and stored, a screenshot privacy check, and an index of logs.
 - `docs/testing/2026-11-29-v0.0.3-windows.md`: the first Windows test session for v0.0.3, in progress.
 
+### Fixed
+
+- `tests/test_shell.py`: every `read_text()` and `write_text()` call now passes `encoding="utf-8"`. On Windows, Python's default text encoding is cp1252, so `test_page_has_no_inline_script_or_style` failed reading the "●" in `index.html` (test log I-7). Test-only change; the app's own file reads already set an encoding. Checked on Linux with `-X warn_default_encoding -W error::EncodingWarning`: 13 errors before, all 44 tests pass after. To be confirmed on Windows.
+
 ## Unreleased — Roadmap: native apps last (29 November 2026)
 
 Origin: the product lead decided that native apps (the Windows executable and any other native platforms) come last, after the PWA. Applied by Claude. See [C-025](CONTRIBUTION_RECORD.md). Documentation only; no code changed.

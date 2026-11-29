@@ -37,7 +37,7 @@ class TempDirTest(unittest.TestCase):
         self.root = Path(directory.name)
 
     def events(self):
-        lines = (self.root / "rex" / "events.jsonl").read_text().splitlines()
+        lines = (self.root / "rex" / "events.jsonl").read_text(encoding="utf-8").splitlines()
         return [RexEvent.model_validate_json(line) for line in lines]
 
 
@@ -109,7 +109,7 @@ class ShellTests(AppTest):
 
     def test_log_failure_still_returns_result(self):
         # A completed operation must not be reported as failed, or a client retry could repeat it.
-        (self.root / "rex").write_text("not a directory")
+        (self.root / "rex").write_text("not a directory", encoding="utf-8")
         with self.assertLogs("conduit.execution", "WARNING"):
             response = self.client.post("/api/shell/check", json={})
         self.assertEqual(response.status_code, 200)
@@ -164,7 +164,7 @@ class HeaderTests(AppTest):
 
     def test_page_has_no_inline_script_or_style(self):
         # Inline code would be blocked by the policy; keeping the page free of it keeps the policy strict.
-        html = (FRONTEND / "index.html").read_text()
+        html = (FRONTEND / "index.html").read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)[^>]*>|<style|\sstyle=|\son[a-z]+=", html, re.I))
 
 
@@ -181,7 +181,7 @@ class RexTests(TempDirTest):
         log.append({"n": 1})
         with mock.patch("backend.rex.os.replace", side_effect=PermissionError("file in use")):
             log.append({"n": 2})
-        self.assertIn('"n":2', (self.root / "rex" / "events.jsonl").read_text())
+        self.assertIn('"n":2', (self.root / "rex" / "events.jsonl").read_text(encoding="utf-8"))
 
     def test_log_rotates_at_size_limit(self):
         log = RexLog(self.root, max_bytes=200, backups=2)
@@ -189,7 +189,7 @@ class RexTests(TempDirTest):
             log.append({"n": n, "padding": "x" * 20})
         names = sorted(p.name for p in (self.root / "rex").iterdir())
         self.assertEqual(names, ["events.1.jsonl", "events.2.jsonl", "events.jsonl"])
-        self.assertIn('"n":39', (self.root / "rex" / "events.jsonl").read_text())
+        self.assertIn('"n":39', (self.root / "rex" / "events.jsonl").read_text(encoding="utf-8"))
 
 
 class ContractTests(unittest.TestCase):
@@ -231,7 +231,7 @@ class CredentialTests(AppTest):
             self.assertNotIn(self.FAKE_KEY, text)
             self.assertIn(MASK, text)
         responses = [self.client.get("/api/status").text, self.client.post("/api/shell/check", json={}).text]
-        for text in responses + [(self.root / "rex" / "events.jsonl").read_text()]:
+        for text in responses + [(self.root / "rex" / "events.jsonl").read_text(encoding="utf-8")]:
             self.assertNotIn(self.FAKE_KEY, text)
 
     def test_unregistered_key_shapes_and_launch_token_redacted(self):
@@ -288,7 +288,7 @@ class ExecutorTests(TempDirTest):
         with self.assertRaises(ExecutionFailed) as caught:
             self.make().run_local(self.scope, "test.broken", broken)
         self.assertTrue(caught.exception.rex_logged)
-        line = (self.root / "rex" / "events.jsonl").read_text()
+        line = (self.root / "rex" / "events.jsonl").read_text(encoding="utf-8")
         event = RexEvent.model_validate_json(line)
         self.assertEqual((event.status, event.error), ("failure", "RuntimeError"))
         self.assertNotIn("private detail", line)
@@ -319,7 +319,7 @@ class ExecutorTests(TempDirTest):
 
     def test_ledger_failure_on_claim_is_handled(self):
         executor = self.make()
-        (self.root / "ledger").write_text("not a directory")
+        (self.root / "ledger").write_text("not a directory", encoding="utf-8")
         with self.assertRaises(ExecutionFailed) as caught:
             executor.run_local(self.scope, "test.op", lambda: "x", request_id="req-no-ledger")
         self.assertTrue(caught.exception.rex_logged)
@@ -390,7 +390,7 @@ class ExecutorTests(TempDirTest):
             executor.run_provider(self.scope, "test.chat", FakeProvider(fail=True), estimate_usd=0.10)
         self.assertEqual((caught.exception.event.provider_calls, caught.exception.event.cost_basis), (1, "unavailable"))
         self.assertAlmostEqual(self.ledger.spent(self.scope)[0], 0.10)  # it may have been charged
-        self.assertNotIn("private detail", (self.root / "rex" / "events.jsonl").read_text())
+        self.assertNotIn("private detail", (self.root / "rex" / "events.jsonl").read_text(encoding="utf-8"))
 
     def test_provider_retry_with_same_request_id_calls_once(self):
         executor, provider = self.make(), FakeProvider()
@@ -400,7 +400,7 @@ class ExecutorTests(TempDirTest):
 
     def test_ledger_unavailable_fails_closed(self):
         executor, provider = self.make(), FakeProvider()
-        (self.root / "ledger").write_text("not a directory")
+        (self.root / "ledger").write_text("not a directory", encoding="utf-8")
         with self.assertRaises(ExecutionFailed) as caught:
             executor.run_provider(self.scope, "test.chat", provider, estimate_usd=0.10)
         self.assertEqual((provider.calls, caught.exception.event.provider_calls), (0, 0))
@@ -408,12 +408,12 @@ class ExecutorTests(TempDirTest):
     def test_budget_file(self):
         config = self.root / "config"
         config.mkdir()
-        (config / "budget.json").write_text(json.dumps({"daily_usd": 5, "on_limit": "block"}))
+        (config / "budget.json").write_text(json.dumps({"daily_usd": 5, "on_limit": "block"}), encoding="utf-8")
         policy = BudgetPolicy.load(config / "budget.json")
         self.assertEqual((policy.daily_usd, policy.on_limit, policy.per_request_usd), (5, "block", 0.25))
         (config / "budget.json").write_text(json.dumps({"daily_usd": 2}), encoding="utf-8-sig")  # Windows BOM
         self.assertEqual(BudgetPolicy.load(config / "budget.json").daily_usd, 2)
-        (config / "budget.json").write_text(json.dumps({"daily_usd": -1}))
+        (config / "budget.json").write_text(json.dumps({"daily_usd": -1}), encoding="utf-8")
         with self.assertRaises(ValidationError):
             create_app(self.root, TOKEN)  # an invalid budget stops startup instead of being ignored
 
