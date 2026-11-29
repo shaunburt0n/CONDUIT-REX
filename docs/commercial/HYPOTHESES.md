@@ -1,6 +1,6 @@
 # Commercial hypotheses — future exploration only
 
-**Date:** 28 November 2026. **Status:** Unvalidated and deferred. Origin: product lead's discussion, refined with ChatGPT as an AI contributor.
+**Date:** 28 November 2026. **Status:** Unvalidated and deferred. Origin: project lead's discussion, refined with ChatGPT as an AI contributor.
 
 > [!IMPORTANT]
 > These ideas are deliberately far ahead of the current project. Personal use, reliable functionality and measured REX outcomes are the immediate objectives. Do not interpret this document as an expansion of the implementation roadmap or an instruction to pursue customers, managed services or a commercial release. See the [personal-use evidence gate](README.md#gate-before-any-expansion).
@@ -15,7 +15,7 @@ REX should eventually be usable independently of CONDUIT-specific storage, ident
 
 ## H1 — Established organisational AI adopters
 
-Product lead's profile: organisations already familiar with prompting, agents and APIs, with substantial AI use and potentially significant variable token expenditure. They may have their own interfaces and sufficient technical capacity to integrate REX without replacing those interfaces.
+Project lead's profile: organisations already familiar with prompting, agents and APIs, with substantial AI use and potentially significant variable token expenditure. They may have their own interfaces and sufficient technical capacity to integrate REX without replacing those interfaces.
 
 **Potential offer:** REX standalone integration.
 
@@ -25,7 +25,7 @@ Product lead's profile: organisations already familiar with prompting, agents an
 
 ## H2 — Emerging organisational AI adopters
 
-Product lead's profile: organisations that recognise AI's business case but have limited technical maturity, pilot workflows, simple tasks or considerable ad-hoc colleague use. AI need not yet be embedded in business-as-usual processes. Growing use introduces scaling and cost questions.
+Project lead's profile: organisations that recognise AI's business case but have limited technical maturity, pilot workflows, simple tasks or considerable ad-hoc colleague use. AI need not yet be embedded in business-as-usual processes. Growing use introduces scaling and cost questions.
 
 **Potential offer:** CONDUIT with REX.
 
@@ -35,7 +35,7 @@ Product lead's profile: organisations that recognise AI's business case but have
 
 ## H2a — Managed delivery (distant possibility)
 
-Product lead's extension: a “we'll sort it” service tier for organisations without the technical capacity to manage API accounts, configuration, budgets and ongoing optimisation.
+Project lead's extension: a “we'll sort it” service tier for organisations without the technical capacity to manage API accounts, configuration, budgets and ongoing optimisation.
 
 | Possible offer | Intended audience | Operating responsibility |
 |---|---|---|
@@ -47,7 +47,7 @@ Explore customer-owned API accounts with authorised delegated administration fir
 
 ## H3 — Organisational rather than mass-consumer market
 
-Product lead's view: savings at scale are the main commercial proposition. Consumer users often have low variable spend or bundled alternatives and may not want to maintain reusable software. A paid mass-consumer REX product is not a priority.
+Project lead's view: savings at scale are the main commercial proposition. Consumer users often have low variable spend or bundled alternatives and may not want to maintain reusable software. A paid mass-consumer REX product is not a priority.
 
 Personal CONDUIT remains worthwhile regardless of commercial prospects. Heavy API users, freelancers and small teams could be exceptions; scale means repeatable workload and avoidable spend rather than headcount alone. This view is a hypothesis, not evidence that no consumer market exists.
 

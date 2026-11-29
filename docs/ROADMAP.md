@@ -1,6 +1,6 @@
 # CONDUIT / REX — Part 1: Build and validate
 
-> **Status:** v0.0.3 in development (29 November 2026). The product lead authorised an initial runnable shell, review fixes, the security foundations S1–S7 from the [draft threat model](THREAT_MODEL.md) and the Workbench UI. Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Backend tests pass on Linux and Windows, and the product lead verified v0.0.3 on Windows ([test log](testing/2026-11-29-v0.0.3-windows.md)). See the [changelog](CHANGELOG.md).
+> **Status:** v0.0.3 in development (29 November 2026). The project lead authorised an initial runnable shell, review fixes, the security foundations S1–S7 from the [draft threat model](THREAT_MODEL.md) and the Workbench UI. Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Backend tests pass on Linux and Windows, and the project lead verified v0.0.3 on Windows ([test log](testing/2026-11-29-v0.0.3-windows.md)). See the [changelog](CHANGELOG.md).
 
 [Back to README](../README.md) · [Part 2 — Business and external adoption (deferred)](commercial/ROADMAP.md)
 
@@ -147,7 +147,7 @@ Only proceed if the user elects to make CONDUIT accessible beyond its host PC. A
 
 ## Phase 7 — Native apps: Windows executable (.exe) and other platforms
 
-Native apps come last, after the PWA (product-lead decision, 29 November 2026). Package the existing application as a convenient Windows desktop distribution first, using the same core, data model and interface contracts. Other native platforms are considered only after that, on the same basis. Expected approach: native apps are thin wrappers around the PWA client and the same backend, not separate applications (product-lead view; the packaging choice remains open).
+Native apps come last, after the PWA (project-lead decision, 29 November 2026). Package the existing application as a convenient Windows desktop distribution first, using the same core, data model and interface contracts. Other native platforms are considered only after that, on the same basis. Expected approach: native apps are thin wrappers around the PWA client and the same backend, not separate applications (project-lead view; the packaging choice remains open).
 
 - Choose an appropriate packaging/shell approach after validating dependencies and distribution size.
 - Installer or portable executable, explicit data directory, startup/shutdown lifecycle and migration/backup support.
@@ -168,7 +168,7 @@ Personal use is the proving ground. Gather evidence progressively from the first
 - Evidence of reusable portability and documented integration seams; assess whether REX could operate outside CONDUIT without requiring a commercial deployment.
 - Record limitations, counterexamples and unresolved risks; no predetermined savings threshold or duration is assumed.
 
-The product lead reviews the evidence and decides whether to continue improving the personal product, narrow the REX scope or authorise investigation under Part 2. Completion of optional voice or PWA functionality is not required if the relevant evidence is sufficient. Completion of Part 1 does not automatically authorise Part 2.
+The project lead reviews the evidence and decides whether to continue improving the personal product, narrow the REX scope or authorise investigation under Part 2. Completion of optional voice or PWA functionality is not required if the relevant evidence is sufficient. Completion of Part 1 does not automatically authorise Part 2.
 
 ## Product adoption and organisational readiness
 
@@ -238,7 +238,7 @@ Local data, secrets, logs, caches and user files must live outside committed sou
 - Document architectural deviations and migrations; do not hide breaking changes behind a version bump.
 - Maintain a changelog, issue references, reproducible setup instructions and known limitations once implementation begins.
 - No mandatory paid infrastructure for the baseline personal deployment; assess any optional service's terms, costs and privacy implications before adoption. Wider deployment costs and obligations must be evaluated separately.
-- Record contributor responsibilities, product lead approvals and external release readiness; do not assume that internal validation establishes suitability for third-party or organisational use.
+- Record contributor responsibilities, project lead approvals and external release readiness; do not assume that internal validation establishes suitability for third-party or organisational use.
 - Review the roadmap when actual usage or REX evidence warrants a change.
 
 [Back to README](../README.md)

@@ -1,6 +1,6 @@
 # Reference machine: Personal PC
 
-The product lead's own PC, used for manual testing. A build marked "verified on Windows" in the changelog or README was checked on this machine unless its test log says otherwise.
+The project lead's own PC, used for manual testing. A build marked "verified on Windows" in the changelog or README was checked on this machine unless its test log says otherwise.
 
 Recorded 29 November 2026. Only hardware and software versions are listed here, never the PC's name, user account or serial numbers.
 

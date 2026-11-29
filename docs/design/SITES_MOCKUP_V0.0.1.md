@@ -8,7 +8,7 @@
 
 ## Review basis
 
-The product lead commissioned a Sites interactive UI mockup after direct deployment of the repository implementation proved unsuitable for Sites. ChatGPT reviewed four product-lead-supplied mobile screenshots (welcome screen, scripted conversation, expanded sample REX event, and status reply) against the actual v0.0.1 [HTML](../../frontend/index.html), [CSS](../../frontend/styles.css), [JavaScript](../../frontend/app.js), [backend](../../backend/app.py) and [REX logger](../../backend/rex.py).
+The project lead commissioned a Sites interactive UI mockup after direct deployment of the repository implementation proved unsuitable for Sites. ChatGPT reviewed four project-lead-supplied mobile screenshots (welcome screen, scripted conversation, expanded sample REX event, and status reply) against the actual v0.0.1 [HTML](../../frontend/index.html), [CSS](../../frontend/styles.css), [JavaScript](../../frontend/app.js), [backend](../../backend/app.py) and [REX logger](../../backend/rex.py).
 
 Direct preview access returned an authentication gate, so the review is screenshot-based; live interaction, desktop layout and the mockup's implementation were not independently tested.
 

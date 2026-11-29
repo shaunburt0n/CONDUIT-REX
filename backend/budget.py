@@ -15,7 +15,7 @@ LimitAction = Literal["block", "ask"]
 class BudgetPolicy(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    # Placeholder defaults, deliberately low; the product lead is to agree real defaults.
+    # Placeholder defaults, deliberately low; the project lead is to agree real defaults.
     per_request_usd: float | None = Field(default=0.25, ge=0)
     daily_usd: float | None = Field(default=1.00, ge=0)
     monthly_usd: float | None = Field(default=10.00, ge=0)

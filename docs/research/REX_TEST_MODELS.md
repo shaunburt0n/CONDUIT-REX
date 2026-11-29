@@ -6,7 +6,7 @@
 
 ## Objective
 
-Use inexpensive, repeatable API workloads to test CONDUIT's execution pipeline and REX instrumentation, tool dispatch, reuse, failure handling and cost measurement. Frontier reasoning quality is not the initial objective. Provider integration, model selection and expenditure remain subject to the product lead's approval; Claude leads technical integration.
+Use inexpensive, repeatable API workloads to test CONDUIT's execution pipeline and REX instrumentation, tool dispatch, reuse, failure handling and cost measurement. Frontier reasoning quality is not the initial objective. Provider integration, model selection and expenditure remain subject to the project lead's approval; Claude leads technical integration.
 
 ## Candidate prices
 
@@ -31,7 +31,7 @@ Scenario: 3,000 input and 1,000 billed output tokens per call, 1,000 calls, illu
 - [Gemini 2.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/pricing): free tier subject to account, regional and usage limits and data-use terms. Use synthetic/non-sensitive inputs.
 - [OpenRouter free models](https://openrouter.ai/collections/free-models/): free variants generally limited to 50 requests/day and 20/minute before qualifying credit purchases. Check model availability, routing, data policies and usage metadata. Do not buy credits without approval.
 
-**Product lead preference:** exclude Grok/xAI from the provider/model shortlist, including gateway routing. Groq remains eligible.
+**Project lead preference:** exclude Grok/xAI from the provider/model shortlist, including gateway routing. Groq remains eligible.
 
 ## Recommended testing order (proposal)
 

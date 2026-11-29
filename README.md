@@ -9,11 +9,11 @@ CONDUIT/REX is a personal research and development project exploring how AI reas
 > [!IMPORTANT]
 > **Development and AI disclosure:** CONDUIT/REX is a human-led project. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
 
-> **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Verified on Windows by the product lead on 29 November 2026 ([Personal PC](docs/testing/REFERENCE_MACHINE.md), Edge and Firefox; [test log](docs/testing/2026-11-29-v0.0.3-windows.md)); backend tests also pass on Linux. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
+> **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Verified on Windows by the project lead on 29 November 2026 ([Personal PC](docs/testing/REFERENCE_MACHINE.md), Edge and Firefox; [test log](docs/testing/2026-11-29-v0.0.3-windows.md)); backend tests also pass on Linux. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
 ## Purpose
 
-The project grew out of the product lead's interest in how AI systems reason, perform computational work and explain the decisions they make. What does a model actually need to work out afresh? Which parts of a task can be executed mechanically? How much repeated reasoning or generation can an application avoid without compromising the quality or reliability of its output?
+The project grew out of the project lead's interest in how AI systems reason, perform computational work and explain the decisions they make. What does a model actually need to work out afresh? Which parts of a task can be executed mechanically? How much repeated reasoning or generation can an application avoid without compromising the quality or reliability of its output?
 
 An earlier, adjacent experiment, the Decision Documentation Protocol (DDP), explored the limits of contemporaneous decision records and retrospective explanations. That work led to REX, initially as a portable protocol for recording and reusing mechanical operations. CONDUIT extends the investigation by placing instrumentation, execution and reuse within an application rather than depending solely on instructions supplied to a model.
 
@@ -39,7 +39,7 @@ CONDUIT owns the conversation, context, memory, execution, permissions and tool 
 
 Success in Part 1 means a useful, reliable personal application and credible evidence about where REX helps, where it does not, and why. A negative result is valuable if it improves understanding. Commercial viability, a public release and external adoption are not success criteria.
 
-See the [active development roadmap — Part 1](docs/ROADMAP.md). A separate, deferred exploration of potential external and commercial applications is retained under [Part 2](docs/commercial/README.md). It is not current implementation scope, and progressing it requires evidence from Part 1 and an explicit subsequent decision by the product lead.
+See the [active development roadmap — Part 1](docs/ROADMAP.md). A separate, deferred exploration of potential external and commercial applications is retained under [Part 2](docs/commercial/README.md). It is not current implementation scope, and progressing it requires evidence from Part 1 and an explicit subsequent decision by the project lead.
 
 ## Project leadership and contributions
 
@@ -47,11 +47,11 @@ See the [active development roadmap — Part 1](docs/ROADMAP.md). A separate, de
 - **Claude (Anthropic):** leads engineering, implementation, architecture, code quality, testing and technical delivery within scope, as defined by the project creator.
 - **ChatGPT (OpenAI):** leads project alignment, requirements refinement, research, documentation, acceptance criteria and development continuity. Also contributes technically when directed by the project lead.
 
-Both AI contributors work under the product lead's direction and follow the shared [contributor instructions](AGENTS.md), including the requirement to obtain lead approval before revising another contributor's work.
+Both AI contributors work under the project lead's direction and follow the shared [contributor instructions](AGENTS.md), including the requirement to obtain lead approval before revising another contributor's work.
 
 These are development roles, not a statement of legal authorship or intellectual property rights. External contribution, licensing and distribution terms will be determined before wider release.
 
-Material product-lead contributions and collaborative decisions are recorded in the [contribution record](docs/CONTRIBUTION_RECORD.md).
+Material project-lead contributions and collaborative decisions are recorded in the [contribution record](docs/CONTRIBUTION_RECORD.md).
 
 For the project creator's personal motivations and development objectives, see the [Author's Statement](docs/AUTHOR_STATEMENT.md) (awaiting the project lead's own text).
 
@@ -151,7 +151,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Draft Part 1 threat model: assets, threats, controls and security requirements before Phase 1 |
 | [docs/testing/](docs/testing/README.md) | Manual test logs on the target environment, one per session, with screenshots |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Version history: what changed, why, and how it was tested |
-| [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
+| [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of project-lead and collaborative contributions |
 | [Sites mockup review](docs/design/SITES_MOCKUP_V0.0.1.md) | v0.0.1 interactive design reference, fidelity review and suggested refinements |
 | [REX test model shortlist](docs/research/REX_TEST_MODELS.md) | Candidate inference models, dated pricing and testing recommendations |
 | [Standalone REX specification](https://github.com/shaunburt0n/AI-Ops-Optimisation/blob/rex-only/REX.md) | Separately maintained protocol underlying the REX investigation |
@@ -216,7 +216,7 @@ v0.0.3 passes 44 backend tests on Linux and on Windows (Python 3.13), covering:
 - request de-duplication;
 - the budget endpoint.
 
-A headless Chromium check on Linux confirmed that the launch link signs in, the execution check works with the security policy active, and a tab without the link is refused. On 29 November 2026 the product lead verified it on Windows: start-up, sign-in and refusal of tabs without the link, the execution check and REX panel, the budget, responsive drawers, Credential Manager key storage and removal, and the full test suite ([test log](docs/testing/2026-11-29-v0.0.3-windows.md)). Not checked with a screen reader. No stable build is claimed until the product lead releases one.
+A headless Chromium check on Linux confirmed that the launch link signs in, the execution check works with the security policy active, and a tab without the link is refused. On 29 November 2026 the project lead verified it on Windows: start-up, sign-in and refusal of tabs without the link, the execution check and REX panel, the budget, responsive drawers, Credential Manager key storage and removal, and the full test suite ([test log](docs/testing/2026-11-29-v0.0.3-windows.md)). Not checked with a screen reader. No stable build is claimed until the project lead releases one.
 
 | Version / stage | Summary | Result |
 |---|---|---|
