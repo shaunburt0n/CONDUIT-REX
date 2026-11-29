@@ -1,11 +1,45 @@
-# CONDUIT
+# CONDUIT/REX
 
-A modular, local-first AI environment and product that connects one interface to language models, local software, tools and data. Initially developed for individual use, CONDUIT is intended to retain a path to wider personal adoption and potential organisational deployment. CONDUIT aims to make AI useful without requiring inference for every operation, and to reduce avoidable API expenditure over time through REX and reusable local capabilities.
+CONDUIT/REX is a personal research and development project exploring how AI reasoning, inference and conventional computation can work together more effectively.
+
+**REX (Reusable Execution) is the primary interest:** an investigation into when AI-assisted work genuinely benefits from model reasoning, when it can reuse a previously validated operation, and when conventional software can perform the task without language-model inference.
+
+**CONDUIT is the application:** a local-first, provider-independent AI environment that serves both as a useful personal tool and as a controlled, instrumented environment in which to develop and evaluate REX.
 
 > [!IMPORTANT]
-> **Development and AI disclosure:** CONDUIT is a human-led product. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
+> **Development and AI disclosure:** CONDUIT/REX is a human-led project. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
 
 > **Status:** v0.0.1 development shell (28 November 2026). Local web UI and a zero-inference execution check are implemented. Backend tests pass; browser and Windows validation remain outstanding. Unreleased review fixes are listed in the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
+
+## Purpose
+
+The project grew out of the product lead's interest in how AI systems reason, perform computational work and explain the decisions they make. What does a model actually need to work out afresh? Which parts of a task can be executed mechanically? How much repeated reasoning or generation can an application avoid without compromising the quality or reliability of its output?
+
+An earlier, adjacent experiment, the Decision Documentation Protocol (DDP), explored the limits of contemporaneous decision records and retrospective explanations. That work led to REX, initially as a portable protocol for recording and reusing mechanical operations. CONDUIT extends the investigation by placing instrumentation, execution and reuse within an application rather than depending solely on instructions supplied to a model.
+
+The central questions are:
+
+- Which tasks require interpretation, judgement or novel reasoning, and which can be handled by deterministic operations?
+- Can a model invoke an existing validated capability rather than regenerate its implementation?
+- What does selecting, retrieving, adapting, executing and validating a reusable actually cost in time, context and inference?
+- Where does additional model reasoning improve the outcome, and where does it introduce avoidable work?
+- Can these behaviours be observed and evaluated consistently across tasks, models and providers?
+
+For example, a straightforward weather lookup can be handled by conventional software and displayed in chat; a routine Word document header edit can invoke an existing tested function instead of generating a new script; an ambiguous or complex technical task can still use a capable reasoning model.
+
+These are questions about the boundary between intelligence and execution, not a claim that all reasoning can or should be replaced. The project can observe application-level events, provider-reported usage, timing and outcomes; it cannot inspect private model reasoning or directly measure all internal provider computation. Token counts and charges are useful signals, not complete measures of compute or reasoning quality.
+
+The possibility of paying for actual API usage rather than relying exclusively on subscriptions was also considered during CONDUIT's conception. Cost is a useful practical measurement and a potential benefit of successful optimisation, not the defining purpose of CONDUIT/REX or a promised outcome.
+
+## Project direction
+
+**Part 1 is the project in its current form:** build a useful personal AI environment, develop REX within it, and evaluate the results through genuine use. REX is the primary ongoing research and development interest; CONDUIT is both a worthwhile application in its own right and the reference implementation, delivery environment and proving ground for REX.
+
+CONDUIT owns the conversation, context, memory, execution, permissions and tool definitions. Inference providers supply capabilities rather than dictate the application's architecture. Owning those boundaries makes it possible to examine what happens during a task, compare alternative execution strategies and improve the system on the basis of observed outcomes.
+
+Success in Part 1 means a useful, reliable personal application and credible evidence about where REX helps, where it does not, and why. A negative result is valuable if it improves understanding. Commercial viability, a public release and external adoption are not success criteria.
+
+See the [active development roadmap — Part 1](docs/ROADMAP.md). A separate, deferred exploration of potential external and commercial applications is retained under [Part 2](docs/commercial/README.md). It is not current implementation scope, and progressing it requires evidence from Part 1 and an explicit subsequent decision by the product lead.
 
 ## Project leadership and contributions
 
@@ -19,31 +53,11 @@ These are development roles, not a statement of legal authorship or intellectual
 
 Material product-lead contributions and collaborative decisions are recorded in the [contribution record](docs/CONTRIBUTION_RECORD.md).
 
-## Purpose
-
-CONDUIT began as an exploration of whether a personally controlled interface, billed by actual API usage, could offer better value and flexibility than relying exclusively on AI subscriptions. Saving money is an objective to measure, not a promised outcome. Subscriptions may remain useful for research, development and reviewing CONDUIT's own operational records.
-
-The wider purpose is to build an intelligent environment that uses language models where intelligence adds value, rather than a model-centric chat interface that sends every request to an inference provider.
-
-For example, a straightforward weather lookup can be handled by conventional software and displayed in chat; a routine Word document header edit can invoke an existing tested function instead of generating a new script; an ambiguous or complex technical task can still use a capable reasoning model.
-
-The application owns the conversation, memory, execution, permissions and tool definitions. Inference providers supply capabilities rather than dictate the application's architecture.
-
-## Product direction
-
-**Current priority: personal use and real evidence.** CONDUIT is the personal reference implementation, delivery vehicle and testing environment for REX. REX is the primary prospective commercial proposition, but neither commercial expansion nor a managed service is a current development commitment. Any wider direction is contingent on credible personal-use results and a subsequent explicit decision by the product lead. Deferred hypotheses and source-linked research are recorded separately in [commercial research](docs/commercial/README.md).
-
-CONDUIT is being developed as a product, not simply a bespoke tool for its creator. The initial personal deployment will serve as a practical proving ground for functionality, reliability, cost and usability. Subsequent distribution to other individuals, and potentially organisations, should be possible without redesigning the core product around one developer's machine, accounts or workflows.
-
-The product should remain useful to someone who has never participated in its development: documented setup, understandable configuration, predictable updates, portable data and transparent costs are part of that objective. Organisational use may additionally require managed access, shared or isolated workspaces, configurable execution and provider policies, and auditable operations. Those requirements are future capabilities, not claims of current enterprise readiness or commitments to commercial release.
-
-See [Part 1 — Build and validate](docs/ROADMAP.md) for current development and [Part 2 — Business and external adoption](docs/commercial/ROADMAP.md) for the deferred commercial roadmap. Part 2 requires a separate decision after reviewing real personal-use evidence.
-
 ## Scope
 
 ### Initial scope
 
-The first usable release will be a locally hosted, browser-based chat application on Windows, with one working inference provider, streaming responses, persistent conversation history, usage visibility and foundational REX instrumentation. The first release is intentionally small, but its core contracts must accommodate the subsequent roadmap.
+The first usable release will be a locally hosted, browser-based chat application on Windows, with one working inference provider, streaming responses, persistent conversation history, usage visibility and foundational REX instrumentation. The first release is intentionally small, but its core contracts must accommodate the subsequent Part 1 roadmap.
 
 ### Long-term scope
 
@@ -55,17 +69,15 @@ The first usable release will be a locally hosted, browser-based chat applicatio
 | REX | Application-level logging, local analysis, portable review exports, reusable discovery and measurable optimisation |
 | Memory and context | Persistent, inspectable, editable memory; relevant retrieval, token budgets, summarisation and caching |
 | Projects and files | Separate instructions, conversation scopes, attachments, workspaces and shared tools |
-| Cost management | Per-request, conversation and project costs; spending limits, usage breakdowns and model selection |
+| Usage and resource visibility | Per-request, conversation and project usage; timing, estimated charges, spending limits and model selection |
 | Tools | Document processing, web research, GitHub and other opt-in integrations, sandboxed code execution, PC utilities |
 | Automation | Local scheduling, monitoring and conditional notifications |
 | Distribution | Browser-based interface first, then a Windows executable (.exe); PWA if web hosting is enabled |
 | Voice | Optional future voice input/output and customisation through compatible adapters |
-| External adoption | Repeatable installations for other individuals, portable configuration and data, documented upgrades and support boundaries |
-| Organisational use | Potential managed deployments, identity and workspace isolation, policy controls, approved reusable distribution and scoped audit/usage reporting |
 
 ### Boundaries
 
-- No mandatory cloud hosting, paid infrastructure, subscriptions or proprietary runtime dependencies for the baseline personal deployment outside chosen inference providers and optional external services. Electricity, hardware, API usage and optional hosting are real costs. Organisational deployments may have additional infrastructure, security, administration and support costs.
+- No mandatory cloud hosting, paid infrastructure, subscriptions or proprietary runtime dependencies for the baseline personal deployment outside chosen inference providers and optional external services. Electricity, hardware, API usage and optional hosting are real costs.
 - No expectation of reproducing every feature of an existing AI product at launch.
 - No automatic access to private files, privileged system actions or external accounts without explicit permissions.
 - No automatic installation of unreviewed generated code or reusables.
@@ -81,10 +93,10 @@ The first usable release will be a locally hosted, browser-based chat applicatio
 - **REX from day one:** instrument execution at the application level from the first request, including requests handled without inference.
 - **Reuse before regeneration:** prefer validated, suitable local functions over repeatedly generating code.
 - **First-class local responses:** local modules can produce messages, files and structured UI components in the same conversation as model responses.
-- **Cost visibility:** make usage and estimated charges inspectable; avoid unnecessary routing calls or hidden model escalation.
+- **Resource visibility:** make inference usage, latency, execution and estimated charges inspectable; avoid unnecessary routing calls or hidden model escalation.
 - **Privacy and control:** credentials never enter prompts, logs or version control; file access and actions are scoped and auditable.
-- **Product portability:** no hard-coded personal accounts, paths, API keys or workflows. Treat identity, workspace, execution host, policy and configuration as explicit boundaries even when the initial installation has only one user.
-- **Deployability:** favour repeatable builds, documented onboarding, accessible interfaces, safe upgrades and recoverable data. Keep the single-user deployment simple while preserving a route to managed deployment.
+- **Portability:** no hard-coded personal accounts, paths, API keys or workflows. Treat identity, workspace, execution host, policy and configuration as explicit boundaries; make the personal installation reproducible and its data portable.
+- **Maintainability:** favour repeatable builds, documented setup, accessible interfaces, safe upgrades and recoverable data. Keep the single-user deployment simple.
 - **Design for later, build for now:** establish extension points before dependent features, not speculative implementations of every future module. Minimise architectural backtracking without promising that all future refactoring can be avoided.
 
 ## How execution should work
@@ -99,21 +111,23 @@ Direct local dispatch must not silently override ambiguous or contextual request
 
 ## REX and continuous optimisation
 
-REX is a foundational execution and optimisation mechanism, not a later feature or an instruction the model must remember to follow.
+REX is the central investigation within CONDUIT/REX and a foundational execution and optimisation mechanism, not a later feature or an instruction the model must remember to follow.
 
 CONDUIT will collect structured operational records automatically: model/provider calls, token usage where reported, estimated costs, local operations, tool calls, repeated execution patterns, errors, retries, reusable selection and validation outcomes. Logging must not require extra inference. The system cannot infer or record private model reasoning; it records observable execution and any explicitly supplied rationale separately.
 
 The intended improvement cycle is:
 
 1. CONDUIT records operational evidence locally.
-2. Local analysis identifies repeated or expensive patterns.
+2. Local analysis identifies repeated work, inference-dependent execution patterns, bottlenecks and potential candidates for reuse.
 3. The user exports relevant, redacted records for review in an existing AI subscription or another chosen analysis environment.
 4. A reusable or other optimisation is designed, tested and committed through a reviewed development process.
-5. CONDUIT installs or loads the approved version and measures actual utilisation, reliability and estimated savings.
+5. CONDUIT installs or loads the approved version and measures actual utilisation, resource consumption, reliability and output quality against an appropriate baseline.
 
 For a repeated Word header edit, memory or local discovery identifies a short tool definition. A model may interpret the request and supply parameters, but the registered function performs the actual edit locally. The source code need not enter the prompt. Fully deterministic requests can eventually avoid inference altogether.
 
-REX should support deterministic, hybrid and inference-dependent optimisations. Savings must be measured against comparable outcomes, not assumed from token counts alone. See the [REX roadmap](docs/ROADMAP.md#rex-foundation-and-optimisation).
+REX should support deterministic, hybrid and inference-dependent optimisations. Evaluate the full execution path: inference calls and reported tokens, local computation and latency, selection and retrieval overhead, validation, errors, quality and maintenance. Cost savings may follow, but lower token use alone does not establish a better outcome. Distinguish actual measurements, estimates, unavailable data and simulated results.
+
+The [standalone REX protocol](https://github.com/shaunburt0n/AI-Ops-Optimisation/blob/rex-only/REX.md) is maintained separately. CONDUIT's application-level implementation provides a way to test and extend the underlying approach through observable execution. See the [REX roadmap](docs/ROADMAP.md#rex-foundation-and-optimisation).
 
 ## Distribution strategy
 
@@ -123,7 +137,7 @@ The first interface will be a responsive local web application, accessible throu
 - **Windows executable (.exe):** package the same core application for convenient desktop installation and launch, rather than build a second application.
 - **PWA:** conditional installable web client for desktop and mobile if the user elects to host the web app. Requires appropriate secure hosting, authentication and browser support. Remote access must not implicitly grant unrestricted local file or system access.
 
-The exact frontend, backend and packaging technologies remain to be selected before implementation. External distribution and managed deployments require separate readiness checks, including dependency licences, provider/service terms, security, privacy and maintenance obligations. The current repository and planning work do not grant public distribution rights.
+The exact frontend, backend and packaging technologies remain to be selected before implementation. External distribution is outside current scope and would require a separate decision and readiness checks. The current repository and planning work do not grant public distribution rights.
 
 ## Documentation
 
@@ -132,13 +146,14 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [README.md](README.md) | Purpose, scope, design principles and project status |
 | [AGENTS.md](AGENTS.md) | Shared operating instructions for AI contributors |
 | [Roadmap Part 1](docs/ROADMAP.md) | Active: build CONDUIT and REX, validate through personal use |
-| [Roadmap Part 2](docs/commercial/ROADMAP.md) | Deferred: business, external adoption and commercial decision gates |
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Draft Part 1 threat model: assets, threats, controls and security requirements before Phase 1 |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Version history: what changed, why, and how it was tested |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
-| [docs/commercial/README.md](docs/commercial/README.md) | Deferred commercial hypotheses and initial research; not implementation scope |
 | [Sites mockup review](docs/design/SITES_MOCKUP_V0.0.1.md) | v0.0.1 interactive design reference, fidelity review and suggested refinements |
-| [REX test model shortlist](docs/research/REX_TEST_MODELS.md) | Low-cost inference options, dated pricing and testing recommendations |
+| [REX test model shortlist](docs/research/REX_TEST_MODELS.md) | Candidate inference models, dated pricing and testing recommendations |
+| [Standalone REX specification](https://github.com/shaunburt0n/AI-Ops-Optimisation/blob/rex-only/REX.md) | Separately maintained protocol underlying the REX investigation |
+
+Deferred material: [Part 2 commercial research and roadmap](docs/commercial/README.md) — separate from active development.
 
 ## Repository layout
 
