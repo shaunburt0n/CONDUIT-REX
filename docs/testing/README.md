@@ -8,4 +8,4 @@ These logs are the "verified" evidence that the [changelog](../CHANGELOG.md) sta
 
 | Log | Version | Environment | Tester | Result |
 |---|---|---|---|---|
-| [2026-11-29 v0.0.3 Windows](2026-11-29-v0.0.3-windows.md) | 0.0.3 (PR #8) | Windows | Product lead | In progress |
+| [2026-11-29 v0.0.3 Windows](2026-11-29-v0.0.3-windows.md) | 0.0.3 (PR #8) | Windows | Product lead | Pass: verified, 3 minor follow-ups |

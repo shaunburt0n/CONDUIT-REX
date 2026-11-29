@@ -15,7 +15,7 @@ Origin: the product lead asked for a proper test log in the repository, with one
 
 ### Fixed
 
-- `tests/test_shell.py`: every `read_text()` and `write_text()` call now passes `encoding="utf-8"`. On Windows, Python's default text encoding is cp1252, so `test_page_has_no_inline_script_or_style` failed reading the "●" in `index.html` (test log I-7). Test-only change; the app's own file reads already set an encoding. Checked on Linux with `-X warn_default_encoding -W error::EncodingWarning`: 13 errors before, all 44 tests pass after. To be confirmed on Windows.
+- `tests/test_shell.py`: every `read_text()` and `write_text()` call now passes `encoding="utf-8"`. On Windows, Python's default text encoding is cp1252, so `test_page_has_no_inline_script_or_style` failed reading the "●" in `index.html` (test log I-7). Test-only change; the app's own file reads already set an encoding. Checked on Linux with `-X warn_default_encoding -W error::EncodingWarning`: 13 errors before, all 44 tests pass after. Confirmed on Windows: 44 tests, OK.
 
 ## Unreleased — Roadmap: native apps last (29 November 2026)
 
@@ -76,7 +76,7 @@ Origin: the product lead asked for UI options, chose direction C2 ("Workbench, s
 
 - 44 backend tests pass (Linux, Python 3.13): two new budget tests, and checks that the result's REX event matches the logged one and survives a repeat.
 - Headless Chromium on Linux at 1280, 960 and 390 px wide: the execution check and budget load with the security policy active, the composer grows, drawers open, there is no sideways scrolling, and a tab without the launch link shows "Not signed in". No console errors other than that expected 401.
-- **Untested on Windows**, and not checked with a screen reader.
+- **Verified on Windows** by the product lead on 29 November 2026 in Edge and Firefox, including the full test suite (44, OK) after the I-7 test fix. See the [test log](testing/2026-11-29-v0.0.3-windows.md). Not checked with a screen reader.
 
 ## 0.0.2 (in development) — Security foundations S1–S7 (29 November 2026)
 

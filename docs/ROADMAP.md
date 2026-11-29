@@ -1,6 +1,6 @@
 # CONDUIT / REX — Part 1: Build and validate
 
-> **Status:** v0.0.2 in development (29 November 2026). The product lead authorised an initial runnable shell, review fixes and the security foundations S1–S7 from the [draft threat model](THREAT_MODEL.md). Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Backend tests pass on Linux; Windows validation remains outstanding. See the [changelog](CHANGELOG.md).
+> **Status:** v0.0.3 in development (29 November 2026). The product lead authorised an initial runnable shell, review fixes, the security foundations S1–S7 from the [draft threat model](THREAT_MODEL.md) and the Workbench UI. Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Backend tests pass on Linux and Windows, and the product lead verified v0.0.3 on Windows ([test log](testing/2026-11-29-v0.0.3-windows.md)). See the [changelog](CHANGELOG.md).
 
 [Back to README](../README.md) · [Part 2 — Business and external adoption (deferred)](commercial/ROADMAP.md)
 

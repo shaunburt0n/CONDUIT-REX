@@ -9,7 +9,7 @@ CONDUIT/REX is a personal research and development project exploring how AI reas
 > [!IMPORTANT]
 > **Development and AI disclosure:** CONDUIT/REX is a human-led project. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
 
-> **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Backend tests and a headless Chromium check pass on Linux; Windows validation remains outstanding. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
+> **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Verified on Windows by the product lead on 29 November 2026 (Edge and Firefox; [test log](docs/testing/2026-11-29-v0.0.3-windows.md)); backend tests also pass on Linux. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
 ## Purpose
 
@@ -203,7 +203,7 @@ This is a development shell, not a stable release. The composer is deliberately 
 
 ## Known issues and version history
 
-v0.0.3 passes 44 backend tests (Linux, Python 3.13), covering:
+v0.0.3 passes 44 backend tests on Linux and on Windows (Python 3.13), covering:
 
 - the execution path and REX records;
 - the request gate and session token;
@@ -214,14 +214,14 @@ v0.0.3 passes 44 backend tests (Linux, Python 3.13), covering:
 - request de-duplication;
 - the budget endpoint.
 
-A headless Chromium check on Linux confirmed that the launch link signs in, the execution check works with the security policy active, and a tab without the link is refused. Windows and Credential Manager behaviour have not been verified. No stable build is claimed.
+A headless Chromium check on Linux confirmed that the launch link signs in, the execution check works with the security policy active, and a tab without the link is refused. On 29 November 2026 the product lead verified it on Windows: start-up, sign-in and refusal of tabs without the link, the execution check and REX panel, the budget, responsive drawers, Credential Manager key storage and removal, and the full test suite ([test log](docs/testing/2026-11-29-v0.0.3-windows.md)). Not checked with a screen reader. No stable build is claimed until the product lead releases one.
 
 | Version / stage | Summary | Result |
 |---|---|---|
 | Planning | Initial README and roadmap; purpose and architectural direction established | Documentation only |
 | 0.0.1 | Local web shell, status endpoint, zero-inference check and JSONL REX telemetry | Development; backend tests passed, Windows/browser unverified |
 | 0.0.2 (in development) | Review fixes (shared execution path, best-effort logging, pinned dependencies), threat model, secret scanning, and security foundations S1–S7 ([changelog](docs/CHANGELOG.md)) | Development; 42 backend tests and headless Chromium check passed on Linux, Windows unverified |
-| 0.0.3 (in development) | C2 Workbench UI: icon rail, chats list, REX execution and budget panel, growing composer ([changelog](docs/CHANGELOG.md)) | Development; 44 backend tests and headless Chromium check at three widths passed on Linux, Windows unverified |
+| 0.0.3 (in development) | C2 Workbench UI: icon rail, chats list, REX execution and budget panel, growing composer ([changelog](docs/CHANGELOG.md)) | Development; 44 backend tests pass on Linux and Windows; verified on Windows (Edge, Firefox) on 29 Nov 2026 |
 
 ## Development notes
 
