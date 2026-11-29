@@ -32,8 +32,9 @@ class ExecutionResult:
     replayed: bool = False
 
     def payload(self) -> dict:
+        # The REX event is metadata only (no content), so the UI can show it in the execution panel.
         return {"message": self.message.model_dump(), "rex_event_id": self.event.event_id,
-                "rex_logged": self.rex_logged, "replayed": self.replayed}
+                "rex": self.event.model_dump(), "rex_logged": self.rex_logged, "replayed": self.replayed}
 
 
 @dataclass(frozen=True)
@@ -71,6 +72,10 @@ class Executor:
         self._rex = rex
         self._ledger = ledger
         self.budget = budget
+
+    def spent(self, scope: Scope) -> tuple[float, float]:
+        """(today, this month) spend for the budget display."""
+        return self._ledger.spent(scope)
 
     def run_local(self, scope: Scope, operation: str, produce: Callable[[], str],
                   request_id: str | None = None) -> ExecutionResult:
@@ -180,5 +185,8 @@ class Executor:
 def _replay(stored: dict) -> ExecutionResult:
     """Rebuild a stored result for a repeated request ID, without re-running the operation."""
     message = Message.model_validate(stored["message"])
-    event = RexEvent.model_construct(event_id=stored["rex_event_id"], execution_id=message.execution_id)
+    if "rex" in stored:
+        event = RexEvent.model_validate(stored["rex"])
+    else:  # stored before 0.0.3 added the event to the payload
+        event = RexEvent.model_construct(event_id=stored["rex_event_id"], execution_id=message.execution_id)
     return ExecutionResult(message, event, stored["rex_logged"], replayed=True)

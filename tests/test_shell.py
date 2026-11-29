@@ -59,7 +59,7 @@ class ShellTests(AppTest):
         self.assertEqual(self.client.get("/app.js").status_code, 200)
         status = self.client.get("/api/status").json()
         self.assertFalse(status["provider_configured"])
-        self.assertEqual((status["version"], status["rex_schema"]), ("0.0.2", REX_SCHEMA))
+        self.assertEqual((status["version"], status["rex_schema"]), ("0.0.3", REX_SCHEMA))
         self.assertFalse((self.root / "rex").exists())
 
     def test_local_execution_is_logged(self):
@@ -76,13 +76,25 @@ class ShellTests(AppTest):
         self.assertEqual((result["message"]["principal_id"], result["message"]["workspace_id"]), ("local", "default"))
         self.assertEqual(event.provider_calls, 0)
         self.assertEqual((event.inference_cost_usd, event.cost_basis), (0, "actual"))
+        self.assertEqual(RexEvent.model_validate(result["rex"]), event)  # the panel shows the logged event
 
     def test_repeated_request_id_runs_once(self):
         first = self.client.post("/api/shell/check", json={"request_id": "request-0001"}).json()
         second = self.client.post("/api/shell/check", json={"request_id": "request-0001"}).json()
         self.assertEqual(first["message"]["id"], second["message"]["id"])
         self.assertTrue(second["replayed"])
+        self.assertEqual(first["rex"], second["rex"])
         self.assertEqual(len(self.events()), 1)
+
+    def test_budget_shows_limits_and_spend(self):
+        budget = self.client.get("/api/budget").json()
+        self.assertEqual(budget["limits"], BudgetPolicy().model_dump())
+        self.assertEqual(budget["spent"], {"today_usd": 0, "month_usd": 0})
+        self.assertEqual(self.make_client().get("/api/budget").status_code, 401)
+
+    def test_budget_unavailable_when_ledger_unreadable(self):
+        with mock.patch("backend.ledger.Ledger.spent", side_effect=OSError("disk")):
+            self.assertEqual(self.client.get("/api/budget").status_code, 503)
 
     def test_cross_origin_rejected(self):
         self.assertEqual(self.client.post("/api/shell/check", json={}, headers={"Origin": "https://example.com"}).status_code, 403)

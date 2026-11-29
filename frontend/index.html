@@ -9,39 +9,80 @@
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Conversations">
-      <a class="brand" href="/" aria-label="Conduit home"><span class="mark" aria-hidden="true">◈</span> CONDUIT</a>
-      <button id="new-chat" class="new-chat" type="button"><span aria-hidden="true">＋</span> New chat</button>
-      <p class="section-label">Conversations</p>
-      <div class="empty-history">No saved conversations yet.</div>
-      <div class="sidebar-footer"><span class="dot"></span> Local shell <span id="version">v0.0.1</span></div>
+  <div class="layout" id="layout">
+    <nav class="rail" aria-label="Main">
+      <span class="rail-mark" aria-hidden="true">C:\</span>
+      <button class="rail-button" id="toggle-chats" type="button" aria-label="Chats" aria-controls="chats" aria-expanded="true">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12v8H7l-4 3z"/></svg>
+      </button>
+      <button class="rail-button" type="button" aria-label="Tools (not available yet)" title="Tools: not available yet" disabled>
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+      </button>
+      <button class="rail-button" id="toggle-rex" type="button" aria-label="REX panel" aria-controls="rex" aria-expanded="true">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 14l4-5 3 3 5-7"/></svg>
+      </button>
+    </nav>
+
+    <aside class="chats drawer" id="chats" aria-label="Chats">
+      <div class="chats-head">
+        <span class="panel-title">Chats</span>
+        <button class="small-button" id="new-chat" type="button" aria-label="New chat">+</button>
+      </div>
+      <p class="muted chats-empty">No saved chats yet. Chat history arrives in a later build.</p>
+      <p class="mono muted chats-foot">CONDUIT <span id="version">v0.0.3</span></p>
     </aside>
-    <main>
+
+    <main class="main">
       <header class="topbar">
-        <button id="toggle-sidebar" class="icon-button" aria-controls="sidebar" aria-expanded="true" aria-label="Toggle sidebar" type="button">☰</button>
-        <span class="page-title">New conversation</span>
-        <span id="connection" class="connection" role="status">Checking local service…</span>
+        <span class="topbar-title">New chat</span>
+        <span class="mono status" id="connection" role="status" data-state="checking">● CHECKING</span>
       </header>
-      <section class="chat" aria-label="Conversation">
-        <div id="welcome" class="welcome">
-          <div class="hero-mark" aria-hidden="true">◈</div>
-          <p class="eyebrow">YOUR AI WORKSPACE</p>
-          <h1>Where would you like to start?</h1>
-          <p class="intro">The foundation is in place. Inference providers and conversation storage will be connected in subsequent builds.</p>
-          <button id="check" class="check" type="button" disabled>Run local execution check <span aria-hidden="true">↗</span></button>
+      <section class="conversation" aria-label="Conversation">
+        <div class="welcome" id="welcome">
+          <p class="mono accent">C:\CONDUIT&gt; ready_</p>
+          <p class="muted">No AI provider is connected yet. You can run a local execution check to see how REX records it.</p>
+          <button class="check" id="check" type="button" disabled>Run local execution check</button>
         </div>
-        <div id="messages" class="messages" role="log" aria-live="polite"></div>
-        <div class="composer-wrap">
-          <form class="composer" id="composer">
-            <label class="sr-only" for="draft">Message draft</label>
-            <textarea id="draft" rows="3" placeholder="Write a message…" maxlength="20000"></textarea>
-            <div class="composer-footer"><span>Provider not connected</span><button type="submit" disabled aria-label="Send message">↑</button></div>
-          </form>
-          <p class="footnote">Development shell · No AI requests are sent.</p>
+        <div class="messages" id="messages" role="log" aria-live="polite"></div>
+      </section>
+      <form class="composer" id="composer">
+        <span class="mono accent prompt" aria-hidden="true">&gt;</span>
+        <label class="sr-only" for="draft">Message</label>
+        <textarea id="draft" rows="1" maxlength="20000" placeholder="Message (provider not connected yet)"></textarea>
+        <span class="mono muted composer-note">no provider</span>
+        <button class="send" type="submit" aria-label="Send" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>
+        </button>
+      </form>
+    </main>
+
+    <aside class="rex drawer" id="rex" aria-label="REX execution details">
+      <h2 class="term-title">REX://EXECUTION</h2>
+      <p class="muted" id="rex-empty">No executions yet.</p>
+      <dl class="rex-list" id="rex-details" hidden>
+        <dt>route</dt><dd id="rex-route"></dd>
+        <dt>operation</dt><dd id="rex-operation"></dd>
+        <dt>provider_calls</dt><dd id="rex-calls"></dd>
+        <dt>cost</dt><dd id="rex-cost"></dd>
+        <dt>duration</dt><dd id="rex-duration"></dd>
+        <dt>status</dt><dd id="rex-status"></dd>
+        <dt>logged</dt><dd id="rex-logged"></dd>
+      </dl>
+      <section class="budget" aria-label="Budget">
+        <h2 class="term-title small">BUDGET</h2>
+        <p class="muted" id="budget-empty">Loading…</p>
+        <div id="budget-details" hidden>
+          <p class="row"><span class="label">today</span><span id="budget-today"></span></p>
+          <p class="bar accent" id="budget-today-bar" aria-hidden="true"></p>
+          <p class="row"><span class="label">month</span><span id="budget-month"></span></p>
+          <p class="bar accent" id="budget-month-bar" aria-hidden="true"></p>
+          <p class="row"><span class="label">per request</span><span id="budget-request"></span></p>
+          <p class="row"><span class="label">over limit</span><span id="budget-action"></span></p>
         </div>
       </section>
-    </main>
+      <p class="mono muted rex-foot" id="rex-schema"></p>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
   </div>
 </body>
 </html>

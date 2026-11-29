@@ -4,6 +4,33 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
+## 0.0.3 (in development) — C2 Workbench UI (29 November 2026)
+
+Origin: the product lead asked for UI options, chose direction C2 ("Workbench, subtle terminal") from Claude's mockups, and then asked for it to be built in a new PR. Implemented by Claude. See [C-023](CONTRIBUTION_RECORD.md). Builds on 0.0.2, which is not yet merged. Not released.
+
+### Changed
+
+- **New layout** (`frontend/index.html`, `styles.css`, `app.js`), replacing the v0.0.1 page:
+  - an icon rail (Chats, Tools, REX), a chats list, the chat column and a REX panel on the right;
+  - green-on-black terminal accents at the edges (rail, REX panel, composer), with the chat itself kept calm and readable;
+  - a one-line composer that grows as you type, up to about 9 lines (fixes "the message input is too tall");
+  - the REX panel shows the last execution (route, operation, provider calls, cost and its basis, duration, status, whether it was logged) and the budget (today, this month, per-request limit, action at a limit, with text bars);
+  - narrower windows: below 1100 px the REX panel becomes a drawer; below 760 px the chats list does too. Escape or tapping outside closes a drawer.
+- Tools is shown but disabled, and the chats list says history arrives later: neither exists yet.
+- System fonts only. The mockup's web fonts are not loaded, because the page's security policy allows same-origin files only and CONDUIT shouldn't contact Google on every start. On Windows the terminal text uses Cascadia Mono or Consolas.
+- Version set to 0.0.3.
+
+### Added
+
+- `GET /api/budget` (read-only): the current limits and today's and this month's spend, for the panel. Returns 503 rather than $0 if the ledger can't be read.
+- The check result now includes the REX event (`rex`), which is metadata only, so the panel shows what was actually recorded. Repeated requests return the same event.
+
+### Tested
+
+- 44 backend tests pass (Linux, Python 3.13): two new budget tests, and checks that the result's REX event matches the logged one and survives a repeat.
+- Headless Chromium on Linux at 1280, 960 and 390 px wide: the execution check and budget load with the security policy active, the composer grows, drawers open, there is no sideways scrolling, and a tab without the launch link shows "Not signed in". No console errors other than that expected 401.
+- **Untested on Windows**, and not checked with a screen reader.
+
 ## 0.0.2 (in development) — Security foundations S1–S7 (29 November 2026)
 
 Origin: security requirements S1–S7 proposed by Claude in the [threat model](THREAT_MODEL.md). The product lead approved building them as v0.0.2, and decided that the browser opens automatically and that limits are configurable. Implemented by Claude. See [C-022](CONTRIBUTION_RECORD.md). v0.0.2 is not released.

@@ -5,7 +5,7 @@ A modular, local-first AI environment and product that connects one interface to
 > [!IMPORTANT]
 > **Development and AI disclosure:** CONDUIT is a human-led product. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
 
-> **Status:** v0.0.2 in development (29 November 2026), not released. Local web UI, a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Backend tests and a headless Chromium check pass on Linux; Windows validation remains outstanding. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
+> **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Backend tests and a headless Chromium check pass on Linux; Windows validation remains outstanding. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
 ## Project leadership and contributions
 
@@ -172,7 +172,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m backend
 ```
 
-Your browser opens CONDUIT automatically. If it doesn't, open the link printed in the terminal. The link contains a private access code that is valid until the server stops. Reloading the page keeps you signed in. A new tab or window shows "Not signed in": use the link from the terminal again, or restart the server. Use `--no-browser` to start without opening the browser. Use **Run local execution check** to verify that a non-model response can enter the conversation and produce a REX record. On Windows the log defaults to `%LOCALAPPDATA%\Conduit\rex\events.jsonl`. To store local data elsewhere, set the `CONDUIT_DATA_DIR` environment variable to a folder before starting the server; the log is then written to `<folder>\rex\events.jsonl`. No API key or paid inference is required. Stop the server with Ctrl+C.
+Your browser opens CONDUIT automatically. If it doesn't, open the link printed in the terminal. The link contains a private access code that is valid until the server stops. Reloading the page keeps you signed in. A new tab or window shows "Not signed in": use the link from the terminal again, or restart the server. Use `--no-browser` to start without opening the browser. Use **Run local execution check** to verify that a non-model response can enter the conversation and produce a REX record; the REX panel on the right shows what was recorded and the current budget. On Windows the log defaults to `%LOCALAPPDATA%\Conduit\rex\events.jsonl`. To store local data elsewhere, set the `CONDUIT_DATA_DIR` environment variable to a folder before starting the server; the log is then written to `<folder>\rex\events.jsonl`. No API key or paid inference is required. Stop the server with Ctrl+C.
 
 API keys (for later provider integration) are stored in Windows Credential Manager, never in files: run `.\.venv\Scripts\python.exe -m backend set-key openai` and paste the key when prompted (it isn't shown), or `delete-key openai` to remove it. Spending limits can be set in `<data folder>\config\budget.json`, for example `{"per_request_usd": 0.25, "daily_usd": 1, "monthly_usd": 10, "on_limit": "ask"}`. `on_limit` is `ask` or `block`, and `null` means no limit. These are placeholder defaults, still to be agreed. An invalid file stops the server from starting. The server binds only to loopback by default; remote access is not supported.
 
@@ -187,7 +187,7 @@ This is a development shell, not a stable release. The composer is deliberately 
 
 ## Known issues and version history
 
-v0.0.2 passes 42 backend tests (Linux, Python 3.13), covering:
+v0.0.3 passes 44 backend tests (Linux, Python 3.13), covering:
 
 - the execution path and REX records;
 - the request gate and session token;
@@ -195,7 +195,8 @@ v0.0.2 passes 42 backend tests (Linux, Python 3.13), covering:
 - REX limits;
 - key redaction;
 - spending limits;
-- request de-duplication.
+- request de-duplication;
+- the budget endpoint.
 
 A headless Chromium check on Linux confirmed that the launch link signs in, the execution check works with the security policy active, and a tab without the link is refused. Windows and Credential Manager behaviour have not been verified. No stable build is claimed.
 
@@ -204,6 +205,7 @@ A headless Chromium check on Linux confirmed that the launch link signs in, the 
 | Planning | Initial README and roadmap; purpose and architectural direction established | Documentation only |
 | 0.0.1 | Local web shell, status endpoint, zero-inference check and JSONL REX telemetry | Development; backend tests passed, Windows/browser unverified |
 | 0.0.2 (in development) | Review fixes (shared execution path, best-effort logging, pinned dependencies), threat model, secret scanning, and security foundations S1–S7 ([changelog](docs/CHANGELOG.md)) | Development; 42 backend tests and headless Chromium check passed on Linux, Windows unverified |
+| 0.0.3 (in development) | C2 Workbench UI: icon rail, chats list, REX execution and budget panel, growing composer ([changelog](docs/CHANGELOG.md)) | Development; 44 backend tests and headless Chromium check at three widths passed on Linux, Windows unverified |
 
 ## Development notes
 

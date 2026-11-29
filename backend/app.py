@@ -16,7 +16,7 @@ from .ledger import Ledger, RequestConflict, RequestInProgress
 from .rex import RexLog
 from .security import SecurityMiddleware
 
-VERSION = "0.0.2"
+VERSION = "0.0.3"
 FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
 
 
@@ -48,6 +48,14 @@ def create_app(directory: Path | None = None, session_token: str | None = None) 
     @app.get("/api/status")
     def status():
         return {"version": VERSION, "mode": "shell", "provider_configured": False, "rex_schema": REX_SCHEMA}
+
+    @app.get("/api/budget")
+    def budget(request: Request):
+        try:
+            today, month = executor.spent(request.state.scope)
+        except Exception as exc:  # ledger unreadable: show as unavailable rather than as $0
+            raise HTTPException(503, "Spending ledger unavailable") from exc
+        return {"limits": executor.budget.model_dump(), "spent": {"today_usd": today, "month_usd": month}}
 
     @app.post("/api/shell/check")
     def shell_check(request: Request, body: CheckRequest | None = None):
