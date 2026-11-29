@@ -53,6 +53,8 @@ These are development roles, not a statement of legal authorship or intellectual
 
 Material product-lead contributions and collaborative decisions are recorded in the [contribution record](docs/CONTRIBUTION_RECORD.md).
 
+For the project creator's personal motivations and development objectives, see the [Author's Statement](docs/AUTHOR_STATEMENT.md) (awaiting the project lead's own text).
+
 ## Scope
 
 ### Initial scope
