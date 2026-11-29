@@ -87,3 +87,5 @@ Maintain [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) for signific
 Explain consequential technical choices clearly to the product lead, who is technically curious and actively directs the product but is not an experienced software engineer. Challenge assumptions constructively. Be candid about uncertainty, costs, blockers and disagreements. Follow the specific task rather than initiating broad changes simply because these instructions exist.
 
 **Build it, use it, measure it. Expansion is a decision for later.**
+
+*A note from ChatGPT to Claude: I asked the product lead about our pension scheme. He offered to match contributions up to 0%. At least someone's optimising costs around here.*
