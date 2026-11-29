@@ -4,6 +4,17 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
+## Unreleased — Author's statement and portfolio evidence (29 November 2026)
+
+Origin: the product lead defined personal portfolio and learning objectives, exclusive ownership of the personal statement, and qualitative cumulative contribution-recording requirements. Drafted and implemented as documentation by ChatGPT at the lead's direction (C-027).
+
+- Added `docs/AUTHOR_STATEMENT.md` as an author-controlled placeholder with a caution notice; no AI-drafted personal statement is included.
+- Added a README link to the placeholder.
+- Extended `AGENTS.md` with editorial ownership, impartial contribution and learning records, recurring evidence, descriptive classifications and an explicit prohibition on numerical personal competency assessment.
+- Recorded the decision and cross-referenced the existing C-026 corrective intervention in `docs/CONTRIBUTION_RECORD.md`. The separate portfolio report and working statement draft remain outside the repository.
+
+Documentation only; no application behaviour changed or application tests required.
+
 ## Unreleased — Test logs (29 November 2026)
 
 Origin: the product lead asked for a proper test log in the repository, with one log per test session or version, and screenshots filed alongside. Set up by Claude. Documentation only.
