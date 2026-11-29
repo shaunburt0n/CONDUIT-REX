@@ -4,7 +4,140 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
-## Unreleased — Draft threat model (28 November 2026)
+## Unreleased — Test logs (29 November 2026)
+
+Origin: the product lead asked for a proper test log in the repository, with one log per test session or version, and screenshots filed alongside. Set up by Claude. Documentation only.
+
+### Added
+
+- `docs/testing/README.md`: how test logs are named and stored, a screenshot privacy check, and an index of logs.
+- `docs/testing/2026-11-29-v0.0.3-windows.md`: the first Windows test session for v0.0.3, in progress.
+- `docs/testing/REFERENCE_MACHINE.md`: the product lead's test PC ("Personal PC"), with its hardware and software versions, so that "verified on Windows" names the machine it was verified on. Linked from the README status line, the test log and the test-log index. Requested by the product lead.
+- `docs/CONTRIBUTION_RECORD.md`: "AI contributor observation — Claude" under 29 November 2026 Windows testing, recorded by Claude at the product lead's request. It covers detail the tester gave beyond the checks, the questions they asked, suggestions adopted, where they overruled Claude and where they needed help. Each point is timestamped, and the section is written to be impartial. Linked from the test log.
+
+### Fixed
+
+- `tests/test_shell.py`: every `read_text()` and `write_text()` call now passes `encoding="utf-8"`. On Windows, Python's default text encoding is cp1252, so `test_page_has_no_inline_script_or_style` failed reading the "●" in `index.html` (test log I-7). Test-only change; the app's own file reads already set an encoding. Checked on Linux with `-X warn_default_encoding -W error::EncodingWarning`: 13 errors before, all 44 tests pass after. Confirmed on Windows: 44 tests, OK.
+
+## Unreleased — Roadmap: native apps last (29 November 2026)
+
+Origin: the product lead decided that native apps (the Windows executable and any other native platforms) come last, after the PWA. Applied by Claude. See [C-025](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
+
+### Changed
+
+- `docs/ROADMAP.md`: phases reordered. Phase 5 is now the hosted web app and PWA (still conditional), Phase 6 is optional voice, and Phase 7 is native apps: a Windows executable first, then other platforms. Each phase's content and exit gate are unchanged, apart from a note on the native phase: it comes last and is expected to wrap the PWA rather than be a separate application. The architecture list now names native apps last.
+- `README.md`: the scope table and distribution strategy list the PWA before native apps.
+- `docs/THREAT_MODEL.md`: references to hosted or remote access now point to Phase 5 instead of Phase 6.
+
+### Checked
+
+- Searched all docs for phase numbers, `.exe`, PWA and "native", and confirmed no remaining references to the old order. Commercial docs mention the PWA only as optional and needed no change.
+
+## Unreleased — CONDUIT/REX project framing (29 November 2026)
+
+Origin: the product lead directed a REX-first README, emphasising the investigation of AI reasoning, inference and computation rather than leading with cost savings, and selected CONDUIT/REX as the overall project name. ChatGPT drafted the revision. See C-024 in the [contribution record](CONTRIBUTION_RECORD.md).
+
+### Changed
+
+- README now introduces REX as the primary research and development interest and CONDUIT as the application and proving ground.
+- Reframed the purpose around reasoning, conventional execution, reuse and empirical evaluation; retained cost as one practical measure rather than the project's defining objective.
+- Removed prospective external and organisational adoption from the active scope table and consolidated commercial material into deferred references. No roadmap commitments or code changed.
+- Retained existing AI attribution, installation instructions, implementation status and technical limitations.
+
+### Checked
+
+- Compared README against the current main baseline; checked local document links, roadmap anchors and preservation of installation and version-status sections. Documentation only; no application tests or inference calls performed.
+
+### Reconciled
+
+- Combined with 0.0.2 and 0.0.3 by Claude at the product lead's request. The README keeps the new framing and the current 0.0.3 status line. Changelog entries are in date order. C-024 now refers to C-012 and links PR #7 as evidence. C-022 and C-023 moved under a 29 November heading. Documentation only.
+- Contributor list in the README reworded by the product lead: role titles removed and responsibilities restated (Claude: engineering, implementation, architecture, code quality, testing and delivery; ChatGPT: project alignment, requirements, research, documentation, acceptance criteria and continuity). Wording supplied by the product lead; Claude applied it and corrected one typo. AGENTS.md still uses the role titles.
+
+## 0.0.3 (in development) — C2 Workbench UI (29 November 2026)
+
+Origin: the product lead asked for UI options, chose direction C2 ("Workbench, subtle terminal") from Claude's mockups, and then asked for it to be built in a new PR. Implemented by Claude. See [C-023](CONTRIBUTION_RECORD.md). Builds on 0.0.2, which is not yet merged. Not released.
+
+### Changed
+
+- **New layout** (`frontend/index.html`, `styles.css`, `app.js`), replacing the v0.0.1 page:
+  - an icon rail (Chats, Tools, REX), a chats list, the chat column and a REX panel on the right;
+  - green-on-black terminal accents at the edges (rail, REX panel, composer), with the chat itself kept calm and readable;
+  - a one-line composer that grows as you type, up to about 9 lines (fixes "the message input is too tall");
+  - the REX panel shows the last execution (route, operation, provider calls, cost and its basis, duration, status, whether it was logged) and the budget (today, this month, per-request limit, action at a limit, with text bars);
+  - narrower windows: below 1100 px the REX panel becomes a drawer; below 760 px the chats list does too. Escape or tapping outside closes a drawer.
+- Tools is shown but disabled, and the chats list says history arrives later: neither exists yet.
+- System fonts only. The mockup's web fonts are not loaded, because the page's security policy allows same-origin files only and CONDUIT shouldn't contact Google on every start. On Windows the terminal text uses Cascadia Mono or Consolas.
+- Version set to 0.0.3.
+
+### Added
+
+- `GET /api/budget` (read-only): the current limits and today's and this month's spend, for the panel. Returns 503 rather than $0 if the ledger can't be read.
+- The check result now includes the REX event (`rex`), which is metadata only, so the panel shows what was actually recorded. Repeated requests return the same event.
+
+### Tested
+
+- 44 backend tests pass (Linux, Python 3.13): two new budget tests, and checks that the result's REX event matches the logged one and survives a repeat.
+- Headless Chromium on Linux at 1280, 960 and 390 px wide: the execution check and budget load with the security policy active, the composer grows, drawers open, there is no sideways scrolling, and a tab without the launch link shows "Not signed in". No console errors other than that expected 401.
+- **Verified on Windows** by the product lead on 29 November 2026 in Edge and Firefox, including the full test suite (44, OK) after the I-7 test fix. See the [test log](testing/2026-11-29-v0.0.3-windows.md). Not checked with a screen reader.
+
+## 0.0.2 (in development) — Security foundations S1–S7 (29 November 2026)
+
+Origin: security requirements S1–S7 proposed by Claude in the [threat model](THREAT_MODEL.md). The product lead approved building them as v0.0.2, and decided that the browser opens automatically and that limits are configurable. Implemented by Claude. See [C-022](CONTRIBUTION_RECORD.md). v0.0.2 is not released.
+
+### Added
+
+- **S2 One request gate** (`backend/security.py`). Every `/api/*` route is protected by default, so new endpoints can't forget a check. State-changing requests must come from CONDUIT's own page and send JSON. The content-type check is now case-insensitive, which fixes a limitation noted in the review.
+- **S3 Per-launch access token.**
+  - `python -m backend` generates a random token and opens the browser with it in the URL fragment. The fragment is never sent to the server or logged.
+  - The page keeps the token in `sessionStorage`, which is private to CONDUIT's own address and port, and sends it as an `X-Conduit-Token` header on every API call. Other programs, and tabs opened without the link, get 401.
+  - A cookie was tried first and rejected in self-review: browsers share cookies across every port on 127.0.0.1, so any other local server the browser visited would receive it.
+  - Reloading the page keeps the session. A new tab needs the launch link again.
+  - The link is printed in the terminal in case the browser doesn't open, and `--no-browser` skips opening it.
+  - The module-level `app` object was removed, since the server now needs a token at startup.
+- **S5 Browser security headers** on every response: a strict Content-Security-Policy with no inline scripts, plus `nosniff`, `DENY` framing, `no-referrer`, and `no-store` on API responses. A test checks the page has no inline code.
+- **S7 Owner and workspace fields.** `principal_id` and `workspace_id` are on every message, REX event and ledger row, set to `local` / `default`. The server sets them from the session, never from the client. Message schema 1 → 2; REX schema 2 → 3.
+- **S6 REX bounds.** A test fails if a REX field is added without review, or if a field name suggests content. The log rotates at 10 MB and keeps 5 old files.
+- **S1 API key storage** (`backend/credentials.py`).
+  - Keys are stored in the OS credential store (Windows Credential Manager) via the free, MIT-licensed `keyring` library, using `python -m backend set-key NAME` and `delete-key NAME`.
+  - Every log line, including tracebacks and Uvicorn's, has registered secrets (keys, the launch token) and common key formats replaced with `[REDACTED]`.
+- **S4 Spending limits and no double-runs** (`backend/budget.py`, `backend/ledger.py`, `Executor.run_provider`).
+  - Before any paid call, the estimated worst-case cost is checked against per-request, daily and monthly limits (local time) and reserved.
+  - At a limit, the call is either blocked or needs confirmation (`on_limit`). An unknown cost is never assumed to fit.
+  - The reservation is replaced with the provider-reported cost afterwards. A failed call keeps its estimate, because it may have been charged.
+  - Blocked calls are recorded in REX with status `blocked`.
+  - Requests can carry a `request_id`: a repeat returns the stored result without running again, a request still running gets 409, and a failed request may be retried.
+  - The ledger uses Python's built-in SQLite. This doesn't decide the conversation storage engine.
+  - Limits come from `<data>/config/budget.json`. The defaults (0.25 / 1.00 / 10.00 USD, "ask") are placeholders to be agreed. An invalid file stops startup.
+  - No provider exists yet, so this is exercised with a fake provider.
+- The UI sends a fresh `request_id` with each check and explains when it isn't signed in.
+
+### Changed
+
+- Version set to 0.0.2. `keyring` added to `requirements.txt`, and `constraints.txt` regenerated.
+
+### Tested
+
+- 42 backend tests pass (Linux, Python 3.13, clean virtual environment with `constraints.txt`, warnings as errors). They cover each of S1–S7 against the acceptance tests in the threat model.
+- Headless Chromium (Linux) against a real server:
+  - the launch link signed in and was removed from the address bar;
+  - the execution check worked with the security policy active, with no console errors;
+  - the session survived a reload;
+  - a separate browser profile without the link was refused;
+  - the launch token did not appear in the server's log.
+- Self-review with an automated code review found ten issues, all fixed, with tests:
+  - The session cookie was shared across local ports, so it was replaced with a header token.
+  - A crashed request could stay "running" for good. Abandoned claims now expire after 10 minutes and are cleared at startup.
+  - Confirmed calls of unknown cost counted as free. They now reserve the per-request limit.
+  - A Windows byte-order mark in `budget.json` stopped startup.
+  - Secrets inside exception or object log arguments were not redacted.
+  - A failed log rotation dropped events.
+  - A ledger error on the check returned an unhandled 500. It is now a handled, recorded failure.
+  - A request ID reused for another operation replayed the wrong result. It is now refused with 409.
+  - Daily and monthly windows were off by an hour around daylight-saving changes.
+  - The key commands showed tracebacks for ordinary mistakes.
+- **Not verified:** Windows, Windows Credential Manager (`set-key`), and the automatic browser opening on Windows.
+
+## 0.0.2 (in development) — Draft threat model (28 November 2026)
 
 Origin: the product lead asked for strong security foundations to avoid later rework; Claude proposed and drafted. See [C-021](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
 
@@ -21,7 +154,7 @@ Origin: the product lead asked for strong security foundations to avoid later re
 - `gitleaks` 8.21.2 run locally over all 49 commits: no leaks found. A throwaway repository containing a fake GitHub token was reported, confirming detection works. The binary's checksum matched the published value.
 - The GitHub Actions workflow itself hasn't run yet; its first run on this PR is the test.
 
-## Unreleased — v0.0.1 review fixes (28 November 2026)
+## 0.0.2 (in development) — v0.0.1 review fixes (28 November 2026)
 
 Origin: Claude's technical review of ChatGPT's v0.0.1 shell; the product lead approved all four recommended fixes. Implemented by Claude. See [C-020](CONTRIBUTION_RECORD.md).
 

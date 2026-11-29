@@ -1,6 +1,6 @@
 # Threat model — Part 1 (personal deployment)
 
-> **Status:** Draft, proposed by Claude (technical lead) on 28 November 2026 at the product lead's request. **Not yet approved.** Nothing in the "planned" or "reserved" columns is implemented. A threat model is required for the [Phase 0 exit gate](ROADMAP.md#phase-0--foundation-design).
+> **Status:** Draft, proposed by Claude (technical lead) on 28 November 2026 at the product lead's request. Its decisions are recorded below. The product lead authorised building S1–S7 as v0.0.2 on 29 November 2026; their status is updated below. Nothing in the "planned" or "reserved" columns is implemented. A threat model is required for the [Phase 0 exit gate](ROADMAP.md#phase-0--foundation-design).
 
 [Back to README](../README.md) · [Roadmap Part 1](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
@@ -16,7 +16,7 @@ The aim is to lay foundations early so later phases don't force rework.
 
 **In scope:** the Part 1 personal deployment. That is one person, one Windows PC, a browser UI on `localhost`, a local Python backend, a hosted inference provider, a local data folder and REX logs.
 
-**Out of scope for now:** hosted or remote access (Phase 6), multiple users, and organisational deployment ([Part 2](commercial/ROADMAP.md)). The roadmaps require these to stay possible, so the relevant seams are listed under [Reserved seams](#reserved-seams-design-now-build-later).
+**Out of scope for now:** hosted or remote access (Phase 5), multiple users, and organisational deployment ([Part 2](commercial/ROADMAP.md)). The roadmaps require these to stay possible, so the relevant seams are listed under [Reserved seams](#reserved-seams-design-now-build-later).
 
 Status terms used below:
 
@@ -49,7 +49,7 @@ Status terms used below:
 | T6 | **Supply chain:** a compromised Python/JS package, or an unreviewed reusable. | Possible. Low frequency, high impact. |
 | T7 | **Accidental disclosure:** secrets or personal data committed to git, written to logs, or included in a REX export shared for review. | Yes. |
 | T8 | **Physical access or theft** of the PC. | Possible. Mitigated by OS disk encryption, outside CONDUIT. |
-| T9 | **Network attacker** reaching the server from the LAN or the internet. | No, while the server binds only to loopback. It becomes relevant at Phase 6. |
+| T9 | **Network attacker** reaching the server from the LAN or the internet. | No, while the server binds only to loopback. It becomes relevant at Phase 5. |
 
 ## Trust boundaries
 
@@ -74,18 +74,18 @@ Everything that crosses into the backend (browser requests, model output, file c
 
 | ID | Threat | Source | Control | Phase | Status |
 |---|---|---|---|---|---|
-| R1 | A website drives the local API (cross-site request) | T1 | `Origin` must match; JSON content type required, which forces a browser preflight. | 0 | **Implemented** for `/api/shell/check` only. |
-| R2 | A new endpoint forgets R1's check | T1, T4 | Move the checks into one middleware that applies to every state-changing `/api/*` request by default (**S2**). | Before 1 | Planned |
+| R1 | A website drives the local API (cross-site request) | T1 | `Origin` must match; JSON content type required, which forces a browser preflight. | 0 | **Implemented** (v0.0.2: for all `/api/*`, see R2) |
+| R2 | A new endpoint forgets R1's check | T1, T4 | Move the checks into one middleware that applies to every state-changing `/api/*` request by default (**S2**). | Before 1 | **Implemented** (v0.0.2, `backend/security.py`) |
 | R3 | DNS rebinding (a site points its domain at 127.0.0.1) | T1 | `TrustedHostMiddleware` allows only `localhost` / `127.0.0.1`. | 0 | **Implemented** |
-| R4 | Network exposure | T9 | Bind to `127.0.0.1` only; no option to change this until Phase 6 adds authentication. | 0 | **Implemented** |
-| R5 | Other local software calls the API and spends money or reads history | T5 | Per-launch random access token; the app opens the browser automatically with a one-time launch URL, which swaps the token for an `HttpOnly`, `SameSite=Strict` cookie, and required on every `/api/*` request (**S3**). | Before 1 | Planned |
-| R6 | API key stolen from a file, log, error message or the browser | T5, T7 | Store keys in Windows Credential Manager (via the free `keyring` library), never in the repo or the browser. Redact key-shaped strings from logs and errors. Test that a key never appears in any response or log (**S1**). | Before 1 | Planned |
-| R7 | Runaway spend from bugs, loops or retries | T4 | Server-side budget checked *before* each provider call, against user-configurable limits (per request, day and month), with a configurable action at the limit (block or ask). Reserve the worst-case cost (input estimate plus `max_tokens` at a recorded price); unknown pricing follows the same configurable action (**S4**). | 1 | Planned |
-| R8 | A retry repeats a paid call or side effect | T4 | Client-supplied request ID; the executor returns the stored result for a repeated ID instead of re-running (**S4**). Logging failure never turns success into an error. | 1 | Logging part **implemented** (PR #3); idempotency planned |
-| R9 | Script injection through rendered model output or file names | T3 | Render Markdown through a sanitiser; strict `Content-Security-Policy` (`default-src 'self'`, no inline script) and related security headers on every response (**S5**). | Before 1 | Planned (the current UI uses `textContent`, so it is safe today) |
-| R10 | Telemetry leaks content or secrets | T7 | REX events are metadata only, enforced by the typed `RexEvent` contract. Add a test that no content field exists, a bounded log size and rotation, and redaction before export (**S6**). | 1 | Partly **implemented** (typed contract, error codes not text) |
+| R4 | Network exposure | T9 | Bind to `127.0.0.1` only; no option to change this until Phase 5 adds authentication. | 0 | **Implemented** |
+| R5 | Other local software calls the API and spends money or reads history | T5 | Per-launch random access token, required on every `/api/*` request. The app opens the browser automatically with a launch link that carries the token in the URL fragment, which is never sent to the server or written to access logs. The page keeps it in `sessionStorage`, which is private to CONDUIT's own origin, sends it as an `X-Conduit-Token` header, and removes it from the address bar. A cookie is deliberately not used, because browsers share cookies across all ports on 127.0.0.1. The link stays valid until the server stops (**S3**). | Before 1 | **Implemented** (v0.0.2) |
+| R6 | API key stolen from a file, log, error message or the browser | T5, T7 | Store keys in Windows Credential Manager (via the free `keyring` library), never in the repo or the browser. Redact key-shaped strings from logs and errors. Test that a key never appears in any response or log (**S1**). | Before 1 | **Implemented** (v0.0.2, `backend/credentials.py`; Windows Credential Manager not yet verified) |
+| R7 | Runaway spend from bugs, loops or retries | T4 | Server-side budget checked *before* each provider call, against user-configurable limits (per request, day and month), with a configurable action at the limit (block or ask). Reserve the worst-case cost (input estimate plus `max_tokens` at a recorded price); unknown pricing follows the same configurable action (**S4**). | 1 | **Implemented** in the executor with a fake provider (v0.0.2, `backend/budget.py`, `backend/ledger.py`); applies to real providers once added |
+| R8 | A retry repeats a paid call or side effect | T4 | Client-supplied request ID; the executor returns the stored result for a repeated ID instead of re-running (**S4**). Logging failure never turns success into an error. | 1 | **Implemented** (logging in PR #3; request IDs in v0.0.2) |
+| R9 | Script injection through rendered model output or file names | T3 | Render Markdown through a sanitiser; strict `Content-Security-Policy` (`default-src 'self'`, no inline script) and related security headers on every response (**S5**). | Before 1 | Headers **implemented** (v0.0.2). The sanitiser arrives with Markdown rendering in Phase 1; the current UI uses `textContent`, so it is safe today |
+| R10 | Telemetry leaks content or secrets | T7 | REX events are metadata only, enforced by the typed `RexEvent` contract. Add a test that no content field exists, a bounded log size and rotation, and redaction before export (**S6**). | 1 | **Implemented** (v0.0.2: field allow-list test, 10 MB rotation keeping 5 files). Export redaction comes with the export feature |
 | R11 | Telemetry polluted by outsiders | T1 | Refused requests are not logged. | 0 | **Implemented** (PR #3) |
-| R12 | Later multi-user or hosted modes need isolation that the stored data can't express | — | Every stored record and event carries `principal_id` and `workspace_id`, set to a single local default for now (**S7**). | Before 1 | Planned |
+| R12 | Later multi-user or hosted modes need isolation that the stored data can't express | — | Every stored record and event carries `principal_id` and `workspace_id`, set to a single local default for now (**S7**). | Before 1 | **Implemented** for messages, REX events and the ledger (v0.0.2) |
 | R13 | Prompt injection makes the model misuse tools | T2 | Tools declare permissions and are denied by default. Side-effecting actions need user confirmation unless pre-approved. Untrusted content is labelled and never promoted into instructions or memory automatically. | 2–4 | Reserved |
 | R14 | A tool damages files or the PC | T2, T4 | Scoped file access (allow-listed folders), copy-first editing, timeouts, and sandboxed code execution with no unrestricted host access. | 2, 4 | Reserved |
 | R15 | Tampered or unreviewed reusable | T6 | Versioned packages with a recorded hash, explicit approval before install, pinning and rollback. | 2 | Reserved |
@@ -112,7 +112,7 @@ These are the proposed "build now" items (S1–S7). Each one is cheap now and wo
 - **Permissions in the executor:** every operation declares what it may access; the executor checks this before running (Phase 2). S2 and the executor are where this plugs in.
 - **Reusable install pipeline:** hash, approval record, version pin, rollback (Phase 2).
 - **Sandboxed execution** for generated or untrusted code (Phase 4).
-- **Authentication** for any remote access, replacing or extending the S3 token (Phase 6). Remote clients never gain unrestricted access to the host PC's files.
+- **Authentication** for any remote access, replacing or extending the S3 token (Phase 5). Remote clients never gain unrestricted access to the host PC's files.
 - **Organisational controls** (Part 2): server-side authorisation per principal and workspace (built on S7), scoped audit, retention and export policies.
 
 ## Accepted risks (Part 1)
@@ -133,7 +133,7 @@ These are the proposed "build now" items (S1–S7). Each one is cheap now and wo
 Revisit this document when:
 
 - a new external service, tool type or file access is added;
-- network exposure changes (Phase 6);
+- network exposure changes (Phase 5);
 - a security bug is found;
 - before any distribution to other people.
 

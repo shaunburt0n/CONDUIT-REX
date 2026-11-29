@@ -111,6 +111,72 @@ Scope of review: committed GitHub history and branch comparison, not Claude's pr
 | C-020 | Shaun commissioned and approved; Claude reviewed and implemented | Claude | **Product lead commissioned:** a technical review of ChatGPT's v0.0.1 shell, judged as an empty shell rather than for missing features. Claude found no blocking defects. It recommended four fixes ahead of Phase 1: a shared execution path with typed contracts; REX event gaps (no cost basis, no failure records, timing placement); returning the result when logging fails, so a completed (possibly paid) operation is never reported as failed and retried; and dependency pinning. **The product lead approved all four** and singled out the logging-failure fix as especially important. The product lead also directed that every change gets a changelog entry. | ChatGPT's shell retained as the baseline. The changes are additive: `backend/contracts.py`, `backend/execution.py`, REX schema 2, `constraints.txt`, Python 3.11+ and `docs/CHANGELOG.md`. Status: implemented and tested (8 backend tests, Linux); Windows and browser not verified. Correction: the review said timing "always reads close to zero" because it skipped logging. In fact a near-zero value is accurate for this trivial check; the fix moves the timer into the shared path so real operations are timed. Second correction, from Claude's self-review: logging refused requests (also suggested in the review) was implemented and then removed, because nothing runs for them and any website could otherwise fill the log. Evidence: project discussion and the [changelog](CHANGELOG.md). |
 | C-021 | Shaun directed; Claude proposed and drafted | Claude | **Product lead directed:** start with strong foundational blocks to prevent backtracking, review both roadmaps with a focus on Part 1, and consider security to implement or lay foundations for now. Claude proposed seven pre-Phase 1 security requirements and four reserved seams, then drafted the Phase 0 threat model at the lead's request. | Draft only; requirements S1–S7 and open questions await approval. No code changed. [Threat model](THREAT_MODEL.md). |
 
+## 29 November 2026 — Security foundations and Workbench UI
+
+| ID | Origin | Recorded by | Contribution and attribution | Significance / resulting decision |
+|---|---|---|---|---|
+| C-022 | Shaun decided and approved; Claude proposed and implemented | Claude | **Product lead approved** building the threat model's security requirements S1–S7 as v0.0.2, chose v0.0.2 over 0.1.0 (reserving 0.1.0 for the first usable chat), and decided that the browser opens automatically with the access link and that spending limits and the action at a limit are configurable. Claude implemented S1–S7. | Request gate, per-launch session token, security headers, owner/workspace fields, bounded metadata-only REX, OS credential store with log redaction, spending limits and request de-duplication. Status: implemented and tested (42 backend tests and a headless browser check, Linux; ten self-review findings fixed). Windows not verified. Budget defaults are placeholders awaiting the lead. [Changelog](CHANGELOG.md). |
+| C-023 | Shaun chose and directed; Claude designed and implemented | Claude | **Product lead** said the v0.0.1 UI didn't suit them and the input was too tall, and asked for options. Claude drafted mockups (refined dark, light, Workbench, and two Workbench variants with old-terminal accents). The lead chose C2, the Workbench with subtle green-on-black terminal accents, and later asked for it to be built in a new PR. | v0.0.3 UI: icon rail, chats list, chat, REX execution and budget panel, growing one-line composer, responsive drawers. Adds a read-only budget endpoint and the REX event in the check result. Status: implemented and tested (44 backend tests and headless Chromium at three widths, Linux). Windows not verified. [Changelog](CHANGELOG.md). |
+
+## 29 November 2026 — Project framing and identity
+
+| ID | Origin | Recorded by | Contribution and attribution | Significance / resulting decision |
+|---|---|---|---|---|
+| C-024 | Shaun directed; ChatGPT drafted | ChatGPT; amended by Claude | **Product lead clarified:** the overall project is CONDUIT/REX; REX is the primary interest, grounded in exploration of AI reasoning and compute. The lead identified that the existing README's initial emphasis on savings and repeated commercial framing made Part 2 feel more central than intended. | README revision proposed for review: foreground REX and research questions, position CONDUIT as the useful personal application and test environment, retain cost as a metric, and subordinate commercial exploration to Part 1. Refines the framing in C-012: REX is now the primary research and development interest, and commercial potential is a deferred hypothesis rather than its defining purpose. The product lead confirmed that REX stands for Reusable Execution, that DDP is REX's origin, and that the README should link the standalone REX protocol repository, which is private for now (sharing is deferred). No implementation or roadmap changes. Evidence: product-lead direction in the project discussion and [PR #7](https://github.com/shaunburt0n/conduit/pull/7). Amended by Claude at the lead's request (C-012 link, confirmations, PR evidence) when reconciling PR #7 with PRs #5 and #6. |
+| C-025 | Shaun | Claude | **Product lead decided:** native apps (the Windows .exe and other native platforms) should come last, after the PWA, and expects them to be essentially PWA wrappers rather than separate applications. | Part 1 roadmap reordered: PWA is Phase 5 (conditional), voice is Phase 6, native apps are Phase 7. README and threat model references updated. Documentation only. Evidence: project discussion. |
+
+## 29 November 2026 — Windows testing
+
+| ID | Origin | Recorded by | Contribution and attribution | Significance / resulting decision |
+|---|---|---|---|---|
+| C-026 | Shaun | Claude | **Product lead overruled a Claude proposal on security grounds.** During Windows testing of v0.0.3, Claude suggested rewording the "Not signed in" message so that it mentions reusing the launch link as well as restarting. The product lead challenged this. Restarting issues a fresh per-launch code and invalidates the old one, so a leaked link (for example in an unredacted screenshot) becomes useless. That makes restarting the safer default to recommend, and reusing the link remains available to those who know about it. Claude agreed. | No change to the message. Test log issue I-5 closed. Evidence: project discussion and the [29 November test log](testing/2026-11-29-v0.0.3-windows.md). |
+
+### AI contributor observation — Claude (not independent assessment)
+
+Recorded by Claude at the product lead's request, from the messages exchanged during the v0.0.3 Windows test session ([test log](testing/2026-11-29-v0.0.3-windows.md)). They describe what the tester did, with the time (UK) of each message so they can be checked. They are one observer's notes from one session, not an assessment of skill. The product lead asked for them to be impartial, so routine steps and the places where the tester needed help are included alongside the rest.
+
+**Context:** the product lead describes themselves as having little software-development experience. The setup guide and this session were written for a beginner.
+
+#### Detail beyond what the checks asked for
+
+- **Width checks (11:12 to 11:18):** the guide asked only for "drawers appear, no sideways scroll". The tester reported the behaviour at three widths in order. They noted that the chat column resized smoothly with no jitter during a slow drag, that the REX rail highlight hides with its panel ("these should be connected"), that the drawers have a shade and close when you click outside, and that only one drawer opens at a time. They asked not to be interrupted with questions until all three sets of screenshots were sent.
+- **Check 4 (11:03):** the tester reported the DevTools (F12) console as well as the on-screen result, and matched the favicon 404 in the console to the same 404 in the Terminal log.
+- **Check 6 (11:05):** the tester tested the execution check again after the reload, not only whether the page stayed signed in.
+- **Screenshots:** the tester offered a Terminal screenshot after launch before it was asked for (10:33), and redacted the launch code in the first screenshot themselves.
+
+#### Questions that went past the test steps
+
+- **Sign-in and the launch code (10:22 to 10:24):** asked what "signed in" means when there are no accounts, how the code works, and whether a Terminal launch is the only way in. They then asked whether a launcher should be `.bat` or `.py`. The explanations are in the test log's "Questions raised during testing".
+- **Network and HTTPS (10:24 to 10:25):** asked about access from other devices, whether a trusted home network carries any extra risk, and whether to build on HTTPS from the start. These are reasonable security questions. The answers were that remote access is blocked by design and that HTTPS adds nothing while traffic stays on the PC. No change was made.
+
+#### Suggestions that were adopted
+
+- **A test log in the repository (10:28):** one log per session or version, with screenshots filed alongside, in place of the checklist in a personal guide. The [test log](testing/2026-11-29-v0.0.3-windows.md) and `docs/testing/` are the result.
+- **A clean test browser (10:42):** the tester asked whether a second, extension-free browser was worth installing. This led to the Edge test profile and run 2. Run 1 in Firefox had shown extension noise in the console (N-1).
+- **Reference machine (11:31):** the tester proposed recording their PC's specification and linking "Personal PC" from the verified status. This became [REFERENCE_MACHINE.md](testing/REFERENCE_MACHINE.md).
+- **Guide formatting (10:18):** the tester asked for every command in its own block, so that each one copies cleanly.
+- **Labelling (11:28 to 11:30):** the tester questioned whether one machine justified calling the build "stable", and chose "0.0.3 verified" instead.
+
+#### Where the tester overruled or corrected Claude
+
+- **I-5 (11:07 to 11:08):** Claude suggested rewording the "Restart CONDUIT" message to mention reusing the launch link. The tester argued that restarting is the more secure default, because it invalidates any leaked code. Claude agreed, and no change was made. They asked for the record to show that they had overruled the suggestion (C-026).
+- **Process (10:56):** Claude had been committing test-log updates directly. The tester asked for drafts to be shown for review before each commit, and that has been followed since.
+
+#### Where the tester needed help, or the session was held up
+
+- **Terminal copying:** asked how to copy in the Terminal twice (10:20 and 11:33). Ctrl+C stops the server, so this is a common pitfall.
+- **The folder path in the guide (10:12):** asked whether they needed to type their own path.
+- **`.gitignore` (10:30):** proposed creating a *folder* called `.gitignore`. It is a file. The guide was excluded with `.git/info/exclude` instead.
+- **Lost Terminal (run 1):** the Terminal window was closed during run 1, which stopped the server and caused the failed check 4 (I-2). The tester reported this when asked, and it explained the failure.
+- **Early 401s (run 2):** which tab sent them is not yet confirmed (see the test log's "Server log review").
+- **Checkboxes (10:26):** the guide's checkboxes couldn't be ticked in the viewer, so the tester left comments instead. This is a limitation of the viewer, not a tester error.
+
+#### Working habits
+
+- The tester asked before optional changes, such as upgrading pip (10:19) and skipping straight to 0.0.3 (10:03).
+- The tester kept to their own scope. They paused other work to test, split the Edge settings question into a separate thread (10:46), and checked that testing was being recorded as they had asked (10:55).
+- The tester approved each fix and commit explicitly, and only after seeing the change.
+
 ## Maintaining this record
 
 Add dated entries when a material contribution occurs: a new requirement, a consequential challenge to an AI proposal, a product or architectural decision, a test finding, a release decision or a measured improvement. Do not log every conversation or routine approval.

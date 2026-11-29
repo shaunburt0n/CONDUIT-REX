@@ -1,6 +1,6 @@
 # CONDUIT / REX — Part 1: Build and validate
 
-> **Status:** v0.0.1 development shell (28 November 2026). The product lead authorised an initial runnable shell. Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Local backend tests pass; browser/Windows validation remains outstanding. See the [changelog](CHANGELOG.md) for later unreleased changes.
+> **Status:** v0.0.3 in development (29 November 2026). The product lead authorised an initial runnable shell, review fixes, the security foundations S1–S7 from the [draft threat model](THREAT_MODEL.md) and the Workbench UI. Phase 0 remains open; the shell is a limited technical spike, not completion of Phase 0 or the chat MVP. Backend tests pass on Linux and Windows, and the product lead verified v0.0.3 on Windows ([test log](testing/2026-11-29-v0.0.3-windows.md)). See the [changelog](CHANGELOG.md).
 
 [Back to README](../README.md) · [Part 2 — Business and external adoption (deferred)](commercial/ROADMAP.md)
 
@@ -25,9 +25,9 @@ Phase order indicates dependencies and priorities, not delivery dates. A phase m
 | 2 | Local execution, reusable registry implementation and REX review workflow | Planned |
 | 3 | Memory, projects, files and context optimisation | Planned |
 | 4 | Additional providers, local inference, tools and automation | Planned |
-| 5 | Windows executable (.exe), packaging and desktop integration | Planned |
-| 6 | Optional hosted web app and PWA | Conditional |
-| 7 | Optional voice and further capability expansion | Future |
+| 5 | Optional hosted web app and PWA | Conditional |
+| 6 | Optional voice and further capability expansion | Future |
+| 7 | Native apps: Windows executable (.exe), then other platforms; packaging and desktop integration | Planned, last |
 | Evidence gate | Personal-use validation and decision whether to consider Part 2 | Planned |
 
 ## Phase 0 — Foundation design
@@ -36,7 +36,7 @@ Before substantive provider, persistence and execution implementation, document 
 
 The logical architecture must support:
 
-- Presentation clients (local browser, later desktop shell and hosted/PWA client) using a stable application API.
+- Presentation clients (local browser, later a hosted/PWA client and, last, native apps) using a stable application API.
 - A conversation and orchestration core responsible for message lifecycles, permissions, context, dispatch and cancellation.
 - Provider adapters exposing capabilities rather than assuming identical APIs; normalised streaming, usage and error events.
 - A local operation registry and execution boundary, including a common response model for model-generated and non-model responses.
@@ -124,19 +124,7 @@ Implement the reusable registry and execution layer using the contracts establis
 
 **Exit gate:** demonstrate provider switching without changing the core data model, permission-scoped tool use, safe cancellation and a scheduled task that generates auditable results. No arbitrary model-generated code should run with unrestricted host access.
 
-## Phase 5 — Windows executable (.exe)
-
-Package the existing application as a convenient Windows desktop distribution, using the same core, data model and interface contracts.
-
-- Choose an appropriate packaging/shell approach after validating dependencies and distribution size.
-- Installer or portable executable, explicit data directory, startup/shutdown lifecycle and migration/backup support.
-- Secure credential access, local service lifecycle management and desktop-specific integration behind platform adapters.
-- Retain browser-based development and testing; desktop packaging is not a second codebase.
-- Document installation, upgrades, compatibility, recovery and any unsigned-binary warnings.
-
-**Exit gate:** install or launch on a clean target Windows environment, use chat and local operations, preserve existing data across upgrade, and verify REX export and permission behaviour. No mandatory paid signing or infrastructure dependency for personal use.
-
-## Phase 6 — Hosted web app and PWA (conditional)
+## Phase 5 — Hosted web app and PWA (conditional)
 
 Only proceed if the user elects to make CONDUIT accessible beyond its host PC. A PWA is an installable web client, not a replacement for a backend or a guarantee of offline inference.
 
@@ -148,7 +136,7 @@ Only proceed if the user elects to make CONDUIT accessible beyond its host PC. A
 
 **Exit gate:** demonstrate installation and normal use on supported target devices, confirm unauthenticated access is denied, verify local-host permissions do not expand remotely, and document hosting costs and platform limitations.
 
-## Phase 7 — Optional voice and expansion
+## Phase 6 — Optional voice and expansion
 
 - Voice input/output, streaming audio and optional custom voices through suitable adapters.
 - Explicit activation, interruption/cancellation, session lifecycle and separate voice usage measurement.
@@ -156,6 +144,18 @@ Only proceed if the user elects to make CONDUIT accessible beyond its host PC. A
 - Evaluate further modules based on actual use, reliability, cost and REX evidence.
 
 **Exit gate:** voice sessions are controllable, their costs and limitations are visible, and existing text/local workflows continue functioning. Voice is not a dependency of earlier releases.
+
+## Phase 7 — Native apps: Windows executable (.exe) and other platforms
+
+Native apps come last, after the PWA (product-lead decision, 29 November 2026). Package the existing application as a convenient Windows desktop distribution first, using the same core, data model and interface contracts. Other native platforms are considered only after that, on the same basis. Expected approach: native apps are thin wrappers around the PWA client and the same backend, not separate applications (product-lead view; the packaging choice remains open).
+
+- Choose an appropriate packaging/shell approach after validating dependencies and distribution size.
+- Installer or portable executable, explicit data directory, startup/shutdown lifecycle and migration/backup support.
+- Secure credential access, local service lifecycle management and desktop-specific integration behind platform adapters.
+- Retain browser-based development and testing; desktop packaging is not a second codebase.
+- Document installation, upgrades, compatibility, recovery and any unsigned-binary warnings.
+
+**Exit gate:** install or launch on a clean target Windows environment, use chat and local operations, preserve existing data across upgrade, and verify REX export and permission behaviour. No mandatory paid signing or infrastructure dependency for personal use.
 
 ## Part 1 exit gate — personal-use evidence
 
