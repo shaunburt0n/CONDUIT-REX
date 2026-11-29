@@ -4,6 +4,23 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
+## Unreleased — Draft threat model (28 November 2026)
+
+Origin: the product lead asked for strong security foundations to avoid later rework; Claude proposed and drafted. See [C-021](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
+
+### Added
+
+- [docs/THREAT_MODEL.md](THREAT_MODEL.md): assets, threat sources, trust boundaries, 18 threats with controls and status, seven proposed security requirements to build before the first provider call (S1–S7, each with an acceptance test), reserved seams for later phases, accepted risks and open questions. Linked from the README and the Phase 0 exit gate. **Status: draft, awaiting product-lead approval.**
+
+- `.github/workflows/secret-scan.yml`: runs `gitleaks` 8.21.2 (pinned, checksum-verified) over the full git history on every push and pull request, with read-only permissions. Approved by the product lead on 29 November 2026. It costs nothing while usage stays within GitHub's free Actions allowance for private repositories.
+- Product-lead decisions recorded in the threat model: the browser opens automatically with the access link (S3), and budget limits and the action at a limit are user-configurable (S4).
+
+### Tested
+
+- Links and the "implemented" statuses were checked against the current `main` source.
+- `gitleaks` 8.21.2 run locally over all 49 commits: no leaks found. A throwaway repository containing a fake GitHub token was reported, confirming detection works. The binary's checksum matched the published value.
+- The GitHub Actions workflow itself hasn't run yet; its first run on this PR is the test.
+
 ## Unreleased — v0.0.1 review fixes (28 November 2026)
 
 Origin: Claude's technical review of ChatGPT's v0.0.1 shell; the product lead approved all four recommended fixes. Implemented by Claude. See [C-020](CONTRIBUTION_RECORD.md).
