@@ -2,18 +2,31 @@
 
 Every change to CONDUIT is recorded here: what changed, why, and how it was tested. Newest first. Material decisions and attribution are recorded in the [contribution record](CONTRIBUTION_RECORD.md).
 
-Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
+Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the project lead).
+
+## Unreleased — Author's statement and portfolio evidence (29 November 2026)
+
+Origin: the project lead defined personal portfolio and learning objectives, exclusive ownership of the personal statement, and qualitative cumulative contribution-recording requirements. Drafted and implemented as documentation by ChatGPT at the lead's direction (C-027).
+
+- Added `docs/AUTHOR_STATEMENT.md` as an author-controlled placeholder with a caution notice; no AI-drafted personal statement is included.
+- Added a README link to the placeholder.
+- Extended `AGENTS.md` with editorial ownership, impartial contribution and learning records, recurring evidence, descriptive classifications and an explicit prohibition on numerical personal competency assessment.
+- Recorded the decision and cross-referenced the existing C-026 corrective intervention in `docs/CONTRIBUTION_RECORD.md`. The separate portfolio report and working statement draft remain outside the repository.
+
+- Amended by Claude at the project lead's request: moved the detailed contribution-recording requirements from `AGENTS.md` into the maintenance section of `docs/CONTRIBUTION_RECORD.md`, leaving a short summary and link, because `AGENTS.md` is loaded into every AI session and should stay focused on working rules. At the project lead's direction, also replaced "product lead" with "project lead" across the repository (documentation and one code comment in `backend/budget.py`; no behaviour change), and linked PR #9 from C-027.
+
+Documentation only; no application behaviour changed or application tests required.
 
 ## Unreleased — Test logs (29 November 2026)
 
-Origin: the product lead asked for a proper test log in the repository, with one log per test session or version, and screenshots filed alongside. Set up by Claude. Documentation only.
+Origin: the project lead asked for a proper test log in the repository, with one log per test session or version, and screenshots filed alongside. Set up by Claude. Documentation only.
 
 ### Added
 
 - `docs/testing/README.md`: how test logs are named and stored, a screenshot privacy check, and an index of logs.
 - `docs/testing/2026-11-29-v0.0.3-windows.md`: the first Windows test session for v0.0.3, in progress.
-- `docs/testing/REFERENCE_MACHINE.md`: the product lead's test PC ("Personal PC"), with its hardware and software versions, so that "verified on Windows" names the machine it was verified on. Linked from the README status line, the test log and the test-log index. Requested by the product lead.
-- `docs/CONTRIBUTION_RECORD.md`: "AI contributor observation — Claude" under 29 November 2026 Windows testing, recorded by Claude at the product lead's request. It covers detail the tester gave beyond the checks, the questions they asked, suggestions adopted, where they overruled Claude and where they needed help. Each point is timestamped, and the section is written to be impartial. Linked from the test log.
+- `docs/testing/REFERENCE_MACHINE.md`: the project lead's test PC ("Personal PC"), with its hardware and software versions, so that "verified on Windows" names the machine it was verified on. Linked from the README status line, the test log and the test-log index. Requested by the project lead.
+- `docs/CONTRIBUTION_RECORD.md`: "AI contributor observation — Claude" under 29 November 2026 Windows testing, recorded by Claude at the project lead's request. It covers detail the tester gave beyond the checks, the questions they asked, suggestions adopted, where they overruled Claude and where they needed help. Each point is timestamped, and the section is written to be impartial. Linked from the test log.
 
 ### Fixed
 
@@ -21,7 +34,7 @@ Origin: the product lead asked for a proper test log in the repository, with one
 
 ## Unreleased — Roadmap: native apps last (29 November 2026)
 
-Origin: the product lead decided that native apps (the Windows executable and any other native platforms) come last, after the PWA. Applied by Claude. See [C-025](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
+Origin: the project lead decided that native apps (the Windows executable and any other native platforms) come last, after the PWA. Applied by Claude. See [C-025](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
 
 ### Changed
 
@@ -35,7 +48,7 @@ Origin: the product lead decided that native apps (the Windows executable and an
 
 ## Unreleased — CONDUIT/REX project framing (29 November 2026)
 
-Origin: the product lead directed a REX-first README, emphasising the investigation of AI reasoning, inference and computation rather than leading with cost savings, and selected CONDUIT/REX as the overall project name. ChatGPT drafted the revision. See C-024 in the [contribution record](CONTRIBUTION_RECORD.md).
+Origin: the project lead directed a REX-first README, emphasising the investigation of AI reasoning, inference and computation rather than leading with cost savings, and selected CONDUIT/REX as the overall project name. ChatGPT drafted the revision. See C-024 in the [contribution record](CONTRIBUTION_RECORD.md).
 
 ### Changed
 
@@ -50,12 +63,12 @@ Origin: the product lead directed a REX-first README, emphasising the investigat
 
 ### Reconciled
 
-- Combined with 0.0.2 and 0.0.3 by Claude at the product lead's request. The README keeps the new framing and the current 0.0.3 status line. Changelog entries are in date order. C-024 now refers to C-012 and links PR #7 as evidence. C-022 and C-023 moved under a 29 November heading. Documentation only.
-- Contributor list in the README reworded by the product lead: role titles removed and responsibilities restated (Claude: engineering, implementation, architecture, code quality, testing and delivery; ChatGPT: project alignment, requirements, research, documentation, acceptance criteria and continuity). Wording supplied by the product lead; Claude applied it and corrected one typo. AGENTS.md still uses the role titles.
+- Combined with 0.0.2 and 0.0.3 by Claude at the project lead's request. The README keeps the new framing and the current 0.0.3 status line. Changelog entries are in date order. C-024 now refers to C-012 and links PR #7 as evidence. C-022 and C-023 moved under a 29 November heading. Documentation only.
+- Contributor list in the README reworded by the project lead: role titles removed and responsibilities restated (Claude: engineering, implementation, architecture, code quality, testing and delivery; ChatGPT: project alignment, requirements, research, documentation, acceptance criteria and continuity). Wording supplied by the project lead; Claude applied it and corrected one typo. AGENTS.md still uses the role titles.
 
 ## 0.0.3 (in development) — C2 Workbench UI (29 November 2026)
 
-Origin: the product lead asked for UI options, chose direction C2 ("Workbench, subtle terminal") from Claude's mockups, and then asked for it to be built in a new PR. Implemented by Claude. See [C-023](CONTRIBUTION_RECORD.md). Builds on 0.0.2, which is not yet merged. Not released.
+Origin: the project lead asked for UI options, chose direction C2 ("Workbench, subtle terminal") from Claude's mockups, and then asked for it to be built in a new PR. Implemented by Claude. See [C-023](CONTRIBUTION_RECORD.md). Builds on 0.0.2, which is not yet merged. Not released.
 
 ### Changed
 
@@ -78,11 +91,11 @@ Origin: the product lead asked for UI options, chose direction C2 ("Workbench, s
 
 - 44 backend tests pass (Linux, Python 3.13): two new budget tests, and checks that the result's REX event matches the logged one and survives a repeat.
 - Headless Chromium on Linux at 1280, 960 and 390 px wide: the execution check and budget load with the security policy active, the composer grows, drawers open, there is no sideways scrolling, and a tab without the launch link shows "Not signed in". No console errors other than that expected 401.
-- **Verified on Windows** by the product lead on 29 November 2026 in Edge and Firefox, including the full test suite (44, OK) after the I-7 test fix. See the [test log](testing/2026-11-29-v0.0.3-windows.md). Not checked with a screen reader.
+- **Verified on Windows** by the project lead on 29 November 2026 in Edge and Firefox, including the full test suite (44, OK) after the I-7 test fix. See the [test log](testing/2026-11-29-v0.0.3-windows.md). Not checked with a screen reader.
 
 ## 0.0.2 (in development) — Security foundations S1–S7 (29 November 2026)
 
-Origin: security requirements S1–S7 proposed by Claude in the [threat model](THREAT_MODEL.md). The product lead approved building them as v0.0.2, and decided that the browser opens automatically and that limits are configurable. Implemented by Claude. See [C-022](CONTRIBUTION_RECORD.md). v0.0.2 is not released.
+Origin: security requirements S1–S7 proposed by Claude in the [threat model](THREAT_MODEL.md). The project lead approved building them as v0.0.2, and decided that the browser opens automatically and that limits are configurable. Implemented by Claude. See [C-022](CONTRIBUTION_RECORD.md). v0.0.2 is not released.
 
 ### Added
 
@@ -139,14 +152,14 @@ Origin: security requirements S1–S7 proposed by Claude in the [threat model](T
 
 ## 0.0.2 (in development) — Draft threat model (28 November 2026)
 
-Origin: the product lead asked for strong security foundations to avoid later rework; Claude proposed and drafted. See [C-021](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
+Origin: the project lead asked for strong security foundations to avoid later rework; Claude proposed and drafted. See [C-021](CONTRIBUTION_RECORD.md). Documentation only; no code changed.
 
 ### Added
 
-- [docs/THREAT_MODEL.md](THREAT_MODEL.md): assets, threat sources, trust boundaries, 18 threats with controls and status, seven proposed security requirements to build before the first provider call (S1–S7, each with an acceptance test), reserved seams for later phases, accepted risks and open questions. Linked from the README and the Phase 0 exit gate. **Status: draft, awaiting product-lead approval.**
+- [docs/THREAT_MODEL.md](THREAT_MODEL.md): assets, threat sources, trust boundaries, 18 threats with controls and status, seven proposed security requirements to build before the first provider call (S1–S7, each with an acceptance test), reserved seams for later phases, accepted risks and open questions. Linked from the README and the Phase 0 exit gate. **Status: draft, awaiting project-lead approval.**
 
-- `.github/workflows/secret-scan.yml`: runs `gitleaks` 8.21.2 (pinned, checksum-verified) over the full git history on every push and pull request, with read-only permissions. Approved by the product lead on 29 November 2026. It costs nothing while usage stays within GitHub's free Actions allowance for private repositories.
-- Product-lead decisions recorded in the threat model: the browser opens automatically with the access link (S3), and budget limits and the action at a limit are user-configurable (S4).
+- `.github/workflows/secret-scan.yml`: runs `gitleaks` 8.21.2 (pinned, checksum-verified) over the full git history on every push and pull request, with read-only permissions. Approved by the project lead on 29 November 2026. It costs nothing while usage stays within GitHub's free Actions allowance for private repositories.
+- Project-lead decisions recorded in the threat model: the browser opens automatically with the access link (S3), and budget limits and the action at a limit are user-configurable (S4).
 
 ### Tested
 
@@ -156,7 +169,7 @@ Origin: the product lead asked for strong security foundations to avoid later re
 
 ## 0.0.2 (in development) — v0.0.1 review fixes (28 November 2026)
 
-Origin: Claude's technical review of ChatGPT's v0.0.1 shell; the product lead approved all four recommended fixes. Implemented by Claude. See [C-020](CONTRIBUTION_RECORD.md).
+Origin: Claude's technical review of ChatGPT's v0.0.1 shell; the project lead approved all four recommended fixes. Implemented by Claude. See [C-020](CONTRIBUTION_RECORD.md).
 
 ### Changed
 
@@ -178,11 +191,11 @@ Origin: Claude's technical review of ChatGPT's v0.0.1 shell; the product lead ap
 ### Tested
 
 - 8 backend tests pass (Linux, Python 3.13, clean virtual environment installed with `constraints.txt`, warnings treated as errors). New tests cover: wrong content type, a logging failure still returning the result, recording of failed operations without leaking exception text, rejected requests not being logged, timing, and schema constants matching the models (confirmed to fail when deliberately mismatched).
-- Self-review with an automated code review. Fixed: rejection logging (removed, see above), an untested Starlette/httpx2 pairing, schema constants that could drift from the models, and missing Python version guidance in the README. Not changed: the content-type check is case-sensitive (`Application/JSON` is refused; ChatGPT's original code, harmless for the bundled UI); the failure response doesn't include the REX event id (the UI expects a plain-text error); and the `AGENTS.md` test command doesn't mention `-c constraints.txt` (`AGENTS.md` is maintained by the product lead).
+- Self-review with an automated code review. Fixed: rejection logging (removed, see above), an untested Starlette/httpx2 pairing, schema constants that could drift from the models, and missing Python version guidance in the README. Not changed: the content-type check is case-sensitive (`Application/JSON` is refused; ChatGPT's original code, harmless for the bundled UI); the failure response doesn't include the REX event id (the UI expects a plain-text error); and the `AGENTS.md` test command doesn't mention `-c constraints.txt` (`AGENTS.md` is maintained by the project lead).
 - Manual server check with `curl` (repeated after the self-review fixes): success, cross-origin rejection, and logging failure (returned 200 with `rex_logged: false`, and the warning appeared in the server log).
 - JavaScript syntax checked with `node --check`.
 - **Not verified:** Windows, and the UI in a real browser.
 
 ## 0.0.1 — Development shell (28 November 2026)
 
-Implemented by ChatGPT at the product lead's direction ([C-014](CONTRIBUTION_RECORD.md)). Local web UI, status endpoint, zero-inference execution check and JSONL REX telemetry. Four backend tests passed; Windows and browser validation outstanding.
+Implemented by ChatGPT at the project lead's direction ([C-014](CONTRIBUTION_RECORD.md)). Local web UI, status endpoint, zero-inference execution check and JSONL REX telemetry. Four backend tests passed; Windows and browser validation outstanding.

@@ -1,7 +1,7 @@
 # CONDUIT / REX — Part 2: Business and external adoption
 
 > [!IMPORTANT]
-> **Status: Deferred — not authorised for execution.** This is a conditional exploration roadmap, not a business plan, release commitment or current development scope. Part 1 is the priority. The product lead explicitly considers commercial expansion distant and requires credible evidence from personal use first.
+> **Status: Deferred — not authorised for execution.** This is a conditional exploration roadmap, not a business plan, release commitment or current development scope. Part 1 is the priority. The project lead explicitly considers commercial expansion distant and requires credible evidence from personal use first.
 
 [Part 1 — Build and validate](../ROADMAP.md) · [Commercial research index](README.md) · [Hypotheses](HYPOTHESES.md) · [Initial research and sources](INITIAL_RESEARCH.md)
 
@@ -11,7 +11,7 @@ REX is the prospective primary commercial proposition. CONDUIT is initially a pe
 
 ## Entry gate — explicit go/no-go decision
 
-Part 2 cannot begin merely because a chat MVP exists, a feature is shipped or a given period has elapsed. The product lead must review the [Part 1 evidence gate](../ROADMAP.md#part-1-exit-gate--personal-use-evidence), including real usage, comparable before/after results, quality, fallback, costs and maintenance effort, and explicitly authorise the next scope. A decision to continue personal development without commercialisation is a valid outcome.
+Part 2 cannot begin merely because a chat MVP exists, a feature is shipped or a given period has elapsed. The project lead must review the [Part 1 evidence gate](../ROADMAP.md#part-1-exit-gate--personal-use-evidence), including real usage, comparable before/after results, quality, fallback, costs and maintenance effort, and explicitly authorise the next scope. A decision to continue personal development without commercialisation is a valid outcome.
 
 There are no dates, revenue targets, customer commitments or assumed launch. Optional personal features (such as voice or hosted PWA) need not all be complete to evaluate REX, provided the relevant evidence is sufficient.
 
@@ -49,7 +49,7 @@ Explore possible one-off licensing, partnerships or other sustainable commercial
 
 ## Product adoption and organisational readiness
 
-**Deferred direction, not current delivery scope.** Personal use and credible measured REX results are the first priority. Commercial expansion, standalone commercial delivery and managed API services are distant possibilities requiring a separate product-lead decision after personal validation. The [commercial research area](commercial/README.md) records these hypotheses without adding implementation commitments.
+**Deferred direction, not current delivery scope.** Personal use and credible measured REX results are the first priority. Commercial expansion, standalone commercial delivery and managed API services are distant possibilities requiring a separate project-lead decision after personal validation. The [commercial research area](commercial/README.md) records these hypotheses without adding implementation commitments.
 
 This is a cross-cutting product track, not a commitment to build an enterprise platform or a hosted SaaS. Establish the relevant boundaries during phase 0, exercise them in personal use, and schedule wider deployment only after the project lead approves the scope and readiness criteria. External individual releases need not wait for every optional feature.
 
@@ -79,6 +79,6 @@ Define scope, success criteria, baseline, data permissions, responsibilities, ro
 
 ## B5 — Commercial decision
 
-Review the evidence and decide whether to continue personal use, pursue a partner, investigate licensing or offer a product/service. No obligation to proceed. Any public release, business model or operational commitments require approval by the product lead.
+Review the evidence and decide whether to continue personal use, pursue a partner, investigate licensing or offer a product/service. No obligation to proceed. Any public release, business model or operational commitments require approval by the project lead.
 
 [Back to Part 1](../ROADMAP.md)

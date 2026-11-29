@@ -3,7 +3,7 @@
 [Commercial index](README.md) · [Hypotheses](HYPOTHESES.md)
 
 > [!IMPORTANT]
-> Exploratory desk research, not a business plan. Commercial expansion is a distant possibility. The product lead explicitly prioritises building and using CONDUIT personally, obtaining genuine REX results, and evaluating those results before pursuing wider opportunities. None of the figures below are REX results, and no customer demand, willingness to pay or commercial viability has been established.
+> Exploratory desk research, not a business plan. Commercial expansion is a distant possibility. The project lead explicitly prioritises building and using CONDUIT personally, obtaining genuine REX results, and evaluating those results before pursuing wider opportunities. None of the figures below are REX results, and no customer demand, willingness to pay or commercial viability has been established.
 
 ## Market evidence
 
@@ -45,7 +45,7 @@ Only include seats actually removable. The comparison excludes VAT, retained bas
 
 ## Evidence needed first
 
-Collect personal CONDUIT baselines, operation frequency, eligible spend, reusable utilisation, cost per successful task, latency, quality, fallback/retry and development/maintenance effort. Establish savings net of all routing and validation costs; separate billing-model changes, model choice and caching from REX itself. No extrapolation to customers until real evidence exists and the product lead decides to revisit the topic.
+Collect personal CONDUIT baselines, operation frequency, eligible spend, reusable utilisation, cost per successful task, latency, quality, fallback/retry and development/maintenance effort. Establish savings net of all routing and validation costs; separate billing-model changes, model choice and caching from REX itself. No extrapolation to customers until real evidence exists and the project lead decides to revisit the topic.
 
 ## Sources
 

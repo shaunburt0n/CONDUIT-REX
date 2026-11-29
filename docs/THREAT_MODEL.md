@@ -1,6 +1,6 @@
 # Threat model — Part 1 (personal deployment)
 
-> **Status:** Draft, proposed by Claude (technical lead) on 28 November 2026 at the product lead's request. Its decisions are recorded below. The product lead authorised building S1–S7 as v0.0.2 on 29 November 2026; their status is updated below. Nothing in the "planned" or "reserved" columns is implemented. A threat model is required for the [Phase 0 exit gate](ROADMAP.md#phase-0--foundation-design).
+> **Status:** Draft, proposed by Claude (technical lead) on 28 November 2026 at the project lead's request. Its decisions are recorded below. The project lead authorised building S1–S7 as v0.0.2 on 29 November 2026; their status is updated below. Nothing in the "planned" or "reserved" columns is implemented. A threat model is required for the [Phase 0 exit gate](ROADMAP.md#phase-0--foundation-design).
 
 [Back to README](../README.md) · [Roadmap Part 1](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
@@ -122,7 +122,7 @@ These are the proposed "build now" items (S1–S7). Each one is cheap now and wo
 - **The provider sees what is sent to it.** This is inherent to hosted inference. It is mitigated by sending only relevant context (Phase 3) and by the user's choice of provider.
 - **Single user, no login** for the localhost UI beyond the S3 token.
 
-## Product-lead decisions and open questions
+## Project-lead decisions and open questions
 
 1. **Access token delivery (S3): decided 29 November 2026.** The app opens the browser automatically with the launch link.
 2. **Budget limits (S4): decided 29 November 2026.** Limits are configurable, as the [Phase 1 roadmap](ROADMAP.md#phase-1--local-web-chat-mvp) requires ("configurable spending safeguards and explicit treatment of unknown usage"). The user sets per-request, daily and monthly limits, and chooses whether hitting a limit blocks or asks for confirmation. Default values are still to be agreed during implementation.
