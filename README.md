@@ -9,7 +9,7 @@ CONDUIT/REX is a personal research and development project exploring how AI reas
 > [!IMPORTANT]
 > **Development and AI disclosure:** CONDUIT/REX is a human-led project. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its planning, architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
 
-> **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Verified on Windows by the product lead on 29 November 2026 (Edge and Firefox; [test log](docs/testing/2026-11-29-v0.0.3-windows.md)); backend tests also pass on Linux. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
+> **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Verified on Windows by the product lead on 29 November 2026 ([Personal PC](docs/testing/REFERENCE_MACHINE.md), Edge and Firefox; [test log](docs/testing/2026-11-29-v0.0.3-windows.md)); backend tests also pass on Linux. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
 ## Purpose
 
