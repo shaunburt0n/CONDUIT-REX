@@ -137,7 +137,6 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Version history: what changed, why, and how it was tested |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of product-lead and collaborative contributions |
 | [docs/commercial/README.md](docs/commercial/README.md) | Deferred commercial hypotheses and initial research; not implementation scope |
-| [UI direction](docs/design/UI_DIRECTION_WORKBENCH.md) | Chosen Workbench layout with subtle terminal accents (not yet built) |
 | [Sites mockup review](docs/design/SITES_MOCKUP_V0.0.1.md) | v0.0.1 interactive design reference, fidelity review and suggested refinements |
 | [REX test model shortlist](docs/research/REX_TEST_MODELS.md) | Low-cost inference options, dated pricing and testing recommendations |
 
