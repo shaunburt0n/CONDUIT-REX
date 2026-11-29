@@ -90,7 +90,7 @@ Everything that crosses into the backend (browser requests, model output, file c
 | R14 | A tool damages files or the PC | T2, T4 | Scoped file access (allow-listed folders), copy-first editing, timeouts, and sandboxed code execution with no unrestricted host access. | 2, 4 | Reserved |
 | R15 | Tampered or unreviewed reusable | T6 | Versioned packages with a recorded hash, explicit approval before install, pinning and rollback. | 2 | Reserved |
 | R16 | Compromised dependency | T6 | Exact versions in `constraints.txt`; periodic `pip-audit` (free); review new dependencies before adding them. | 0–1 | Pinning **implemented**; audit planned |
-| R17 | Secrets or personal data committed to git | T7 | `.gitignore` covers `.env`, logs, databases and `local-data/`. Optional free pre-commit secret scan. | 0 | **Implemented** (ignore rules); scan optional |
+| R17 | Secrets or personal data committed to git | T7 | `.gitignore` covers `.env`, logs, databases and `local-data/`. A `gitleaks` scan of the full history runs on every push and pull request (`.github/workflows/secret-scan.yml`). A local pre-commit hook is optional. | 0 | **Implemented** (ignore rules; CI scan added, first run pending) |
 | R18 | Data read from a stolen or shared PC | T5, T8 | Data folder lives under the user's profile (per-user Windows permissions). Recommend BitLocker. No app-level database encryption for Part 1. | — | Accepted (see below) |
 
 ## Security requirements before the first provider call
@@ -126,7 +126,7 @@ These are the proposed "build now" items (S1–S7). Each one is cheap now and wo
 
 1. **Access token delivery (S3): decided 29 November 2026.** The app opens the browser automatically with the launch link.
 2. **Budget limits (S4): decided 29 November 2026.** Limits are configurable, as the [Phase 1 roadmap](ROADMAP.md#phase-1--local-web-chat-mvp) requires ("configurable spending safeguards and explicit treatment of unknown usage"). The user sets per-request, daily and monthly limits, and chooses whether hitting a limit blocks or asks for confirmation. Default values are still to be agreed during implementation.
-3. **Secret scanning (R17): open.** The proposal is a free scan of every push and pull request with the open-source `gitleaks` tool in a GitHub Actions workflow, so commits from every contributor are checked. A local pre-commit hook is optional. Awaiting the product lead's decision.
+3. **Secret scanning (R17): decided 29 November 2026.** A free scan of every push and pull request with the open-source `gitleaks` tool in GitHub Actions, so commits from every contributor are checked. A manual run over all 49 existing commits found no leaks. A local pre-commit hook is optional.
 
 ## Review triggers
 
