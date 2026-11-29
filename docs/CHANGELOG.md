@@ -4,6 +4,26 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
+## Unreleased — CONDUIT/REX project framing (29 November 2026)
+
+Origin: the product lead directed a REX-first README, emphasising the investigation of AI reasoning, inference and computation rather than leading with cost savings, and selected CONDUIT/REX as the overall project name. ChatGPT drafted the revision. See C-024 in the [contribution record](CONTRIBUTION_RECORD.md).
+
+### Changed
+
+- README now introduces REX as the primary research and development interest and CONDUIT as the application and proving ground.
+- Reframed the purpose around reasoning, conventional execution, reuse and empirical evaluation; retained cost as one practical measure rather than the project's defining objective.
+- Removed prospective external and organisational adoption from the active scope table and consolidated commercial material into deferred references. No roadmap commitments or code changed.
+- Retained existing AI attribution, installation instructions, implementation status and technical limitations.
+
+### Checked
+
+- Compared README against the current main baseline; checked local document links, roadmap anchors and preservation of installation and version-status sections. Documentation only; no application tests or inference calls performed.
+
+### Reconciled
+
+- Combined with 0.0.2 and 0.0.3 by Claude at the product lead's request. The README keeps the new framing and the current 0.0.3 status line. Changelog entries are in date order. C-024 now refers to C-012 and links PR #7 as evidence. C-022 and C-023 moved under a 29 November heading. Documentation only.
+- Contributor list in the README reworded by the product lead: role titles removed and responsibilities restated (Claude: engineering, implementation, architecture, code quality, testing and delivery; ChatGPT: project alignment, requirements, research, documentation, acceptance criteria and continuity). Wording supplied by the product lead; Claude applied it and corrected one typo. AGENTS.md still uses the role titles.
+
 ## 0.0.3 (in development) — C2 Workbench UI (29 November 2026)
 
 Origin: the product lead asked for UI options, chose direction C2 ("Workbench, subtle terminal") from Claude's mockups, and then asked for it to be built in a new PR. Implemented by Claude. See [C-023](CONTRIBUTION_RECORD.md). Builds on 0.0.2, which is not yet merged. Not released.
