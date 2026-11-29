@@ -4,6 +4,18 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
+## 0.0.2 (in development) — UI direction chosen (29 November 2026)
+
+Origin: the product lead disliked most of the v0.0.1 UI and the tall message input. Claude drafted directions on a design canvas, and the product lead chose the Workbench layout with subtle old-terminal accents (C2). See [C-023](CONTRIBUTION_RECORD.md). Documentation only; **not built**, at the product lead's instruction.
+
+### Added
+
+- [docs/design/UI_DIRECTION_WORKBENCH.md](design/UI_DIRECTION_WORKBENCH.md): the decision, layout, colour and font tokens, the proposed changes to the app (including two small backend endpoints so the panel shows real REX and budget data), and open questions.
+
+### Tested
+
+- Not applicable (documentation and mockups only).
+
 ## 0.0.2 (in development) — Security foundations S1–S7 (29 November 2026)
 
 Origin: security requirements S1–S7 proposed by Claude in the [threat model](THREAT_MODEL.md). The product lead approved building them as v0.0.2, and decided that the browser opens automatically and that limits are configurable. Implemented by Claude. See [C-022](CONTRIBUTION_RECORD.md). v0.0.2 is not released.
