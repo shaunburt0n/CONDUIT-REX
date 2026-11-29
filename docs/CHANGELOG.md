@@ -4,6 +4,15 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the product lead).
 
+## Unreleased — Test logs (29 November 2026)
+
+Origin: the product lead asked for a proper test log in the repository, with one log per test session or version, and screenshots filed alongside. Set up by Claude. Documentation only.
+
+### Added
+
+- `docs/testing/README.md`: how test logs are named and stored, a screenshot privacy check, and an index of logs.
+- `docs/testing/2026-11-29-v0.0.3-windows.md`: the first Windows test session for v0.0.3, in progress.
+
 ## Unreleased — Roadmap: native apps last (29 November 2026)
 
 Origin: the product lead decided that native apps (the Windows executable and any other native platforms) come last, after the PWA. Applied by Claude. See [C-025](CONTRIBUTION_RECORD.md). Documentation only; no code changed.

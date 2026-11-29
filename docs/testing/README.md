@@ -1,0 +1,11 @@
+# Test logs
+
+Manual test sessions on the target environment, mostly Windows. Each session gets its own log, named `YYYY-MM-DD-v<version>-<environment>.md`. Screenshots go in `screenshots/<log name>/`.
+
+These logs are the "verified" evidence that the [changelog](../CHANGELOG.md) status terms refer to. Automated tests are recorded in the changelog itself.
+
+**Before adding a screenshot**, check that it shows no API keys, launch links (`#launch=...`), personal file paths beyond the project folder, or private content.
+
+| Log | Version | Environment | Tester | Result |
+|---|---|---|---|---|
+| [2026-11-29 v0.0.3 Windows](2026-11-29-v0.0.3-windows.md) | 0.0.3 (PR #8) | Windows | Product lead | In progress |
