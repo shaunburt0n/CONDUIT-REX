@@ -11,6 +11,21 @@ CONDUIT/REX is a personal research and development project exploring how AI reas
 
 > **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Verified on Windows by the project lead on 29 November 2026 ([Personal PC](docs/testing/REFERENCE_MACHINE.md), Edge and Firefox; [test log](docs/testing/2026-11-29-v0.0.3-windows.md)); backend tests also pass on Linux. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
+## Portfolio purpose
+
+CONDUIT/REX is both a personal technical pursuit and a portfolio project. Its secondary purpose is to demonstrate, through practical application, capabilities in:
+
+- Logical and analytical reasoning.
+- Problem-solving and technical judgement.
+- Risk identification and awareness.
+- Systems/process improvement.
+- Quality control and assurance.
+- Real-time learning and application of new knowledge.
+
+Human contributions, decisions and interventions are documented throughout to allow these capabilities to be assessed on evidence rather than assertion.
+
+*The project is not intended to demonstrate conventional software engineering proficiency, claim authorship of AI-generated code or present AI capabilities as human achievements.*
+
 ## Purpose
 
 The project grew out of the project lead's interest in how AI systems reason, perform computational work and explain the decisions they make. What does a model actually need to work out afresh? Which parts of a task can be executed mechanically? How much repeated reasoning or generation can an application avoid without compromising the quality or reliability of its output?
