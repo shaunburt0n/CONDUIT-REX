@@ -4,6 +4,17 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the project lead).
 
+## Unreleased — Contributor instructions alignment (1 December 2026)
+
+Origin: the project lead asked whether anything in `AGENTS.md` was outdated or redundant. Claude reviewed it against the README, roadmap, contribution record and code; the project lead approved all suggestions and confirmed the SQLite decision (C-028). Documentation only.
+
+- `AGENTS.md`: replaced the v0.0.1 test command (which omitted `constraints.txt`) with a link to the README, the single source for commands. Pointed UI work to the C2 Workbench (C-023) and marked the v0.0.1 Sites mockup as superseded. Added the changelog, threat model and test logs to the starting reading list. Added "verified" to the status terms, matching the changelog. Removed the line on keeping the shell lightweight and on undecided technology choices: technology status now lives only in the roadmap, and the guardrail is already covered by the rules on simple changes and on raising material changes before implementing them. Stated the project lead's existing rules: drafts reviewed before commit, explicit approval for every merge and release, and a changelog entry for every change. At the project lead's request, removed the closing pension joke to keep the file lean, since it is loaded into every AI session.
+- `docs/ROADMAP.md`: Phase 0 now records SQLite as approved; the frontend framework remains a candidate decision.
+- `README.md`: the contributor roles and the development notes now summarise and link to `AGENTS.md` instead of repeating it, which removes wording that had drifted ("project alignment" versus "product alignment").
+- `docs/CONTRIBUTION_RECORD.md`: added C-028.
+
+Documentation only; no application behaviour changed or application tests required.
+
 ## Unreleased — Repository rename (1 December 2026)
 
 Origin: the project lead renamed the GitHub repository from `shaunburt0n/conduit` to `shaunburt0n/CONDUIT-REX`. Updated by Claude at the lead's request. Documentation only.
