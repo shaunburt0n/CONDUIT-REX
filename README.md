@@ -13,16 +13,21 @@ CONDUIT/REX is a personal research and development project exploring how AI reas
 
 ## Portfolio purpose
 
-CONDUIT/REX is both a personal technical pursuit and a portfolio project. Its secondary purpose is to demonstrate, through practical application, capabilities in:
+CONDUIT/REX is both a personal technical pursuit and a portfolio project. Its secondary purpose is to evidence transferable professional capabilities through practical application within an unfamiliar technical discipline.
+
+The project provides an environment in which to develop and demonstrate capabilities in:
 
 - Logical and analytical reasoning.
-- Problem-solving and technical judgement.
-- Risk identification and awareness.
-- Systems/process improvement.
-- Quality control and assurance.
+- Systems and process improvement.
+- Problem identification and actionable solution development.
+- Critical evaluation of specialist recommendations.
+- Risk identification and quality assurance.
+- Cross-functional coordination and change management.
 - Real-time learning and application of new knowledge.
 
-Human contributions, decisions and interventions are documented throughout to allow these capabilities to be assessed on evidence rather than assertion.
+Software development provides the setting for this exercise, rather than defining its professional objective.
+
+Human contributions, decisions and interventions are documented throughout in the [contribution record](docs/CONTRIBUTION_RECORD.md), allowing these capabilities to be assessed on evidence rather than assertion.
 
 *The project is not intended to demonstrate conventional software engineering proficiency, claim authorship of AI-generated code or present AI capabilities as human achievements.*
 

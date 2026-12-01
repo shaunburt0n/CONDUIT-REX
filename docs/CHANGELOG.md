@@ -4,6 +4,15 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the project lead).
 
+## Unreleased — Transferable portfolio objectives (1 December 2026)
+
+Origin: the project lead clarified the portfolio's professional objectives and approved the documentation changes, including edited wording for C-030. ChatGPT drafted the changes.
+
+- `README.md`: clarified that software development is the setting for evidencing transferable professional capabilities, rather than the portfolio's professional objective; added a direct link to the contribution record.
+- `docs/CONTRIBUTION_RECORD.md`: added C-030, cross-referencing C-027, and clarified the assessment context in the maintenance guidance. Retained existing attribution, impartiality and qualitative-evidence requirements.
+
+Documentation only; no application behaviour changed. Author's Statement, contributor roles and technical roadmap are unchanged. Application tests not run because no executable files changed.
+
 ## Unreleased — Phase checkpoints and Claude autonomy (1 December 2026)
 
 Origin: the project lead asked Claude for a delivery plan from the roadmap that separates work needing the lead's input from work Claude can handle. Claude proposed a pause after Phase 1 to use CONDUIT and collect REX data before building reusables, and an "autonomy ladder" of task types. The project lead accepted checkpoints after each of Phases 1 to 4 and set the ladder, for Claude only. The planning board itself stays outside the repository so that it does not duplicate the roadmap. See [C-029](CONTRIBUTION_RECORD.md). Documentation only.
