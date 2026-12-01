@@ -34,7 +34,7 @@ Origin: the project lead asked for a proper test log in the repository, with one
 ### Added
 
 - `docs/testing/README.md`: how test logs are named and stored, a screenshot privacy check, and an index of logs.
-- `docs/testing/2026-11-29-v0.0.3-windows.md`: the first Windows test session for v0.0.3, in progress.
+- `docs/testing/2026-11-29-v0.0.3-windows.md`: the first Windows test session for v0.0.3 (complete: pass).
 - `docs/testing/REFERENCE_MACHINE.md`: the project lead's test PC ("Personal PC"), with its hardware and software versions, so that "verified on Windows" names the machine it was verified on. Linked from the README status line, the test log and the test-log index. Requested by the project lead.
 - `docs/CONTRIBUTION_RECORD.md`: "AI contributor observation — Claude" under 29 November 2026 Windows testing, recorded by Claude at the project lead's request. It covers detail the tester gave beyond the checks, the questions they asked, suggestions adopted, where they overruled Claude and where they needed help. Each point is timestamped, and the section is written to be impartial. Linked from the test log.
 
@@ -76,9 +76,9 @@ Origin: the project lead directed a REX-first README, emphasising the investigat
 - Combined with 0.0.2 and 0.0.3 by Claude at the project lead's request. The README keeps the new framing and the current 0.0.3 status line. Changelog entries are in date order. C-024 now refers to C-012 and links PR #7 as evidence. C-022 and C-023 moved under a 29 November heading. Documentation only.
 - Contributor list in the README reworded by the project lead: role titles removed and responsibilities restated (Claude: engineering, implementation, architecture, code quality, testing and delivery; ChatGPT: project alignment, requirements, research, documentation, acceptance criteria and continuity). Wording supplied by the project lead; Claude applied it and corrected one typo. AGENTS.md still uses the role titles.
 
-## 0.0.3 (in development) — C2 Workbench UI (29 November 2026)
+## 0.0.3 (pre-release) — C2 Workbench UI (29 November 2026)
 
-Origin: the project lead asked for UI options, chose direction C2 ("Workbench, subtle terminal") from Claude's mockups, and then asked for it to be built in a new PR. Implemented by Claude. See [C-023](CONTRIBUTION_RECORD.md). Builds on 0.0.2, which is not yet merged. Not released.
+Origin: the project lead asked for UI options, chose direction C2 ("Workbench, subtle terminal") from Claude's mockups, and then asked for it to be built in a new PR. Implemented by Claude. See [C-023](CONTRIBUTION_RECORD.md). Builds on 0.0.2. Published by the project lead as a [GitHub pre-release](https://github.com/shaunburt0n/CONDUIT-REX/releases/tag/v0.0.3) on 29 November 2026; not a stable release.
 
 ### Changed
 
