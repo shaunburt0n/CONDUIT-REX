@@ -217,10 +217,6 @@ Distinguish contemporaneous entries from later reconstructions; retain material 
 
 ### Recording the project lead's contributions and learning
 
-The professional development objectives are not confined to software engineering. Working within an unfamiliar technical discipline provides an opportunity to evidence transferable capabilities in process improvement, critical evaluation, problem identification and coordination of specialist contributors.
-
-Where relevant, record the underlying approach demonstrated by a contribution, distinguishing it from the domain-specific knowledge required to implement the resulting solution. Preserve evidence of the project lead's existing knowledge, assistance received and subsequent independent application. Evaluate contributions against the stated portfolio objectives; limited software development proficiency is relevant where it contextualises unfamiliarity or materially affects a decision, not as a default benchmark for professional achievement.
-
 Moved here from AGENTS.md (C-027); AGENTS.md keeps a short summary that links to this section.
 
 Alongside its technical and research objectives, CONDUIT/REX serves as a personal development opportunity and prospective professional portfolio piece for the project lead.
@@ -229,6 +225,10 @@ The project lead has two principal personal objectives:
 
 1. To establish tangible, inspectable evidence of capabilities that may not otherwise be reflected in their professional experience or formal qualifications, including strengths they may not yet have had the opportunity to discover.
 2. To develop their understanding of the software development process, its underlying technologies and practical engineering considerations through engagement with genuine problems requiring resolution.
+
+The professional development objectives are not confined to software engineering. Working within an unfamiliar technical discipline provides an opportunity to evidence transferable capabilities in process improvement, critical evaluation, problem identification and coordination of specialist contributors.
+
+Where relevant, record the underlying approach demonstrated by a contribution, distinguishing it from the domain-specific knowledge required to implement the resulting solution. Preserve evidence of the project lead's existing knowledge, assistance received and subsequent independent application. Evaluate contributions against the stated portfolio objectives; limited software development proficiency is relevant where it contextualises unfamiliarity or materially affects a decision, not as a default benchmark for professional achievement.
 
 The project lead recognises that they learn most effectively when presented with practical problems to solve. Contributors should therefore support the development of understanding alongside the delivery of technical work.
 

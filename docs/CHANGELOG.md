@@ -9,7 +9,7 @@ Status terms: **implemented** (code written), **tested** (automated tests pass, 
 Origin: the project lead clarified the portfolio's professional objectives and approved the documentation changes, including edited wording for C-030. ChatGPT drafted the changes.
 
 - `README.md`: clarified that software development is the setting for evidencing transferable professional capabilities, rather than the portfolio's professional objective; added a direct link to the contribution record.
-- `docs/CONTRIBUTION_RECORD.md`: added C-030, cross-referencing C-027, and clarified the assessment context in the maintenance guidance. Retained existing attribution, impartiality and qualitative-evidence requirements.
+- `docs/CONTRIBUTION_RECORD.md`: added C-030, cross-referencing C-027, and clarified the assessment context in the maintenance guidance. Retained existing attribution, impartiality and qualitative-evidence requirements. At the project lead's request, Claude moved the new guidance below the two personal objectives it builds on, so that the C-027 provenance note no longer appears to cover it.
 
 Documentation only; no application behaviour changed. Author's Statement, contributor roles and technical roadmap are unchanged. Application tests not run because no executable files changed.
 
