@@ -30,6 +30,19 @@ Phase order indicates dependencies and priorities, not delivery dates. A phase m
 | 7 | Native apps: Windows executable (.exe), then other platforms; packaging and desktop integration | Planned, last |
 | Evidence gate | Personal-use validation and decision whether to consider Part 2 | Planned |
 
+A [checkpoint](#checkpoints-between-phases) follows each of Phases 1 to 4.
+
+## Checkpoints between phases
+
+After each of Phases 1 to 4 passes its exit gate, development pauses at a checkpoint before the next phase starts (project lead decision, 1 December 2026). At a checkpoint, no new features are built: the project lead uses what exists, defects found in use are fixed, and the project lead decides whether the next phase is still the right step. A checkpoint has no fixed duration; it ends when the project lead decides.
+
+| Checkpoint | After | Purpose |
+|---|---|---|
+| 1 | Phase 1 | Use CONDUIT for real work and collect REX data. Summarise it locally to find repeated tasks, costly calls, failures and retries, and choose Phase 2's first reusables from that evidence. This provides the recorded baseline that Phase 2's exit gate compares against. |
+| 2 | Phase 2 | Use the reusables in practice; confirm they are used and reliable before adding memory and projects. |
+| 3 | Phase 3 | Confirm that long conversations keep critical context and projects stay isolated in daily use. Narrow Phase 4 to the parts that actual use calls for. |
+| 4 | Phase 4 | Decide whether the evidence is already sufficient to go to the [Part 1 exit gate](#part-1-exit-gate--personal-use-evidence); Phases 5 to 7 are not required for it. |
+
 ## Phase 0 — Foundation design
 
 Before substantive provider, persistence and execution implementation, document the core boundaries, data ownership, threat model, selected technology stack and initial acceptance tests. v0.0.1 uses a dependency-light HTML/CSS/JavaScript frontend with FastAPI/Uvicorn and a local JSONL REX event writer. This is a reversible shell decision. SQLite is the approved persistence engine for Phase 1 (project lead decision, C-028). No final frontend framework has been selected; a React/TypeScript frontend and Python/FastAPI backend are candidates, not committed decisions. Choose components that are free to self-host for the baseline personal deployment, suitable for Windows packaging and viable for potential redistribution. Evaluate dependency and provider licensing/terms before external release, without selecting a product licence or business model prematurely.
