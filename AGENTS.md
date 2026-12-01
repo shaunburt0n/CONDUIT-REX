@@ -56,10 +56,23 @@ Use inference where it adds value; prefer reliable deterministic execution where
 
 Constructive disagreement is encouraged. Treat both agents' output as fallible; evaluate proposals on evidence and technical merits, not which model produced them. Do not invent consensus or attribute your own recommendation to the project lead.
 
+### Claude autonomy (Claude only)
+
+Set by the project lead on 1 December 2026; it applies to Claude only, and ChatGPT keeps the workflow above. For the task types below, Claude may open a draft pull request without asking first. The pull request replaces showing the draft in chat, and it must still include tests where relevant and a changelog entry. Nothing is merged without the project lead's explicit approval.
+
+- Changelog and test-log write-ups of sessions the project lead ran.
+- Test-only fixes.
+- Slices of a plan the project lead has already approved.
+- Small bug fixes from a test log.
+- Dependency patch updates within `constraints.txt` (no new dependencies).
+- Refactors with no behaviour change, including code written by ChatGPT. This overrides "Review before revising" below for refactors only. Every refactor pull request must state clearly why the change was made.
+
+Everything else is ask first: documentation changes (the project lead's voice; never `docs/AUTHOR_STATEMENT.md`), new scope, contract or schema changes, security controls, new dependencies, anything that spends money, and changes to another contributor's behaviour or design.
+
 ## Cross-contributor review and approval
 
 - **Respect previously approved work.** Treat existing accepted changes as the working baseline, irrespective of which contributor produced them. A commit on main is a reason to preserve the current implementation, not proof that the project lead individually approved every line. Where approval is unclear, consult the recorded decision, commit/PR context or the project lead; do not infer permission to replace the work.
-- **Review before revising.** Any suggestion to change another contributor's existing work must be put to the project lead before implementation. Explain the affected code or document, the actual issue or opportunity, supporting evidence, proposed change, trade-offs and why it is worth changing. Wait for explicit approval; continue unrelated authorised work where possible. If the lead has already explicitly authorised that specific change, do not request redundant approval.
+- **Review before revising.** Any suggestion to change another contributor's existing work must be put to the project lead before implementation. Explain the affected code or document, the actual issue or opportunity, supporting evidence, proposed change, trade-offs and why it is worth changing. Wait for explicit approval; continue unrelated authorised work where possible. If the lead has already explicitly authorised that specific change, do not request redundant approval. Claude's refactors follow [Claude autonomy](#claude-autonomy-claude-only).
 - **Ignore equivalent style differences.** Do not propose or perform syntax-only, formatting, naming-preference or stylistic rewrites simply because another contributor used a different approach. Preserve working code when behaviour, contracts, security, compatibility, readability and agreed project standards are materially equivalent. Do not rely on passing tests alone as proof of equivalence; inspect the relevant behaviour and edge cases. A genuine defect, security risk, regression, meaningful maintainability issue or measurable improvement is a valid reason to raise a proposal, not an automatic authorisation to edit.
 - **Respect changes made between sessions.** Review the latest diff and relevant tests when another contributor has changed an area. Incorporate the accepted implementation into subsequent work; do not restore a previous version or repeat a rejected proposal merely because it differs from your preferred approach. If approval of a material change is uncertain, ask only when that uncertainty affects the current task.
 - **Keep approvals traceable.** For consequential cross-contributor revisions, record the lead's decision and scope in an issue, PR, decision record or relevant contribution entry, with an evidence reference when available. Do not claim approval that cannot be established. An approval applies to the agreed change, not unrelated rewrites.

@@ -4,6 +4,16 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the project lead).
 
+## Unreleased — Phase checkpoints and Claude autonomy (1 December 2026)
+
+Origin: the project lead asked Claude for a delivery plan from the roadmap that separates work needing the lead's input from work Claude can handle. Claude proposed a pause after Phase 1 to use CONDUIT and collect REX data before building reusables, and an "autonomy ladder" of task types. The project lead accepted checkpoints after each of Phases 1 to 4 and set the ladder, for Claude only. The planning board itself stays outside the repository so that it does not duplicate the roadmap. See [C-029](CONTRIBUTION_RECORD.md). Documentation only.
+
+- `docs/ROADMAP.md`: new "Checkpoints between phases" section, linked from the roadmap table. After each of Phases 1 to 4 there is a pause with no new features, real use, defect fixes and a project-lead decision on the next phase. Checkpoint 1 provides the baseline that Phase 2's exit gate compares against.
+- `AGENTS.md`: new "Claude autonomy (Claude only)" section. Claude may open a draft pull request without asking first for changelog and test-log write-ups, test-only fixes, slices of an approved plan, small bug fixes from a test log, dependency patch updates and refactors with no behaviour change. Refactors include ChatGPT-written code, overriding "Review before revising" for refactors only, and each refactor pull request must say why. Documentation and everything else remain ask first; every merge still needs the project lead's approval. ChatGPT's workflow is unchanged.
+- `docs/CONTRIBUTION_RECORD.md`: added C-029.
+
+Documentation only; no application behaviour changed or application tests required.
+
 ## Unreleased — Contributor instructions alignment (1 December 2026)
 
 Origin: the project lead asked whether anything in `AGENTS.md` was outdated or redundant. Claude reviewed it against the README, roadmap, contribution record and code; the project lead approved all suggestions and confirmed the SQLite decision (C-028). Documentation only.
