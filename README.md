@@ -58,11 +58,7 @@ See the [active development roadmap — Part 1](docs/ROADMAP.md). A separate, de
 
 ## Project leadership and contributions
 
-- **Project creator & lead:** [shaunburt0n](https://github.com/shaunburt0n) — sets product direction, requirements, priorities, approvals and build decisions.
-- **Claude (Anthropic):** leads engineering, implementation, architecture, code quality, testing and technical delivery within scope, as defined by the project creator.
-- **ChatGPT (OpenAI):** leads project alignment, requirements refinement, research, documentation, acceptance criteria and development continuity. Also contributes technically when directed by the project lead.
-
-Both AI contributors work under the project lead's direction and follow the shared [contributor instructions](AGENTS.md), including the requirement to obtain lead approval before revising another contributor's work.
+[shaunburt0n](https://github.com/shaunburt0n) is the project creator and lead. Claude (Anthropic) is the technical lead and ChatGPT (OpenAI) is the deputy product manager. Both AI contributors work under the project lead's direction; their roles and working rules are defined in the shared [contributor instructions](AGENTS.md#roles-and-division-of-responsibilities).
 
 These are development roles, not a statement of legal authorship or intellectual property rights. No licence is granted: all rights are reserved (see [Licence](#licence)). External contribution and distribution terms will be determined before any wider release.
 
@@ -243,13 +239,7 @@ A headless Chromium check on Linux confirmed that the launch link signs in, the 
 
 ## Development notes
 
-- Features are only called working when tested against their acceptance criteria; stable releases require validation on the target environment.
-- Changes should preserve core contracts or provide explicit versioning and migration plans.
-- Reusables must be independently testable, versioned and reversible.
-- Architecture decisions, known limitations, meaningful deviations and validation evidence should be documented as development progresses.
-- Do not commit API keys, private conversation data, REX logs or local application databases.
-- Keep product decisions and contributor roles explicit; AI-generated changes are subject to the same review and release criteria as other contributions.
-- During relevant development work, update the contribution record for material proposals, decisions, test findings and measured outcomes; preserve attribution and evidence.
+Development, validation, security and documentation rules are set out in the [contributor instructions](AGENTS.md). AI-generated changes are subject to the same review and release criteria as other contributions.
 
 ## Licence
 
