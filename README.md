@@ -9,7 +9,7 @@ CONDUIT/REX is a personal research and development project exploring how AI reas
 > [!IMPORTANT]
 > **Development and AI disclosure:** CONDUIT/REX is a human-led project. ChatGPT (OpenAI) and Claude (Anthropic) are AI contributors to its architecture, documentation and, when authorised, implementation and testing. AI contributions require human oversight and appropriate validation; they do not imply OpenAI or Anthropic sponsorship or endorsement.
 
-> **Status:** v0.0.3 in development (29 November 2026), not released. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Verified on Windows by the project lead on 29 November 2026 ([Personal PC](docs/testing/REFERENCE_MACHINE.md), Edge and Firefox; [test log](docs/testing/2026-11-29-v0.0.3-windows.md)); backend tests also pass on Linux. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
+> **Status:** Phase 0 (foundation). v0.0.3 was published as a [pre-release](https://github.com/shaunburt0n/CONDUIT-REX/releases/tag/v0.0.3) on 29 November 2026; there is no stable release yet. Local web UI (Workbench layout with a REX execution and budget panel), a zero-inference execution check and the security foundations from the [threat model](docs/THREAT_MODEL.md) are implemented. Verified on Windows by the project lead on 29 November 2026 ([Personal PC](docs/testing/REFERENCE_MACHINE.md), Edge and Firefox; [test log](docs/testing/2026-11-29-v0.0.3-windows.md)); backend tests also pass on Linux. See the [changelog](docs/CHANGELOG.md). No live inference or saved conversations yet. See the [development roadmap](docs/ROADMAP.md).
 
 ## Purpose
 
@@ -49,7 +49,7 @@ See the [active development roadmap — Part 1](docs/ROADMAP.md). A separate, de
 
 Both AI contributors work under the project lead's direction and follow the shared [contributor instructions](AGENTS.md), including the requirement to obtain lead approval before revising another contributor's work.
 
-These are development roles, not a statement of legal authorship or intellectual property rights. External contribution, licensing and distribution terms will be determined before wider release.
+These are development roles, not a statement of legal authorship or intellectual property rights. No licence is granted: all rights are reserved (see [Licence](#licence)). External contribution and distribution terms will be determined before any wider release.
 
 Material project-lead contributions and collaborative decisions are recorded in the [contribution record](docs/CONTRIBUTION_RECORD.md).
 
@@ -129,7 +129,7 @@ For a repeated Word header edit, memory or local discovery identifies a short to
 
 REX should support deterministic, hybrid and inference-dependent optimisations. Evaluate the full execution path: inference calls and reported tokens, local computation and latency, selection and retrieval overhead, validation, errors, quality and maintenance. Cost savings may follow, but lower token use alone does not establish a better outcome. Distinguish actual measurements, estimates, unavailable data and simulated results.
 
-The [standalone REX protocol](https://github.com/shaunburt0n/AI-Ops-Optimisation/blob/rex-only/REX.md) is maintained separately. CONDUIT's application-level implementation provides a way to test and extend the underlying approach through observable execution. See the [REX roadmap](docs/ROADMAP.md#rex-foundation-and-optimisation).
+The [standalone REX protocol](https://github.com/shaunburt0n/AI-Ops-Optimisation/blob/rex-only/REX.md) (private repository, not publicly accessible) is maintained separately. CONDUIT's application-level implementation provides a way to test and extend the underlying approach through observable execution. See the [REX roadmap](docs/ROADMAP.md#rex-foundation-and-optimisation).
 
 ## Distribution strategy
 
@@ -154,7 +154,7 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of project-lead and collaborative contributions |
 | [Sites mockup review](docs/design/SITES_MOCKUP_V0.0.1.md) | v0.0.1 interactive design reference, fidelity review and suggested refinements |
 | [REX test model shortlist](docs/research/REX_TEST_MODELS.md) | Candidate inference models, dated pricing and testing recommendations |
-| [Standalone REX specification](https://github.com/shaunburt0n/AI-Ops-Optimisation/blob/rex-only/REX.md) | Separately maintained protocol underlying the REX investigation |
+| [Standalone REX specification](https://github.com/shaunburt0n/AI-Ops-Optimisation/blob/rex-only/REX.md) | Separately maintained protocol underlying the REX investigation (private repository, not publicly accessible) |
 
 Deferred material: [Part 2 commercial research and roadmap](docs/commercial/README.md) — separate from active development.
 
@@ -162,6 +162,7 @@ Deferred material: [Part 2 commercial research and roadmap](docs/commercial/READ
 
 ```
 README.md          project overview
+LICENSE            all rights reserved; no licence granted
 AGENTS.md          shared AI contributor instructions
 CLAUDE.md          imports AGENTS.md for Claude Code
 docs/
@@ -222,8 +223,8 @@ A headless Chromium check on Linux confirmed that the launch link signs in, the 
 |---|---|---|
 | Planning | Initial README and roadmap; purpose and architectural direction established | Documentation only |
 | 0.0.1 | Local web shell, status endpoint, zero-inference check and JSONL REX telemetry | Development; backend tests passed, Windows/browser unverified |
-| 0.0.2 (in development) | Review fixes (shared execution path, best-effort logging, pinned dependencies), threat model, secret scanning, and security foundations S1–S7 ([changelog](docs/CHANGELOG.md)) | Development; 42 backend tests and headless Chromium check passed on Linux, Windows unverified |
-| 0.0.3 (in development) | C2 Workbench UI: icon rail, chats list, REX execution and budget panel, growing composer ([changelog](docs/CHANGELOG.md)) | Development; 44 backend tests pass on Linux and Windows; verified on Windows (Edge, Firefox) on 29 Nov 2026 |
+| 0.0.2 | Review fixes (shared execution path, best-effort logging, pinned dependencies), threat model, secret scanning, and security foundations S1–S7 ([changelog](docs/CHANGELOG.md)) | Development; 42 backend tests and headless Chromium check passed on Linux. Not released separately; included in the v0.0.3 pre-release |
+| 0.0.3 (pre-release) | C2 Workbench UI: icon rail, chats list, REX execution and budget panel, growing composer ([changelog](docs/CHANGELOG.md)) | Pre-release published 29 Nov 2026; 44 backend tests pass on Linux and Windows; verified on Windows (Edge, Firefox) on 29 Nov 2026 |
 
 ## Development notes
 
@@ -234,3 +235,9 @@ A headless Chromium check on Linux confirmed that the launch link signs in, the 
 - Do not commit API keys, private conversation data, REX logs or local application databases.
 - Keep product decisions and contributor roles explicit; AI-generated changes are subject to the same review and release criteria as other contributions.
 - During relevant development work, update the contribution record for material proposals, decisions, test findings and measured outcomes; preserve attribution and evidence.
+
+## Licence
+
+Copyright © 2026 Shaun Burton. All rights reserved.
+
+This repository is public so that it can be viewed. No licence is granted to use, copy, modify or distribute its code or documentation. See [LICENSE](LICENSE).
