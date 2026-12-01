@@ -4,6 +4,16 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the project lead).
 
+## Unreleased — Repository rename (1 December 2026)
+
+Origin: the project lead renamed the GitHub repository from `shaunburt0n/conduit` to `shaunburt0n/CONDUIT-REX`. Updated by Claude at the lead's request. Documentation only.
+
+- README Windows setup: clone URL and folder name now use `CONDUIT-REX`.
+- Commit, compare and pull request links in `docs/CONTRIBUTION_RECORD.md` are left unchanged as historical evidence; GitHub redirects them to the renamed repository.
+- Existing clones keep working through GitHub's redirect; to update one, run `git remote set-url origin https://github.com/shaunburt0n/CONDUIT-REX.git`.
+
+Documentation only; no application behaviour changed or application tests required.
+
 ## Unreleased — Author's statement and portfolio evidence (29 November 2026)
 
 Origin: the project lead defined personal portfolio and learning objectives, exclusive ownership of the personal statement, and qualitative cumulative contribution-recording requirements. Drafted and implemented as documentation by ChatGPT at the lead's direction (C-027).

@@ -183,8 +183,8 @@ The development shell adds `backend/` (FastAPI and REX logging), `frontend/` (HT
 Install Python 3.11 or later and Git (check with `py -3 --version`; if it shows 3.10 or earlier, use e.g. `py -3.13` below), then run these commands in PowerShell from the repository clone:
 
 ```powershell
-git clone https://github.com/shaunburt0n/conduit.git
-cd conduit
+git clone https://github.com/shaunburt0n/CONDUIT-REX.git
+cd CONDUIT-REX
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints.txt
 .\.venv\Scripts\python.exe -m backend
