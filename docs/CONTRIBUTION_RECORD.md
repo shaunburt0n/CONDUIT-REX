@@ -201,6 +201,12 @@ Recorded by Claude at the project lead's request, from the messages exchanged du
 |---|---|---|---|---|
 | C-030 | Shaun clarified; ChatGPT drafted; Shaun edited and approved | ChatGPT | **Project lead clarified:** the portfolio’s professional objectives do not seek to highlight software development. The project serves as a practical environment in which to demonstrate the ability to enter an unfamiliar discipline, develop a functional understanding of its processes, identify improvement opportunities, critically evaluate specialist recommendations and coordinate actionable solutions. The project lead identified process improvement as a primary professional interest, with software development providing an accessible environment in which to exercise and evidence these transferable capabilities. **The distinction between human contributions and AI implementation is therefore integral to the portfolio’s purpose, rather than solely an attribution requirement.** | Clarifies C-027 without replacing its objectives. The README and contribution-recording guidance are aligned with this distinction. Assess contributions against the stated portfolio objectives, not conventional software engineering proficiency; record domain knowledge and gaps where relevant to the contribution or its evaluation. Evidence: project-lead clarification and approved wording in the 1 December discussion. Documentation only. |
 
+## 2 December 2026 — Architecture draft
+
+| ID | Origin | Recorded by | Contribution and attribution | Significance / resulting decision |
+|---|---|---|---|---|
+| C-031 | Shaun approved the task; Claude drafted | Claude | **Project lead approved** starting Phase 0 housekeeping after Claude advised closing Phase 0 before any Phase 1 code (C-029). Claude drafted `docs/ARCHITECTURE.md`: an as-built description of v0.0.3 checked against the code, a proposed Phase 1 design, and seven decisions for the project lead, each with a recommendation. | Draft for review; the Phase 1 design and the decisions are not approved. Also corrected a stale code comment in `backend/ledger.py`. Documentation only. Evidence: project discussion and the pull request adding this entry. |
+
 ## Maintaining this record
 
 Add dated entries when a material contribution occurs: a new requirement, a consequential challenge to an AI proposal, a product or architectural decision, a test finding, a release decision or a measured improvement. Do not log every conversation or routine approval.

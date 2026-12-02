@@ -4,6 +4,17 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the project lead).
 
+## Unreleased — Architecture draft (2 December 2026)
+
+Origin: Phase 0 housekeeping, approved by the project lead on 2 December 2026. The Phase 0 exit gate requires recorded architecture choices; no architecture document existed. Drafted by Claude. See [C-031](CONTRIBUTION_RECORD.md).
+
+- Added `docs/ARCHITECTURE.md` (draft). Part 1 describes v0.0.3 as built: layers, components, how a request runs, the executor's rules, contracts and data locations. Part 2 is a proposal for Phase 1, not approved: module layout, saved-chat storage, the provider adapter contract, context builder v1, streaming and pricing. It ends with seven decisions for the project lead.
+- `README.md`: linked the new document.
+- `backend/ledger.py`: corrected the module comment, which still said the persistence engine was undecided (SQLite was approved in C-028). Comment only; no behaviour change.
+- `docs/CONTRIBUTION_RECORD.md`: added C-031.
+
+Documentation and one code comment; no application behaviour changed.
+
 ## Unreleased — Transferable portfolio objectives (1 December 2026)
 
 Origin: the project lead clarified the portfolio's professional objectives and approved the documentation changes, including edited wording for C-030. ChatGPT drafted the changes.

@@ -1,8 +1,8 @@
 """Local ledger for spend reservations and request de-duplication (threat model S4).
 
 Uses Python's built-in sqlite3 so that budget checks and request claims are atomic and survive
-restarts. This is scoped to the ledger only; it does not decide the conversation persistence
-engine, which remains open (roadmap Phase 0).
+restarts. It is kept in its own database file, separate from conversation storage (SQLite,
+approved for Phase 1 in C-028), so the money and duplicate guards keep their own failure rules.
 
 Failure policy: anything that guards money or duplicate execution fails closed *before* an
 operation runs. After an operation has run, ledger write failures are logged, never raised,
