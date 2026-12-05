@@ -131,11 +131,11 @@ Branch 2 adds `providers/anthropic.py` and `providers/gemini.py` against the sam
 - REX records the strategy used, how many messages were included and left out, and the estimated input tokens. It never records message content.
 - Pinning, keyword retrieval and summaries wait for Phase 3. **Decision 3** confirms this split.
 
-### Frontend move to React (slice 1-0)
+### Frontend move to React and TypeScript (slice 1-0)
 
 The project lead decided on 5 December 2026 to move the page to React before Phase 1 grows it (**Decision 2**). The reason: a framework move only gets more expensive as the page grows, and the setup cost of a build step is best paid now, on a small page. This overrules Claude's recommendation to stay with plain JavaScript until checkpoint 3.
 
-- A first Phase 1 slice rebuilds the current Workbench page in React, using Vite as the build tool. Claude recommends TypeScript as well, since it runs in the same build step and catches mistakes before the page runs; this awaits the project lead's confirmation. It keeps the same look and behaviour, and adds no new features, so it can be checked against the v0.0.3 test log.
+- A first Phase 1 slice rebuilds the current Workbench page in React with TypeScript, using Vite as the build tool. TypeScript was Claude's recommendation, confirmed by the project lead on 5 December 2026: it runs in the same build step and catches mistakes before the page runs. It keeps the same look and behaviour, and adds no new features, so it can be checked against the v0.0.3 test log.
 - The built files are served by the backend from the same origin, so the strict security policy (`script-src 'self'`) stays unchanged.
 - This adds Node.js as a development requirement on Windows and macOS, and a set of npm dependencies pinned with a lockfile. Setup instructions in the README change accordingly.
 - Open detail for the slice's pull request: whether the built files are committed or built locally after each update.
@@ -156,7 +156,7 @@ Recommendations are Claude's. Decisions 1, 2, 3 and 7 were made by the project l
 | # | Decision | Recommendation and outcome | Blocks |
 |---|---|---|---|
 | 1 | Approve the contract changes: `Message` schema 3 (conversation, parent, role) and REX schema 4 (`cancelled` status) | Approve. Both are needed for saved chats and cancellation, and adding them now avoids a data migration later — **Approved.** | Slices 1a and 1b |
-| 2 | Frontend for Phase 1: stay with plain JavaScript, or move to React and TypeScript | Claude recommended plain JavaScript (no build step). — **Decided: React now** (TypeScript recommended, to be confirmed) (project lead overruled the recommendation; see slice 1-0). | Slice 1d |
+| 2 | Frontend for Phase 1: stay with plain JavaScript, or move to React and TypeScript | Claude recommended plain JavaScript (no build step). — **Decided: React with TypeScript now** (project lead overruled the recommendation; see slice 1-0). | Slice 1d |
 | 3 | Context control in Phase 1: token-budget window only, with pinning, retrieval and summaries in Phase 3 | Window only, as recorded on 29 November — **Agreed.** | Slice 1c |
 | 4 | Real spending-limit defaults (currently placeholders of 0.25, 1 and 10 USD) and how prices are kept | Keep low defaults until checkpoint 1 shows real usage; prices in a local dated file | First real API call |
 | 5 | First real API call: which provider, model and key, and a spend cap for testing | Your choice; one cheap model first | Live testing only |

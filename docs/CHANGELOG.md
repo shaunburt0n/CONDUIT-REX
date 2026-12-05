@@ -12,7 +12,7 @@ Origin: Phase 0 housekeeping, approved by the project lead on 2 December 2026. T
 - `README.md`: linked the new document.
 - `backend/ledger.py`: corrected the module comment, which still said the persistence engine was undecided (SQLite was approved in C-028). Comment only; no behaviour change.
 - `docs/CONTRIBUTION_RECORD.md`: added C-031.
-- Project-lead decisions recorded on 5 December 2026 after review: the `Message` schema 3 and REX schema 4 contract changes are approved; Phase 1 context control is the token-budget window only; the threat model is approved with its open items noted (`docs/THREAT_MODEL.md` status, README); and the frontend moves to React at the start of Phase 1, overruling Claude's recommendation to stay with plain JavaScript (`docs/ROADMAP.md` Phase 0, new slice 1-0 in `docs/ARCHITECTURE.md`). TypeScript is recommended and awaits confirmation.
+- Project-lead decisions recorded on 5 December 2026 after review: the `Message` schema 3 and REX schema 4 contract changes are approved; Phase 1 context control is the token-budget window only; the threat model is approved with its open items noted (`docs/THREAT_MODEL.md` status, README); and the frontend moves to React at the start of Phase 1, overruling Claude's recommendation to stay with plain JavaScript (`docs/ROADMAP.md` Phase 0, new slice 1-0 in `docs/ARCHITECTURE.md`). The project lead also confirmed Claude's recommendation to use TypeScript.
 
 Documentation and one code comment; no application behaviour changed.
 
