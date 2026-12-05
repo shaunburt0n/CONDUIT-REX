@@ -9,7 +9,7 @@ Status terms: **implemented** (code written), **tested** (automated tests pass, 
 Origin: the project lead asked Claude to draft the Phase 1 test plan, the last document needed for the Phase 0 exit gate. Drafted by Claude. Documentation only.
 
 - Added `docs/testing/PHASE1_TEST_PLAN.md` (draft): the checks Phase 1 must pass, grouped by area (start-up and the React page, saved chats, chat with a provider, cost and budget, REX, local responses, keys and security). Each check says whether it is automated, manual or both, and which ones make paid provider calls. It also covers how each pull request uses the plan, a macOS spot check and what the plan does not cover.
-- `docs/testing/README.md` and the roadmap's Phase 0 exit gate: linked the plan.
+- `docs/testing/README.md` and the roadmap's Phase 0 exit gate: linked the plan. At the project lead's review request, also removed the README's screenshot privacy reminder as self-evident.
 
 Documentation only; no application behaviour changed or application tests required.
 
