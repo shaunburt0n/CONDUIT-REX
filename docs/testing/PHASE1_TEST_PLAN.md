@@ -84,9 +84,9 @@ Each check maps to a line of the Phase 1 exit gate or the threat model. "Auto" m
 | G2 | Key storage | Manual | `set-key` stores the key in Windows Credential Manager with the persistence chosen in decision 6 (I-6) |
 | G3 | Local only | Auto | The server listens on 127.0.0.1 only; requests from another origin or without the token are refused |
 
-## macOS spot check
+## macOS
 
-Not part of the gate, while macOS is a spot-check platform. After the Windows gate passes, the project lead repeats A1, A3, A4, B2 and one free chat check on the MacBook and notes the result in a separate macOS log.
+Not part of the gate. Any macOS spot checks are optional and informal; full macOS testing happens before native packaging (Phase 7).
 
 ## What this plan does not cover
 
