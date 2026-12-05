@@ -4,9 +4,9 @@ Manual test sessions on the target environment, mostly Windows. Each session get
 
 These logs are the "verified" evidence that the [changelog](../CHANGELOG.md) status terms refer to. Automated tests are recorded in the changelog itself.
 
-The machine used for testing is described in [Reference machine: Personal PC](REFERENCE_MACHINE.md).
+The checks that Phase 1 must pass are in the [Phase 1 test plan](PHASE1_TEST_PLAN.md) (draft).
 
-**Before adding a screenshot**, check that it shows no API keys, launch links (`#launch=...`), personal file paths beyond the project folder, or private content.
+The machine used for testing is described in [Reference machine: Personal PC](REFERENCE_MACHINE.md).
 
 | Log | Version | Environment | Tester | Result |
 |---|---|---|---|---|

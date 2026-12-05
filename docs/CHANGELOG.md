@@ -4,6 +4,15 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the project lead).
 
+## Unreleased — Phase 1 test plan draft (5 December 2026)
+
+Origin: the project lead asked Claude to draft the Phase 1 test plan, the last document needed for the Phase 0 exit gate. Drafted by Claude. Documentation only.
+
+- Added `docs/testing/PHASE1_TEST_PLAN.md` (draft): the checks Phase 1 must pass, grouped by area (start-up and the React page, saved chats, chat with a provider, cost and budget, REX, local responses, keys and security). Each check says whether it is automated, manual or both, and which ones make paid provider calls. It also covers how each pull request uses the plan and what it does not cover. macOS is outside the gate: spot checks are optional, and full macOS testing comes before native packaging (project lead, on review).
+- `docs/testing/README.md` and the roadmap's Phase 0 exit gate: linked the plan. At the project lead's review request, also removed the README's screenshot privacy reminder as self-evident.
+
+Documentation only; no application behaviour changed or application tests required.
+
 ## Unreleased — Architecture draft (2 December 2026)
 
 Origin: Phase 0 housekeeping, approved by the project lead on 2 December 2026. The Phase 0 exit gate requires recorded architecture choices; no architecture document existed. Drafted by Claude. See [C-031](CONTRIBUTION_RECORD.md).
