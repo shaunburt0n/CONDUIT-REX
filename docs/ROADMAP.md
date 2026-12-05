@@ -82,7 +82,7 @@ The dependency direction is clients → application core → declared service co
 
 Do not build empty modules just to satisfy a diagram. Specify the seams and verify the MVP does not foreclose them.
 
-**Exit gate:** architecture choices and trade-offs recorded; contracts and storage design reviewed against the roadmap; threat model ([approved](THREAT_MODEL.md) 5 December 2026, with open items noted) and MVP test plan agreed. No application code is required in the documentation stage.
+**Exit gate:** architecture choices and trade-offs recorded; contracts and storage design reviewed against the roadmap; threat model ([approved](THREAT_MODEL.md) 5 December 2026, with open items noted) and MVP test plan agreed ([draft](testing/PHASE1_TEST_PLAN.md)). No application code is required in the documentation stage.
 
 ## Phase 1 — Local web chat MVP
 
