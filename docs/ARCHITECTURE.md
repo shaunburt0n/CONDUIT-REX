@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status:** Draft by Claude (technical lead), 2 December 2026, for the project lead's review. Part 1 of this document describes what exists in v0.0.3 and is checked against the code. Part 2 is a **proposal** for Phase 1 and is not approved. Nothing in Part 2 is implemented. This document is one of the [Phase 0 exit gate](ROADMAP.md#phase-0--foundation-design) items.
+> **Status:** Drafted by Claude (technical lead) on 2 December 2026; reviewed by the project lead on 5 December 2026. Part 1 of this document describes what exists in v0.0.3 and is checked against the code. Part 2 is the Phase 1 design. The project lead decided four of its open questions on 5 December 2026 (see [decisions](#decisions-from-the-project-lead)); the rest of Part 2 is a proposal. Nothing in Part 2 is implemented. This document is one of the [Phase 0 exit gate](ROADMAP.md#phase-0--foundation-design) items.
 
 [Back to README](../README.md) · [Roadmap Part 1](ROADMAP.md) · [Threat model](THREAT_MODEL.md) · [Changelog](CHANGELOG.md)
 
@@ -44,7 +44,7 @@ Dependencies point downwards only. The rule from the roadmap applies: provider S
 | Budget policy | `backend/budget.py` | Per-request, daily and monthly limits and the action at a limit (block or ask) | Claude (v0.0.2) |
 | REX log | `backend/rex.py` | Appends events to a bounded JSONL file (10 MB, 5 old files kept) | ChatGPT (v0.0.1), bounded by Claude (v0.0.2) |
 | Credentials | `backend/credentials.py` | API keys in the OS credential store; secrets stripped from every log line | Claude (v0.0.2) |
-| Page | `frontend/` | Workbench layout; plain HTML, CSS and JavaScript with no build step | Claude (v0.0.3) |
+| Page | `frontend/` | Workbench layout; plain HTML, CSS and JavaScript with no build step (moving to React, Decision 2) | Claude (v0.0.3) |
 
 ### How a request runs
 
@@ -87,9 +87,9 @@ The data folder is `%LOCALAPPDATA%\Conduit` on Windows, or the folder in `CONDUI
 | `config/budget.json` | Optional spending limits; an invalid file stops start-up |
 | Windows Credential Manager, service `CONDUIT` | API keys (never in the data folder) |
 
-## Part 2: proposed for Phase 1 (not approved)
+## Part 2: Phase 1 design (partly decided)
 
-This is the design I'd build Phase 1 on. Each numbered item marked **Decision** needs the project lead's answer before the slice that depends on it is built.
+This is the design Claude proposes to build Phase 1 on. Each item marked **Decision** refers to the table at the end; decisions 1, 2, 3 and 7 are made, and 4 to 6 are still open.
 
 ### Module layout
 
@@ -131,26 +131,37 @@ Branch 2 adds `providers/anthropic.py` and `providers/gemini.py` against the sam
 - REX records the strategy used, how many messages were included and left out, and the estimated input tokens. It never records message content.
 - Pinning, keyword retrieval and summaries wait for Phase 3. **Decision 3** confirms this split.
 
+### Frontend move to React (slice 1-0)
+
+The project lead decided on 5 December 2026 to move the page to React before Phase 1 grows it (**Decision 2**). The reason: a framework move only gets more expensive as the page grows, and the setup cost of a build step is best paid now, on a small page. This overrules Claude's recommendation to stay with plain JavaScript until checkpoint 3.
+
+- A first Phase 1 slice rebuilds the current Workbench page in React, using Vite as the build tool. Claude recommends TypeScript as well, since it runs in the same build step and catches mistakes before the page runs; this awaits the project lead's confirmation. It keeps the same look and behaviour, and adds no new features, so it can be checked against the v0.0.3 test log.
+- The built files are served by the backend from the same origin, so the strict security policy (`script-src 'self'`) stays unchanged.
+- This adds Node.js as a development requirement on Windows and macOS, and a set of npm dependencies pinned with a lockfile. Setup instructions in the README change accordingly.
+- Open detail for the slice's pull request: whether the built files are committed or built locally after each update.
+
 ### Streaming to the page (slice 1d)
 
 - The reply streams over the existing `fetch` connection (server-sent events format), so the token header and request gate apply unchanged.
-- Model replies are shown as Markdown through a sanitiser, as the threat model requires (S5). **Decision 2** chooses the frontend approach.
+- Model replies are shown as Markdown through a sanitiser, as the threat model requires (S5), using React components.
 
 ### Pricing (slices 1b and 1e)
 
 - Prices are kept in a local, user-editable file with the date each price was recorded, because provider prices change. Every cost estimate records which price snapshot it used. **Decision 4** covers the default limits and where prices come from.
 
-## Decisions needed from the project lead
+## Decisions from the project lead
 
-| # | Decision | My recommendation | Blocks |
+Recommendations are Claude's. Decisions 1, 2, 3 and 7 were made by the project lead on 5 December 2026.
+
+| # | Decision | Recommendation and outcome | Blocks |
 |---|---|---|---|
-| 1 | Approve the contract changes: `Message` schema 3 (conversation, parent, role) and REX schema 4 (`cancelled` status) | Approve. Both are needed for saved chats and cancellation, and adding them now avoids a data migration later | Slices 1a and 1b |
-| 2 | Frontend for Phase 1: stay with plain JavaScript, or move to React and TypeScript | Plain JavaScript, with a Markdown renderer and sanitiser copied into the repository. No build step, it works with the strict security policy, and the current page already works this way | Slice 1d |
-| 3 | Context control in Phase 1: token-budget window only, with pinning, retrieval and summaries in Phase 3 | Window only, as recorded on 29 November | Slice 1c |
+| 1 | Approve the contract changes: `Message` schema 3 (conversation, parent, role) and REX schema 4 (`cancelled` status) | Approve. Both are needed for saved chats and cancellation, and adding them now avoids a data migration later — **Approved.** | Slices 1a and 1b |
+| 2 | Frontend for Phase 1: stay with plain JavaScript, or move to React and TypeScript | Claude recommended plain JavaScript (no build step). — **Decided: React now** (TypeScript recommended, to be confirmed) (project lead overruled the recommendation; see slice 1-0). | Slice 1d |
+| 3 | Context control in Phase 1: token-budget window only, with pinning, retrieval and summaries in Phase 3 | Window only, as recorded on 29 November — **Agreed.** | Slice 1c |
 | 4 | Real spending-limit defaults (currently placeholders of 0.25, 1 and 10 USD) and how prices are kept | Keep low defaults until checkpoint 1 shows real usage; prices in a local dated file | First real API call |
 | 5 | First real API call: which provider, model and key, and a spend cap for testing | Your choice; one cheap model first | Live testing only |
 | 6 | Credential persistence (test log I-6): keep `keyring`'s default "Enterprise" setting, or force local-machine only | Local machine only. It costs little and removes the roaming risk on work PCs | Storing a real key |
-| 7 | Approve the threat model, noting what remains open (Markdown sanitiser, export redaction, I-6) | Approve with those noted | Closing Phase 0 |
+| 7 | Approve the threat model, noting what remains open (Markdown sanitiser, export redaction, I-6) | Approve with those noted — **Approved.** | Closing Phase 0 |
 
 ## Known discrepancies
 
