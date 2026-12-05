@@ -165,6 +165,7 @@ Recorded by Claude at the project lead's request, from the messages exchanged du
 #### Where the tester needed help, or the session was held up
 
 - **Terminal copying:** asked how to copy in the Terminal twice (10:20 and 11:33). Ctrl+C stops the server, so this is a common pitfall.
+  - *Note from Shaun, added 2 December 2026 in his own words:* "In all fairness, why does Ctrl+C do that. Who designed that? Have a word."
 - **The folder path in the guide (10:12):** asked whether they needed to type their own path.
 - **`.gitignore` (10:30):** proposed creating a *folder* called `.gitignore`. It is a file. The guide was excluded with `.git/info/exclude` instead.
 - **Lost Terminal (run 1):** the Terminal window was closed during run 1, which stopped the server and caused the failed check 4 (I-2). The tester reported this when asked, and it explained the failure.

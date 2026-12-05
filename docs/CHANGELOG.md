@@ -15,6 +15,14 @@ Origin: Phase 0 housekeeping, approved by the project lead on 2 December 2026. T
 
 Documentation and one code comment; no application behaviour changed.
 
+## Unreleased — Project lead's note on Terminal copying (2 December 2026)
+
+Origin: the project lead asked for a note in his own words to be added where the record logs him needing help with the Terminal. Claude added it verbatim, without editing.
+
+- `docs/CONTRIBUTION_RECORD.md`: under the 29 November 2026 test session's "Where the tester needed help" list, added the project lead's note on Ctrl+C beneath the "Terminal copying" entry, attributed to him.
+
+Documentation only; no application behaviour changed or application tests required.
+
 ## Unreleased — Transferable portfolio objectives (1 December 2026)
 
 Origin: the project lead clarified the portfolio's professional objectives and approved the documentation changes, including edited wording for C-030. ChatGPT drafted the changes.
