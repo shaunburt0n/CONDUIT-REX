@@ -1,6 +1,6 @@
 # Threat model — Part 1 (personal deployment)
 
-> **Status:** Draft, proposed by Claude (technical lead) on 28 November 2026 at the project lead's request. Its decisions are recorded below. The project lead authorised building S1–S7 as v0.0.2 on 29 November 2026; their status is updated below. Nothing in the "planned" or "reserved" columns is implemented. A threat model is required for the [Phase 0 exit gate](ROADMAP.md#phase-0--foundation-design).
+> **Status:** Approved by the project lead on 5 December 2026, with these items still open: the Markdown sanitiser (arrives with Phase 1 rendering), redaction of REX exports (arrives with the export feature) and Windows credential persistence (test log I-6, decision before a real key is stored). Proposed by Claude (technical lead) on 28 November 2026 at the project lead's request. Its decisions are recorded below. The project lead authorised building S1–S7 as v0.0.2 on 29 November 2026; their status is updated below. Nothing in the "planned" or "reserved" columns is implemented. A threat model is required for the [Phase 0 exit gate](ROADMAP.md#phase-0--foundation-design).
 
 [Back to README](../README.md) · [Roadmap Part 1](ROADMAP.md) · [Changelog](CHANGELOG.md)
 

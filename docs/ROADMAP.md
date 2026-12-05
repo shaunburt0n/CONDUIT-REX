@@ -45,7 +45,7 @@ After each of Phases 1 to 4 passes its exit gate, development pauses at a checkp
 
 ## Phase 0 — Foundation design
 
-Before substantive provider, persistence and execution implementation, document the core boundaries, data ownership, threat model, selected technology stack and initial acceptance tests. v0.0.1 uses a dependency-light HTML/CSS/JavaScript frontend with FastAPI/Uvicorn and a local JSONL REX event writer. This is a reversible shell decision. SQLite is the approved persistence engine for Phase 1 (project lead decision, C-028). No final frontend framework has been selected; a React/TypeScript frontend and Python/FastAPI backend are candidates, not committed decisions. Choose components that are free to self-host for the baseline personal deployment, suitable for Windows packaging and viable for potential redistribution. Evaluate dependency and provider licensing/terms before external release, without selecting a product licence or business model prematurely.
+Before substantive provider, persistence and execution implementation, document the core boundaries, data ownership, threat model, selected technology stack and initial acceptance tests. v0.0.1 uses a dependency-light HTML/CSS/JavaScript frontend with FastAPI/Uvicorn and a local JSONL REX event writer. This is a reversible shell decision. SQLite is the approved persistence engine for Phase 1 (project lead decision, C-028). The frontend moves to React with TypeScript at the start of Phase 1, before the page grows (project lead decision, 5 December 2026, C-031); the backend stays Python/FastAPI. Architecture is recorded in [ARCHITECTURE.md](ARCHITECTURE.md). Choose components that are free to self-host for the baseline personal deployment, suitable for Windows packaging and viable for potential redistribution. Evaluate dependency and provider licensing/terms before external release, without selecting a product licence or business model prematurely.
 
 The logical architecture must support:
 
@@ -82,7 +82,7 @@ The dependency direction is clients → application core → declared service co
 
 Do not build empty modules just to satisfy a diagram. Specify the seams and verify the MVP does not foreclose them.
 
-**Exit gate:** architecture choices and trade-offs recorded; contracts and storage design reviewed against the roadmap; threat model ([draft](THREAT_MODEL.md), awaiting approval) and MVP test plan agreed. No application code is required in the documentation stage.
+**Exit gate:** architecture choices and trade-offs recorded; contracts and storage design reviewed against the roadmap; threat model ([approved](THREAT_MODEL.md) 5 December 2026, with open items noted) and MVP test plan agreed. No application code is required in the documentation stage.
 
 ## Phase 1 — Local web chat MVP
 

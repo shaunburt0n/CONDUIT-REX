@@ -164,7 +164,8 @@ The exact frontend, backend and packaging technologies remain to be selected bef
 | [README.md](README.md) | Purpose, scope, design principles and project status |
 | [AGENTS.md](AGENTS.md) | Shared operating instructions for AI contributors |
 | [Roadmap Part 1](docs/ROADMAP.md) | Active: build CONDUIT and REX, validate through personal use |
-| [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Draft Part 1 threat model: assets, threats, controls and security requirements before Phase 1 |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Draft architecture: how the current code fits together, the proposed Phase 1 design and the decisions it needs |
+| [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Part 1 threat model (approved 5 December 2026, open items noted): assets, threats, controls and security requirements before Phase 1 |
 | [docs/testing/](docs/testing/README.md) | Manual test logs on the target environment, one per session, with screenshots |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Version history: what changed, why, and how it was tested |
 | [docs/CONTRIBUTION_RECORD.md](docs/CONTRIBUTION_RECORD.md) | Evidence-led attribution of project-lead and collaborative contributions |

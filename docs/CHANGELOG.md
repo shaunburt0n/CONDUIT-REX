@@ -4,6 +4,18 @@ Every change to CONDUIT is recorded here: what changed, why, and how it was test
 
 Status terms: **implemented** (code written), **tested** (automated tests pass, environment stated), **verified** (checked on the target Windows environment and in a browser), **stable** (released by the project lead).
 
+## Unreleased — Architecture draft (2 December 2026)
+
+Origin: Phase 0 housekeeping, approved by the project lead on 2 December 2026. The Phase 0 exit gate requires recorded architecture choices; no architecture document existed. Drafted by Claude. See [C-031](CONTRIBUTION_RECORD.md).
+
+- Added `docs/ARCHITECTURE.md` (draft). Part 1 describes v0.0.3 as built: layers, components, how a request runs, the executor's rules, contracts and data locations. Part 2 is a proposal for Phase 1, not approved: module layout, saved-chat storage, the provider adapter contract, context builder v1, streaming and pricing. It ends with seven decisions for the project lead.
+- `README.md`: linked the new document.
+- `backend/ledger.py`: corrected the module comment, which still said the persistence engine was undecided (SQLite was approved in C-028). Comment only; no behaviour change.
+- `docs/CONTRIBUTION_RECORD.md`: added C-031.
+- Project-lead decisions recorded on 5 December 2026 after review: the `Message` schema 3 and REX schema 4 contract changes are approved; Phase 1 context control is the token-budget window only; the threat model is approved with its open items noted (`docs/THREAT_MODEL.md` status, README); and the frontend moves to React at the start of Phase 1, overruling Claude's recommendation to stay with plain JavaScript (`docs/ROADMAP.md` Phase 0, new slice 1-0 in `docs/ARCHITECTURE.md`). The project lead also confirmed Claude's recommendation to use TypeScript.
+
+Documentation and one code comment; no application behaviour changed.
+
 ## Unreleased — Project lead's note on Terminal copying (2 December 2026)
 
 Origin: the project lead asked for a note in his own words to be added where the record logs him needing help with the Terminal. Claude added it verbatim, without editing.
